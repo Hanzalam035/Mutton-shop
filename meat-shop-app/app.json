@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Gulzar Mutton Shop",
+    "slug": "gulzar-mutton-shop",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./app/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#FFFFFF"
+    },
+    "android": {
+      "package": "com.gulzar.muttonshop",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "INTERNET",
+        "RECORD_AUDIO",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_CONNECT"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-sqlite"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "name": "gulzar-mutton-shop",
+  "public": true,
+  "outputDirectory": "app",
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" }
+  ]
+}

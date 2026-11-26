@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta name="theme-color" content="#E87688">
+  <title>گلزار مٹن شاپ راولپنڈی</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       REVISION 2 PRODUCTION UI — URDU-FIRST, RTL, FULLY RESPONSIVE
+       - Dark Espresso & Coral/Rose Color Scheme
+       - Font: Noto Sans Arabic (>= 14px everywhere)
+       - Zero mixed RTL/LTR inline bracket corruption
+       - Responsive across mobile (<640px), tablet (640-1024px) & desktop
+       ========================================================================== */
+    :root {
+      /* Surfaces */
+      --bg-canvas: #120e0d;
+      --bg-card: #241d1b;
+      --bg-nav: #1f1918;
+      --border-subtle: #3b312e;
+
+      /* Brand & Status Accents */
+      --accent-header: #e87688;
+      --accent-active: #e66e82;
+      --accent-credit: #e68a3e;
+      --accent-cash: #37b26c;
+
+      /* Text & Icons */
+      --text-primary: #f5efea;
+      --text-secondary: #a89c96;
+      --icon-muted: #7a6f6a;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      color-scheme: dark;
+      font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, option, textarea {
+      font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    input, select, textarea {
+      color-scheme: dark;
+    }
+    input::placeholder, textarea::placeholder {
+      color: var(--icon-muted) !important;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(55%) sepia(8%) saturate(500%) hue-rotate(338deg) brightness(92%) contrast(88%);
+      cursor: pointer;
+    }
+    /* Urdu Typography Scale — Minimum 14px everywhere (PDF Page 4, Point 4) */
+    .urdu-sm {
+      font-family: 'Noto Sans Arabic', system-ui, sans-serif !important;
+      font-size: 14px !important;
+      line-height: 1.55 !important;
+    }
+    .urdu-base {
+      font-family: 'Noto Sans Arabic', system-ui, sans-serif !important;
+      font-size: 15px !important;
+      line-height: 1.6 !important;
+    }
+    .urdu-lg {
+      font-family: 'Noto Sans Arabic', system-ui, sans-serif !important;
+      font-size: 17px !important;
+      line-height: 1.65 !important;
+    }
+    .urdu-xl {
+      font-family: 'Noto Sans Arabic', system-ui, sans-serif !important;
+      font-size: 20px !important;
+      line-height: 1.7 !important;
+    }
+    /* English Second Line — Isolated LTR so parentheses/punctuation NEVER flip */
+    .en-sub {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 10px;
+      line-height: 1.25;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: block;
+    }
+    .en-inline {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 11px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    /* Numeric Figures (0-9 everywhere, never wrap mid-number) */
+    .mono, .num-ltr {
+      font-family: 'JetBrains Mono', 'Plus Jakarta Sans', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .insta-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      overflow: hidden;
+    }
+    /* Strict Zero-Overflow Protection for all Flex, Grid & Text Blocks */
+    .insta-card,
+    .grid > *,
+    .flex > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .urdu-sm, .urdu-base, .urdu-lg, .urdu-xl, .en-sub, .en-inline, b, span, p, h1, h2, label, button {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    input, select, textarea {
+      max-width: 100%;
+      min-width: 0;
+    }
+    /* Responsive scaling for compact mobile screens (<= 440px) so no tab or header pill ever wraps */
+    .menu-tab span {
+      white-space: nowrap !important;
+      overflow-wrap: normal !important;
+      word-break: normal !important;
+    }
+    #badgeCurrentRole {
+      white-space: nowrap !important;
+    }
+    @media (max-width: 440px) {
+      .urdu-base { font-size: 14px !important; }
+      .urdu-lg { font-size: 15px !important; }
+      .urdu-xl { font-size: 18px !important; }
+      .en-sub { font-size: 8.5px !important; }
+      .menu-tab { height: 46px !important; padding-left: 2px !important; padding-right: 2px !important; }
+      .menu-tab .urdu-base { font-size: 13.5px !important; }
+      #mainAppContent { padding: 10px !important; padding-bottom: 64px !important; }
+    }
+    .floating-center-btn {
+      box-shadow: 0 6px 16px -2px rgba(230, 110, 130, 0.45);
+    }
+    .thumb-mic-btn {
+      box-shadow: 0 8px 22px -4px rgba(230, 110, 130, 0.35);
+    }
+
+    /* Responsive App Shell for All Devices */
+    #mobileShell {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    /* Tablet & Desktop Frame Mode (Default 480px wide so cards never wrap) */
+    @media (min-width: 640px) {
+      body {
+        height: 100dvh;
+        overflow: hidden;
+        padding: 10px;
+      }
+      #mobileShell {
+        max-width: 480px;
+        height: min(900px, calc(100dvh - 20px));
+        max-height: min(900px, calc(100dvh - 20px));
+        border-radius: 38px;
+        border: 7px solid #241D1B;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      }
+      #mobileShell.expanded-view {
+        max-width: 960px;
+        height: calc(100dvh - 20px);
+        max-height: calc(100dvh - 20px);
+        border-radius: 24px;
+        border-width: 4px;
+      }
+    }
+
+    /* Low-Opacity Minimalist Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(18, 14, 13, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(122, 111, 106, 0.45); border-radius: 999px; transition: background 0.25s ease; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(230, 110, 130, 0.75); }
+    .custom-scroll {
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(122, 111, 106, 0.45) transparent;
+    }
+    .custom-scroll.is-scrolling {
+      scrollbar-color: rgba(230, 110, 130, 0.75) transparent;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(18, 14, 13, 0.4); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(122, 111, 106, 0.45); border-radius: 9999px; transition: background 0.25s ease; }
+    .custom-scroll.is-scrolling::-webkit-scrollbar-thumb,
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(230, 110, 130, 0.75); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printableReceipt, #printableReceipt * { visibility: visible; }
+      #printableReceipt { position: absolute; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body class="text-[#F5EFEA] bg-[#120E0D] min-h-dvh flex flex-col items-center justify-center antialiased select-none">
+
+  <!-- Responsive Application Shell -->
+  <div id="mobileShell">
+    
+    <!-- Speaker Notch (Desktop Mobile Frame only) -->
+    <div id="desktopNotch" class="hidden sm:flex absolute top-2 left-1/2 -translate-x-1/2 w-24 h-3 bg-[#120E0D] border border-[#3B312E] rounded-full z-40 items-center justify-between px-2.5">
+      <div class="w-1.5 h-1.5 rounded-full bg-[#E66E82]"></div>
+      <div class="w-8 h-1 rounded-full bg-[#7A6F6A]"></div>
+    </div>
+
+    <!-- Top Status Bar -->
+    <div class="shrink-0 pt-2.5 px-5 pb-1 flex justify-between items-center text-[11px] font-black tracking-tight z-30 bg-[#1F1918] text-[#F5EFEA] border-b border-[#3B312E]">
+      <span id="statusBarClock" class="mono text-[#F5EFEA]">09:41</span>
+      <div class="flex items-center gap-2 text-[10px]">
+        <button type="button" onclick="toggleResponsiveWidth()" id="btnViewToggle" class="hidden sm:inline-block px-2 py-0.5 rounded bg-[#241D1B] hover:bg-[#3B312E] text-[#A89C96] border border-[#3B312E] font-bold text-[10px]">
+          فل اسکرین / موبائل منظر
+        </button>
+        <span class="urdu-sm text-[#37B26C] font-black">آن لائن</span>
+        <span class="mono font-bold text-[#A89C96]">100%</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 1: LOGIN / ROLE GATEWAY (100% PURE URDU)                       -->
+    <!-- ===================================================================== -->
+    <div id="screenLogin" class="flex-1 min-h-0 overflow-y-auto custom-scroll p-5 sm:p-6 flex flex-col justify-between bg-[#120E0D] z-20">
+      <div class="text-center mt-2">
+        <div class="w-14 h-14 rounded-2xl bg-[#E87688] text-[#120E0D] flex items-center justify-center font-black urdu-xl mx-auto shadow-md">
+          گلزار
+        </div>
+        <h1 class="urdu-xl font-black text-[#F5EFEA] mt-3">گلزار مٹن شاپ راولپنڈی</h1>
+        <p class="urdu-sm text-[#A89C96] mt-1">روزانہ دکان اور کاؤنٹر آپریشنز پورٹل میں لاگ ان کریں</p>
+      </div>
+
+      <div class="space-y-3 my-auto py-3">
+        <!-- Administrator Card -->
+        <div onclick="setAuthRole('admin')" id="roleBtnAdmin" class="p-3.5 rounded-2xl border-2 border-[#E66E82] bg-[#241D1B] cursor-pointer transition">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <b class="urdu-lg font-extrabold text-[#F5EFEA] block">مالک / ایڈمنسٹریٹر</b>
+              <span class="urdu-sm text-[#A89C96] mt-0.5 block">مکمل رسائی: خریداری، منافع، رپورٹس اور کھاتہ</span>
+            </div>
+            <span id="roleDotAdmin" class="w-3.5 h-3.5 rounded-full bg-[#E66E82] shrink-0"></span>
+          </div>
+        </div>
+
+        <!-- Shop Staff Card -->
+        <div onclick="setAuthRole('staff')" id="roleBtnStaff" class="p-3.5 rounded-2xl border border-[#3B312E] bg-[#1F1918] cursor-pointer hover:border-[#7A6F6A] transition">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <b class="urdu-lg font-extrabold text-[#F5EFEA] block">دکان عملہ / کیشیئر</b>
+              <span class="urdu-sm text-[#A89C96] mt-0.5 block">کاؤنٹر فروخت، ذبح، ریٹ اور ادھار (خریداری و رپورٹس مخفی)</span>
+            </div>
+            <span id="roleDotStaff" class="w-3.5 h-3.5 rounded-full bg-[#3B312E] shrink-0"></span>
+          </div>
+        </div>
+
+        <!-- Password input (No pre-filled password, no default password hint) -->
+        <div class="space-y-1.5 pt-1">
+          <label id="authLabel" for="authInput" class="urdu-base font-bold text-[#F5EFEA] block">ایڈمنسٹریٹر پاس ورڈ درج کریں</label>
+          <input id="authInput" type="password" value="" placeholder="پاس ورڈ درج کریں..." autocomplete="off" class="w-full h-11 px-3.5 rounded-xl border border-[#3B312E] bg-[#241D1B] text-[#F5EFEA] text-sm focus:outline-none focus:border-[#E66E82]">
+          <p id="authErrorMsg" class="urdu-sm text-[#E66E82] font-bold hidden">براہ کرم پاس ورڈ درج کریں۔</p>
+        </div>
+      </div>
+
+      <button onclick="loginUser()" class="w-full h-12 rounded-2xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold flex flex-col items-center justify-center shadow-md active:scale-95 transition">
+        <span class="urdu-lg font-extrabold leading-tight">پورٹل میں داخل ہوں</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 2: MAIN OPERATIONS PORTAL (100% PURE URDU, RTL)                -->
+    <!-- ===================================================================== -->
+    <div id="screenMain" class="flex-1 min-h-0 overflow-hidden flex flex-col hidden bg-[#120E0D]">
+      
+      <!-- Top Header Strip (Coral/Rose #E87688 with high-contrast dark #120E0D text) -->
+      <div class="shrink-0 bg-[#E87688] text-[#120E0D] px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-md z-20">
+        <div class="min-w-0">
+          <h2 class="urdu-lg font-black text-[#120E0D] leading-tight truncate">گلزار مٹن شاپ راولپنڈی</h2>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="badgeCurrentRole" class="px-2.5 py-0.5 rounded-full urdu-sm font-bold bg-[#120E0D] text-[#F5EFEA] whitespace-nowrap shrink-0">مالک / ایڈمن</span>
+          <button onclick="logoutUser()" class="px-2.5 py-1 rounded-lg bg-[#1F1918] text-[#F5EFEA] border border-[#3B312E] hover:bg-[#241D1B] urdu-sm font-bold whitespace-nowrap shrink-0">لاگ آؤٹ</button>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           TAB BAR 100% PURE URDU, IN CLIENT'S EXACT ORDER:
+           گھر، عملہ، ریٹ، خریداری، ذبح، فروخت، ادھار، رپورٹس، گاہک، واٹس ایپ
+           =================================================================== -->
+      <div id="topMenuBar" class="shrink-0 bg-[#1F1918] border-b border-[#3B312E] p-2 space-y-1.5 select-none z-20">
+        <!-- Row 1 (Right to Left): گھر -> عملہ -> ریٹ -> خریداری -> ذبح -->
+        <div class="flex items-stretch gap-1.5 w-full">
+          <button onclick="setTab('home')" id="tabBtn-home" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#E66E82] text-[#120E0D] shadow-sm font-bold">
+            <span class="urdu-base font-extrabold leading-tight">گھر</span>
+          </button>
+          <button onclick="setTab('staff')" id="tabBtn-staff" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]">
+            <span class="urdu-base font-extrabold leading-tight">عملہ</span>
+          </button>
+          <button onclick="setTab('rates')" id="tabBtn-rates" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]">
+            <span class="urdu-base font-extrabold leading-tight">ریٹ</span>
+          </button>
+          <button onclick="setTab('buy')" id="tabBtn-buy" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]">
+            <span class="urdu-base font-extrabold leading-tight">خریداری</span>
+          </button>
+          <button onclick="setTab('slaughter')" id="tabBtn-slaughter" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]">
+            <span class="urdu-base font-extrabold leading-tight">ذبح</span>
+          </button>
+        </div>
+
+        <!-- Row 2 (Right to Left): فروخت -> ادھار -> رپورٹس -> گاہک -> واٹس ایپ -->
+        <div class="flex items-stretch gap-1.5 w-full">
+          <button onclick="setTab('sell')" id="tabBtn-sell" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]">
+            <span class="urdu-base font-extrabold leading-tight">فروخت</span>
+          </button>
+          <button onclick="setTab('credits')" id="tabBtn-credits" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]">
+            <span class="urdu-base font-extrabold leading-tight">ادھار</span>
+          </button>
+          <button onclick="setTab('reports')" id="tabBtn-reports" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]">
+            <span class="urdu-base font-extrabold leading-tight">رپورٹس</span>
+          </button>
+          <button onclick="setTab('customers')" id="tabBtn-customers" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]">
+            <span class="urdu-base font-extrabold leading-tight">گاہک</span>
+          </button>
+          <button onclick="setTab('marketing')" id="tabBtn-marketing" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]">
+            <span class="urdu-base font-extrabold leading-tight">واٹس ایپ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Main Content Container -->
+      <div class="relative flex-1 min-h-0 flex flex-col overflow-hidden bg-[#120E0D]">
+        <div id="scrollFadeTop" class="pointer-events-none absolute top-0 left-0 right-0 h-3 bg-gradient-to-b from-[#120E0D] to-transparent z-10 transition-opacity duration-200 opacity-0"></div>
+
+        <div id="mainAppContent" onscroll="handleAppScroll(this)" class="custom-scroll flex-1 overflow-y-auto min-h-0 p-3.5 pb-16 space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div id="scrollFadeBottom" class="pointer-events-none absolute bottom-0 left-0 right-0 h-5 bg-gradient-to-t from-[#120E0D]/90 to-transparent z-10 transition-opacity duration-200"></div>
+      </div>
+
+      <!-- Bottom Quick Dock -->
+      <div id="bottomDockBar" class="shrink-0 bg-[#1F1918] border-t border-[#3B312E] px-3 py-2 flex items-center justify-around relative z-20 shadow-[0_-4px_16px_rgba(0,0,0,0.4)] text-center">
+        <button onclick="setTab('home')" id="bottomDockBtn-home" class="nav-icon-btn flex flex-col items-center justify-center text-[#E66E82] font-bold hover:text-[#E87688]">
+          <span class="urdu-base font-extrabold leading-tight">گھر</span>
+        </button>
+        <button onclick="setTab('slaughter')" id="bottomDockBtn-slaughter" class="nav-icon-btn flex flex-col items-center justify-center text-[#A89C96] font-bold hover:text-[#E66E82]">
+          <span class="urdu-base font-extrabold leading-tight">ذبح</span>
+        </button>
+
+        <!-- Center Action Button (POS Sale) -->
+        <div class="flex justify-center -mt-5">
+          <button onclick="setTab('sell')" id="bottomDockBtn-sell" class="w-14 h-14 rounded-full bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] border-b-2 border-[#E66E82] flex flex-col items-center justify-center floating-center-btn active:scale-95 transition" title="فروخت">
+            <span class="urdu-base font-black leading-none">فروخت</span>
+          </button>
+        </div>
+
+        <button onclick="setTab('credits')" id="bottomDockBtn-credits" class="nav-icon-btn flex flex-col items-center justify-center text-[#A89C96] font-bold hover:text-[#E66E82]">
+          <span class="urdu-base font-extrabold leading-tight">ادھار</span>
+        </button>
+        <button onclick="setTab('reports')" id="bottomDockReportsBtn" class="nav-icon-btn flex flex-col items-center justify-center text-[#A89C96] font-bold hover:text-[#E66E82]">
+          <span class="urdu-base font-extrabold leading-tight">رپورٹس</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS & POPUPS (100% PURE URDU)                                      -->
+  <!-- ===================================================================== -->
+
+  <!-- POPUP 1: CREDIT DEFAULT ALERT MODAL -->
+  <div id="modalCreditWarning" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#241D1B] border-2 border-[#E68A3E] rounded-3xl max-w-sm w-full p-5 text-[#F5EFEA] shadow-2xl space-y-3">
+      <div class="border-b border-[#3B312E] pb-2">
+        <span class="urdu-xl font-black text-[#E68A3E] block">ادھار ڈیفالٹ انتباہ</span>
+      </div>
+      <p class="urdu-base text-[#A89C96] font-semibold">
+        اس گاہک کے ذمے پہلے سے ادھار کی رقم واجب الادا ہے:
+      </p>
+      <div class="p-3.5 rounded-2xl bg-[#120E0D] border border-[#3B312E] space-y-2">
+        <div class="flex justify-between items-center gap-2">
+          <div>
+            <span class="urdu-sm text-[#A89C96] font-bold block">گاہک کا نام</span>
+          </div>
+          <b id="debtorName" class="urdu-base text-[#F5EFEA] font-extrabold">-</b>
+        </div>
+        <div class="flex justify-between items-center gap-2">
+          <div>
+            <span class="urdu-sm text-[#A89C96] font-bold block">موبائل نمبر</span>
+          </div>
+          <b id="debtorPhone" class="mono text-sm text-[#F5EFEA] font-bold">-</b>
+        </div>
+        <div class="flex justify-between items-center gap-2 pt-2 border-t border-[#3B312E]">
+          <div>
+            <span class="urdu-base text-[#E68A3E] font-extrabold block">واجب الادا بقایا ادھار</span>
+          </div>
+          <b id="debtorBalance" class="text-lg text-[#E68A3E] urdu-base font-black">0 روپے</b>
+        </div>
+      </div>
+      <p class="urdu-sm text-[#E68A3E] font-bold leading-relaxed">
+        یہ گاہک پہلے سے مقروض ہے۔ برائے مہربانی پرانا بقایا وصول کریں یا تصدیق کر کے نیا بل جاری رکھیں۔
+      </p>
+      <div class="flex flex-col gap-2 pt-1">
+        <button id="btnAcknowledgeCreditAlert" onclick="acknowledgeCreditAlert()" class="w-full py-2.5 rounded-xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold transition flex flex-col items-center justify-center">
+          <span class="urdu-base font-extrabold">تصدیق کریں اور جاری رکھیں</span>
+        </button>
+        <button onclick="shareDebtorWhatsApp()" class="w-full py-2.5 rounded-xl bg-[#37B26C] hover:opacity-90 text-[#120E0D] font-bold transition flex flex-col items-center justify-center">
+          <span class="urdu-base font-extrabold">واٹس ایپ یاد دہانی بھیجیں</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 2: DIGITAL RECEIPT & WHATSAPP BILL SHARE -->
+  <div id="modalReceipt" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div id="printableReceipt" class="bg-[#241D1B] border border-[#3B312E] rounded-3xl max-w-sm w-full p-5 text-[#F5EFEA] shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-[#3B312E] pb-2">
+        <div>
+          <span class="urdu-lg font-black text-[#E87688] block">گلزار مٹن شاپ راولپنڈی</span>
+          <span id="receiptInvoiceNo" class="urdu-sm text-[#A89C96] block font-bold mt-0.5">بل نمبر 1003</span>
+        </div>
+        <button onclick="closeReceiptModal()" class="px-3 py-1 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#A89C96] hover:text-[#F5EFEA] urdu-sm font-bold">بند کریں</button>
+      </div>
+
+      <div class="bg-[#120E0D] p-3.5 rounded-2xl border border-[#3B312E] space-y-1.5 text-[#F5EFEA]">
+        <div class="flex justify-between items-center">
+          <span class="urdu-sm font-bold text-[#A89C96]">گاہک: <b id="receiptCustName" class="urdu-base text-[#F5EFEA]">نقد گاہک</b></span>
+          <span id="receiptDate" class="mono text-xs text-[#A89C96]">2026-11-24</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="urdu-sm text-[#A89C96]">موبائل نمبر:</span>
+          <span id="receiptCustPhoneDisplay" class="mono text-xs font-bold text-[#F5EFEA]">-</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="urdu-sm text-[#A89C96]">طریقہ ادائیگی:</span>
+          <span id="receiptPayModeDisplay" class="urdu-sm font-bold text-[#E66E82]">نقد</span>
+        </div>
+        <hr class="border-[#3B312E] my-1">
+        <div id="receiptItemsList" class="space-y-1 text-xs"></div>
+        <hr class="border-[#3B312E] my-1">
+        <div class="flex justify-between items-center">
+          <span class="urdu-sm text-[#A89C96]">رعایت فیصد:</span>
+          <span id="receiptDiscount" class="mono text-xs font-bold text-[#F5EFEA]">0%</span>
+        </div>
+        <div class="flex justify-between items-center font-black text-base text-[#F5EFEA] pt-1 border-t border-[#3B312E]">
+          <span class="urdu-base">کل بل رقم:</span>
+          <span id="receiptTotalAmount" class="urdu-base font-black text-[#F5EFEA]">0 روپے</span>
+        </div>
+        <div class="flex justify-between items-center font-bold text-sm text-[#37B26C]">
+          <span class="urdu-sm">وصول شدہ خالص رقم:</span>
+          <span id="receiptReceivedAmount" class="urdu-sm font-bold">0 روپے</span>
+        </div>
+        <div id="receiptCreditAddedRow" class="flex justify-between items-center font-bold text-sm text-[#E68A3E] hidden">
+          <span class="urdu-sm">ادھار کھاتہ میں درج رقم:</span>
+          <span id="receiptCreditAddedAmount" class="urdu-sm font-bold">0 روپے</span>
+        </div>
+        <p class="urdu-sm text-[#A89C96] pt-2 text-center font-bold">تازہ اور حلال مٹن ہماری پہچان ہے۔ شکریہ!</p>
+      </div>
+
+      <!-- Recipient Cell Verification for Direct WhatsApp Bill Share -->
+      <div class="space-y-1 bg-[#120E0D] p-2.5 rounded-xl border border-[#3B312E]">
+        <label for="receiptWhatsAppPhoneInput" class="urdu-sm font-bold text-[#37B26C] block">واٹس ایپ وصول کنندہ موبائل نمبر</label>
+        <input id="receiptWhatsAppPhoneInput" type="tel" placeholder="0300-1234567" class="w-full h-9 px-3 rounded-lg border border-[#3B312E] mono text-xs bg-[#241D1B] text-[#F5EFEA] focus:outline-none focus:border-[#37B26C]">
+        <p id="receiptPhoneError" class="urdu-sm text-[#E68A3E] font-bold hidden">واٹس ایپ بل بھیجنے کے لیے گاہک کا موبائل نمبر درج کریں۔</p>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="shareWhatsAppReceipt()" class="flex-1 py-2.5 bg-[#37B26C] hover:opacity-90 text-[#120E0D] font-bold rounded-xl flex flex-col items-center justify-center transition">
+          <span class="urdu-base font-extrabold">گاہک کو واٹس ایپ بل بھیجیں</span>
+        </button>
+        <button onclick="window.print()" class="px-4 py-2.5 bg-[#1F1918] border border-[#3B312E] text-[#F5EFEA] font-bold rounded-xl flex flex-col items-center justify-center">
+          <span class="urdu-base font-extrabold">پرنٹ کریں</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 3: THUMB VOICE ENTRY MODAL -->
+  <div id="modalVoiceEntry" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#241D1B] border-2 border-[#E66E82] rounded-3xl max-w-sm w-full p-5 text-[#F5EFEA] shadow-2xl space-y-3.5 text-center">
+      <div class="w-16 h-16 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#E66E82] flex items-center justify-center mx-auto shadow-inner">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path>
+        </svg>
+      </div>
+      <div>
+        <span class="urdu-xl font-black text-[#F5EFEA] block">آواز سے بل اندراج</span>
+      </div>
+      <p id="voiceStatusText" class="urdu-base text-[#A89C96] bg-[#120E0D] border border-[#3B312E] rounded-2xl p-3 font-semibold">
+        مائیکرو فون تیار ہے۔ آرڈر بولیں یا نیچے صوتی کمانڈ درج کریں (مثلاً: "صافی مٹن 2 کلو ادھار ملک سہیل")۔
+      </p>
+      <div class="space-y-1.5 text-right">
+        <label for="voiceTranscriptInput" class="urdu-sm font-bold text-[#A89C96] block">شناخت شدہ اردو صوتی جملہ</label>
+        <input id="voiceTranscriptInput" type="text" value="صافی مٹن 2 کلو نقد" class="w-full h-10 px-3 rounded-xl border border-[#3B312E] urdu-base bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="applyVoiceTranscriptOrder()" class="flex-1 py-2.5 rounded-xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold">
+          <span class="urdu-base font-extrabold">بل میں درج کریں</span>
+        </button>
+        <button onclick="closeVoiceModal()" class="px-4 py-2.5 rounded-xl bg-[#1F1918] border border-[#3B312E] text-[#A89C96] font-bold">
+          <span class="urdu-base">منسوخ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 4: EDIT RECEIPT & UDHAAR PAYMENT RECOVERY MODAL -->
+  <div id="modalEditCreditReceipt" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5">
+    <div class="bg-[#241D1B] border-2 border-[#E66E82] rounded-3xl max-w-sm w-full p-4 sm:p-5 text-[#F5EFEA] shadow-2xl space-y-3 max-h-[92dvh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between border-b border-[#3B312E] pb-2 gap-2">
+        <div>
+          <span class="urdu-lg font-black text-[#F5EFEA] block">رسید میں ترمیم اور ادھار وصولی</span>
+        </div>
+        <button type="button" onclick="closeEditCreditReceiptModal()" class="px-2.5 py-1 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#A89C96] hover:text-[#F5EFEA] urdu-sm font-bold shrink-0">بند کریں</button>
+      </div>
+
+      <!-- Customer & Bill Reference Summary -->
+      <div class="p-3 rounded-2xl bg-[#120E0D] border border-[#3B312E] space-y-1.5">
+        <div class="flex justify-between items-center gap-2">
+          <span class="urdu-sm text-[#A89C96] font-bold">رسید / بل حوالہ:</span>
+          <b id="editRecBillRefDisplay" class="urdu-sm font-black text-[#E66E82]">بل-1002</b>
+        </div>
+        <div class="flex justify-between items-center gap-2">
+          <span class="urdu-sm text-[#A89C96] font-bold">گاہک کا نام:</span>
+          <b id="editRecCustNameDisplay" class="urdu-base font-extrabold text-[#F5EFEA]">-</b>
+        </div>
+        <div class="flex justify-between items-center gap-2">
+          <span class="urdu-sm text-[#A89C96] font-bold">موبائل نمبر:</span>
+          <b id="editRecCustPhoneDisplay" class="mono text-xs font-bold text-[#F5EFEA]">-</b>
+        </div>
+        <div id="editRecBillBreakdownBox" class="pt-1.5 border-t border-[#3B312E] space-y-1">
+          <div class="flex justify-between items-center gap-2">
+            <span class="urdu-sm text-[#A89C96]">اس بل کی کل رقم:</span>
+            <b id="editRecBillTotalDisplay" class="urdu-sm font-bold text-[#F5EFEA]">0 روپے</b>
+          </div>
+          <div class="flex justify-between items-center gap-2">
+            <span class="urdu-sm text-[#A89C96]">بل پر پہلے وصول شدہ:</span>
+            <b id="editRecBillPrevPaidDisplay" class="urdu-sm font-bold text-[#37B26C]">0 روپے</b>
+          </div>
+        </div>
+        <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-[#3B312E]">
+          <div>
+            <span class="urdu-base font-extrabold text-[#E68A3E] block">گاہک کے ذمے کل بقایا ادھار</span>
+          </div>
+          <b id="editRecCurrentDebtDisplay" class="urdu-base font-black text-[#E68A3E]">0 روپے</b>
+        </div>
+      </div>
+
+      <!-- Quick 1-Tap Settlement Buttons -->
+      <div class="space-y-1">
+        <span class="urdu-sm font-extrabold text-[#A89C96] block">فوری انتخاب:</span>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" onclick="fillQuickUdhaarPayment('bill')" class="py-1.5 px-2 rounded-xl bg-[#120E0D] hover:bg-[#1F1918] border border-[#E66E82] text-[#E66E82] urdu-sm font-bold text-center">
+            مکمل بل بقایا
+          </button>
+          <button type="button" onclick="fillQuickUdhaarPayment('half')" class="py-1.5 px-2 rounded-xl bg-[#1F1918] hover:bg-[#3B312E] border border-[#3B312E] text-[#F5EFEA] urdu-sm font-bold text-center">
+            نصف (50%)
+          </button>
+          <button type="button" onclick="fillQuickUdhaarPayment('all')" class="py-1.5 px-2 rounded-xl bg-[#120E0D] hover:bg-[#1F1918] border border-[#37B26C] text-[#37B26C] urdu-sm font-bold text-center">
+            کل کھاتہ صاف
+          </button>
+        </div>
+      </div>
+
+      <!-- Payment Recovery & Edit Receipt Form Inputs -->
+      <div class="space-y-2.5">
+        <div class="space-y-1">
+          <div class="flex justify-between items-center">
+            <label for="editRecPayNowInput" class="urdu-sm font-extrabold text-[#F5EFEA]">1. اب وصول ہونے والی رقم (روپے)</label>
+          </div>
+          <input id="editRecPayNowInput" type="number" min="0" value="0" oninput="onEditRecPayNowChange()" class="w-full h-11 px-3.5 rounded-xl border-2 border-[#E66E82] mono text-base font-black text-[#F5EFEA] bg-[#120E0D] focus:outline-none">
+        </div>
+
+        <div id="editRecDirectTotalBox" class="space-y-1">
+          <div class="flex justify-between items-center">
+            <label for="editRecNewBillReceivedInput" class="urdu-sm font-extrabold text-[#A89C96]">2. رسید کی کل وصول شدہ رقم میں ترمیم (روپے)</label>
+          </div>
+          <input id="editRecNewBillReceivedInput" type="number" min="0" value="0" oninput="onEditRecDirectBillReceivedChange()" class="w-full h-10 px-3.5 rounded-xl border border-[#3B312E] mono text-sm font-bold text-[#37B26C] bg-[#120E0D] focus:outline-none focus:border-[#37B26C]">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <label for="editRecMethodSelect" class="urdu-sm font-extrabold text-[#A89C96] block">3. طریقہ وصولی</label>
+            <select id="editRecMethodSelect" class="w-full h-10 px-2.5 rounded-xl border border-[#3B312E] urdu-sm font-bold bg-[#120E0D] text-[#F5EFEA]">
+              <option value="نقد وصولی">نقد وصولی</option>
+              <option value="بینک ٹرانسفر">بینک ٹرانسفر</option>
+              <option value="جیز کیش / ایزی پیسہ">جیز کیش / ایزی پیسہ</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="editRecNoteInput" class="urdu-sm font-extrabold text-[#A89C96] block">4. رسید نوٹ / تفصیل</label>
+            <input id="editRecNoteInput" type="text" placeholder="ادھار واپسی..." class="w-full h-10 px-2.5 rounded-xl border border-[#3B312E] urdu-sm bg-[#120E0D] text-[#F5EFEA]">
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Remaining Udhaar Preview Box -->
+      <div class="p-3 rounded-2xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center gap-2">
+        <div>
+          <span class="urdu-base font-extrabold text-[#F5EFEA] block">وصولی کے بعد نیا بقایا ادھار</span>
+        </div>
+        <b id="editRecRemainingAfterDisplay" class="urdu-base font-black text-[#37B26C]">0 روپے</b>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="space-y-2 pt-1">
+        <button type="button" id="btnSaveEditedReceipt" onclick="saveEditedCreditReceipt(false, false)" class="w-full py-2.5 rounded-xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold flex flex-col items-center justify-center shadow-md active:scale-95 transition">
+          <span class="urdu-base font-extrabold leading-tight">وصولی محفوظ کریں اور رسید اپڈیٹ کریں</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="saveEditedCreditReceipt(true, false)" class="py-2 rounded-xl bg-[#37B26C] hover:opacity-90 text-[#120E0D] font-bold flex flex-col items-center justify-center transition">
+            <span class="urdu-sm font-extrabold leading-tight">واٹس ایپ وصولی رسید</span>
+          </button>
+          <button type="button" onclick="saveEditedCreditReceipt(false, true)" class="py-2 rounded-xl bg-[#1F1918] border border-[#3B312E] hover:bg-[#3B312E] text-[#F5EFEA] font-bold flex flex-col items-center justify-center transition">
+            <span class="urdu-sm font-extrabold leading-tight">اپڈیٹ شدہ رسید پرنٹ کریں</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION STATE & REVISION 2 BUSINESS LOGIC                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // =====================================================================
+    // SECTION 4: OPEN DECISIONS — DEFAULTS IMPLEMENTED & FLAGGED
+    // =====================================================================
+    const COST_SOLD_MODE = 'COST_OF_MEAT_SOLD'; // 'COST_OF_MEAT_SOLD' vs 'TOTAL_PURCHASES'
+    const SHOW_REPORTS_TO_STAFF = false;        // Hide Reports from Shop Staff
+    const SHOW_WHATSAPP_TO_STAFF = false;       // Hide WhatsApp & Customers from Shop Staff
+    const DIGIT_STYLE = '0-9';                  // Standard 0-9 digits everywhere
+    const ENABLE_SCRAPING = false;              // Scraping EXCLUDED
+
+    const DB_KEY = 'gulzar_mutton_db_rev2_urdu_v3';
+
+    const CUT_CATALOG = [
+      { key: 'meat', nameUr: 'صافی مٹن گوشت', nameEn: '', unit: 'کلو' },
+      { key: 'mince', nameUr: 'باریک قیمہ', nameEn: '', unit: 'کلو' },
+      { key: 'liver', nameUr: 'کلیجی', nameEn: '', unit: 'کلو' },
+      { key: 'lungs', nameUr: 'پھیپھڑے', nameEn: '', unit: 'کلو' },
+      { key: 'kidneys', nameUr: 'گردے', nameEn: '', unit: 'کلو' },
+      { key: 'heart', nameUr: 'دل', nameEn: '', unit: 'کلو' },
+      { key: 'tripe', nameUr: 'اوجھڑی', nameEn: '', unit: 'کلو' },
+      { key: 'testicles', nameUr: 'کپورے', nameEn: '', unit: 'جوڑا' },
+      { key: 'brain', nameUr: 'مغز', nameEn: '', unit: 'عدد' },
+      { key: 'head', nameUr: 'سری پائے', nameEn: '', unit: 'سیٹ' },
+      { key: 'skin', nameUr: 'کھال', nameEn: '', unit: 'عدد' }
+    ];
+
+    let appState = {
+      role: 'admin',
+      currentTab: 'home',
+      reportFilter: {
+        period: 'monthly',
+        fromDate: '2026-11-01',
+        toDate: '2026-11-24'
+      },
+      broadcastConfig: {
+        group: 'all',
+        messageType: 'rates'
+      },
+      rates: {
+        meat: 1800,
+        mince: 1800,
+        minceFee: 100,
+        liver: 1200,
+        lungs: 600,
+        kidneys: 1000,
+        heart: 1000,
+        tripe: 500,
+        testicles: 800,
+        brain: 400,
+        fat: 400,
+        head: 700,
+        trotters: 400,
+        skin: 400
+      },
+      purchases: [
+        { id: '101', date: '2026-11-20', type: 'بکرا', count: 12, weight: 318, cost: 412000, area: 'راولپنڈی منڈی', transport: 6000, labor: 3000, admin: 4500, landed: 425500 },
+        { id: '102', date: '2026-11-23', type: 'بکرا', count: 8, weight: 212, cost: 274000, area: 'راولپنڈی منڈی', transport: 4000, labor: 2000, admin: 3000, landed: 283000 }
+      ],
+      slaughter: [
+        { id: '001', date: '2026-11-20', type: 'بکرا', live: 158.0, meat: 87.0, skin: 6, liver: 5.1, lungs: 12, kidneys: 12, heart: 6, tripe: 6, testicles: 12, brain: 6, fat: 7.2, head: 6, trotters: 24, dressing: 55.1 },
+        { id: '002', date: '2026-11-24', type: 'بکرا', live: 26.5, meat: 14.6, skin: 1, liver: 0.85, lungs: 2, kidneys: 2, heart: 1, tripe: 1, testicles: 2, brain: 1, fat: 1.2, head: 1, trotters: 4, dressing: 55.1 }
+      ],
+      sales: [
+        { id: '1001', date: '2026-11-20', custName: 'عمران قریشی', custPhone: '03015556677', tokenNo: '11', items: [{ key: 'meat', name: 'صافی مٹن گوشت', nameEn: '', qty: 12.0, rate: 1800, total: 21600 }], discount: 0, grossTotal: 21600, total: 21600, amountReceived: 21600, creditAdded: 0, payment: 'cash' },
+        { id: '1002', date: '2026-11-24', custName: 'ملک سہیل', custPhone: '03338889911', tokenNo: '18', items: [{ key: 'meat', name: 'صافی مٹن گوشت', nameEn: '', qty: 2.5, rate: 1800, total: 4500 }], discount: 0, grossTotal: 4500, total: 4500, amountReceived: 0, creditAdded: 4500, payment: 'credit' }
+      ],
+      customers: [
+        { id: '1', name: 'ملک سہیل', nameEn: '', phone: '03338889911', balance: 28000, lastDate: '2026-11-24', source: 'credit', isMember: true, agreedToMessages: true, lastBillId: '1002' },
+        { id: '2', name: 'حاجی اسلم', nameEn: '', phone: '03214445566', balance: 8500, lastDate: '2026-11-22', source: 'credit', isMember: false, agreedToMessages: true, lastBillId: '0998' },
+        { id: '3', name: 'عمران قریشی', nameEn: '', phone: '03015556677', balance: 0, lastDate: '2026-11-20', source: 'sale', isMember: true, agreedToMessages: true, lastBillId: '1001' },
+        { id: '4', name: 'نعیم عباسی', nameEn: '', phone: '03451122334', balance: 0, lastDate: '2026-11-19', source: 'manual', isMember: true, agreedToMessages: false, lastBillId: '-' }
+      ],
+      creditRecoveries: [
+        { id: '201', date: '2026-11-18', custId: '1', custName: 'ملک سہیل', custPhone: '03338889911', billId: '0991', amount: 54000, method: 'نقد وصولی', note: 'کاؤنٹر پر ادھار واپسی', balanceAfter: 28000 },
+        { id: '202', date: '2026-11-21', custId: '2', custName: 'حاجی اسلم', custPhone: '03214445566', billId: '0998', amount: 30000, method: 'بینک ٹرانسفر', note: 'ماہانہ کھاتہ قسط', balanceAfter: 8500 }
+      ],
+      expenses: [
+        { date: '2026-11-01', cat: 'عملہ تنخواہیں', catEn: '', amount: 85000 },
+        { date: '2026-11-05', cat: 'دکان کرایہ', catEn: '', amount: 40000 },
+        { date: '2026-11-10', cat: 'بجلی بل', catEn: '', amount: 18200 },
+        { date: '2026-11-15', cat: 'اوزار مرمت', catEn: '', amount: 6500 }
+      ],
+      staff: [
+        { ur: 'عمران', en: '' },
+        { ur: 'کامران', en: '' },
+        { ur: 'نوید', en: '' },
+        { ur: 'ساجد', en: '' }
+      ],
+      attendance: {
+        '2026-11-24': { 'عمران': 'P', 'کامران': 'P', 'نوید': 'H', 'ساجد': 'P' }
+      }
+    };
+
+    // =====================================================================
+    // SECURITY HARDENING: PERMANENT PASSWORDS, SESSION GUARD & XSS ESCAPING
+    // =====================================================================
+    const PERMANENT_PASSWORDS = Object.freeze({
+      admin: 'admin123',
+      staff: 'staff123'
+    });
+
+    let _verifiedSession = {
+      authenticated: false,
+      role: 'admin',
+      selectedLoginRole: 'admin',
+      failedAttempts: 0,
+      lockoutUntil: 0
+    };
+
+    function escHtml(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escJs(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"')
+        .replace(/\r/g, '')
+        .replace(/\n/g, ' ')
+        .replace(/</g, '\\x3C')
+        .replace(/>/g, '\\x3E');
+    }
+
+    // Protect appState.role from console tampering (appState.role = 'admin')
+    Object.defineProperty(appState, 'role', {
+      get() {
+        return _verifiedSession.authenticated ? _verifiedSession.role : _verifiedSession.selectedLoginRole;
+      },
+      set(val) {
+        if (!_verifiedSession.authenticated && (val === 'admin' || val === 'staff')) {
+          _verifiedSession.selectedLoginRole = val;
+        }
+      },
+      enumerable: true,
+      configurable: false
+    });
+
+    function isAuthorizedAdmin() {
+      return _verifiedSession.authenticated && _verifiedSession.role === 'admin';
+    }
+
+    function requireAdminAccess(actionLabel) {
+      if (!isAuthorizedAdmin()) {
+        alert(`رسائی ممنوع! "${actionLabel}" کا اختیار صرف مالک / ایڈمنسٹریٹر کے پاس ہے۔`);
+        return false;
+      }
+      return true;
+    }
+
+    // Safe localStorage hydration (blocks prototype pollution & unauthenticated role overwrite)
+    try {
+      const saved = localStorage.getItem(DB_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved, (key, value) => {
+          if (key === '__proto__' || key === 'constructor' || key === 'prototype') return undefined;
+          return value;
+        });
+        if (parsed && typeof parsed === 'object') {
+          const allowedKeys = ['reportFilter', 'broadcastConfig', 'rates', 'purchases', 'slaughter', 'sales', 'customers', 'creditRecoveries', 'expenses', 'staff', 'attendance'];
+          allowedKeys.forEach(k => {
+            if (parsed[k] !== undefined) appState[k] = parsed[k];
+          });
+        }
+      }
+    } catch (e) {}
+
+    function saveDB() {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function fmtNum(n) {
+      return (Number(n) || 0).toLocaleString('en-US');
+    }
+
+    function toggleResponsiveWidth() {
+      const shell = document.getElementById('mobileShell');
+      if (shell) shell.classList.toggle('expanded-view');
+    }
+
+    // =====================================================================
+    // AUTHENTICATION & STRICT ADMIN vs STAFF PORTAL RIGHTS (RBAC)
+    // =====================================================================
+    function setAuthRole(role) {
+      if (role !== 'admin' && role !== 'staff') return;
+      _verifiedSession.selectedLoginRole = role;
+      const bAdmin = document.getElementById('roleBtnAdmin');
+      const bStaff = document.getElementById('roleBtnStaff');
+      const dAdmin = document.getElementById('roleDotAdmin');
+      const dStaff = document.getElementById('roleDotStaff');
+      const input = document.getElementById('authInput');
+      const label = document.getElementById('authLabel');
+      const err = document.getElementById('authErrorMsg');
+
+      if (err) err.classList.add('hidden');
+      if (input) input.value = '';
+
+      if (role === 'admin') {
+        bAdmin.className = 'p-3.5 rounded-2xl border-2 border-[#E66E82] bg-[#241D1B] cursor-pointer transition';
+        bStaff.className = 'p-3.5 rounded-2xl border border-[#3B312E] bg-[#1F1918] cursor-pointer hover:border-[#7A6F6A] transition';
+        if (dAdmin) dAdmin.className = 'w-3.5 h-3.5 rounded-full bg-[#E66E82] shrink-0';
+        if (dStaff) dStaff.className = 'w-3.5 h-3.5 rounded-full bg-[#3B312E] shrink-0';
+        label.textContent = 'ایڈمنسٹریٹر پاس ورڈ درج کریں';
+      } else {
+        bStaff.className = 'p-3.5 rounded-2xl border-2 border-[#E66E82] bg-[#241D1B] cursor-pointer transition';
+        bAdmin.className = 'p-3.5 rounded-2xl border border-[#3B312E] bg-[#1F1918] cursor-pointer hover:border-[#7A6F6A] transition';
+        if (dStaff) dStaff.className = 'w-3.5 h-3.5 rounded-full bg-[#E66E82] shrink-0';
+        if (dAdmin) dAdmin.className = 'w-3.5 h-3.5 rounded-full bg-[#3B312E] shrink-0';
+        label.textContent = 'دکان عملہ پاس ورڈ درج کریں';
+      }
+    }
+
+    function applyRoleVisibility() {
+      const isStaff = appState.role === 'staff';
+      const buyTab = document.getElementById('tabBtn-buy');
+      const repTab = document.getElementById('tabBtn-reports');
+      const bottomRepBtn = document.getElementById('bottomDockReportsBtn');
+      const custTab = document.getElementById('tabBtn-customers');
+      const waTab = document.getElementById('tabBtn-marketing');
+
+      // Staff strictly cannot see Buy, Reports, Customers, or WhatsApp
+      if (buyTab) buyTab.style.display = isStaff ? 'none' : 'flex';
+
+      const showReports = !isStaff || SHOW_REPORTS_TO_STAFF;
+      if (repTab) repTab.style.display = showReports ? 'flex' : 'none';
+      if (bottomRepBtn) bottomRepBtn.style.display = showReports ? 'flex' : 'none';
+
+      const showWhatsApp = !isStaff || SHOW_WHATSAPP_TO_STAFF;
+      if (custTab) custTab.style.display = showWhatsApp ? 'flex' : 'none';
+      if (waTab) waTab.style.display = showWhatsApp ? 'flex' : 'none';
+    }
+
+    function loginUser() {
+      const input = document.getElementById('authInput');
+      const err = document.getElementById('authErrorMsg');
+      const pass = (input?.value || '').trim();
+      const now = Date.now();
+
+      if (_verifiedSession.lockoutUntil > now) {
+        const waitSec = Math.ceil((_verifiedSession.lockoutUntil - now) / 1000);
+        if (err) {
+          err.textContent = `مسلسل غلط پاس ورڈ! سیکیورٹی لاک فعال ہے، براہ کرم ${waitSec} سیکنڈ بعد دوبارہ کوشش کریں۔`;
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (!pass) {
+        if (err) {
+          err.textContent = 'براہ کرم پاس ورڈ درج کریں۔';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const targetRole = _verifiedSession.selectedLoginRole === 'staff' ? 'staff' : 'admin';
+      const expectedPassword = PERMANENT_PASSWORDS[targetRole];
+
+      // STRICT PASSWORD VERIFICATION: Only 'admin123' for Admin and 'staff123' for Staff
+      if (pass !== expectedPassword) {
+        _verifiedSession.failedAttempts += 1;
+        if (input) input.value = '';
+        if (_verifiedSession.failedAttempts >= 5) {
+          _verifiedSession.lockoutUntil = Date.now() + 30000;
+          _verifiedSession.failedAttempts = 0;
+          if (err) {
+            err.textContent = '5 غلط کوششوں کے بعد لاگ ان 30 سیکنڈ کے لیے لاک کر دیا گیا ہے۔';
+            err.classList.remove('hidden');
+          }
+          return;
+        }
+        if (err) {
+          err.textContent = targetRole === 'admin'
+            ? 'غلط ایڈمنسٹریٹر پاس ورڈ! صرف درست ایڈمن پاس ورڈ سے ہی لاگ ان ممکن ہے۔'
+            : 'غلط عملہ پاس ورڈ! صرف درست اسٹاف پاس ورڈ سے ہی لاگ ان ممکن ہے۔';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+
+      // Authenticated successfully
+      _verifiedSession.authenticated = true;
+      _verifiedSession.role = targetRole;
+      _verifiedSession.failedAttempts = 0;
+      _verifiedSession.lockoutUntil = 0;
+
+      if (input) input.value = '';
+      if (err) err.classList.add('hidden');
+      document.getElementById('screenLogin').classList.add('hidden');
+      document.getElementById('screenMain').classList.remove('hidden');
+      document.getElementById('badgeCurrentRole').textContent = targetRole === 'admin' ? 'مالک / ایڈمن' : 'دکان عملہ';
+
+      applyRoleVisibility();
+      setTab('home');
+    }
+
+    function logoutUser() {
+      _verifiedSession.authenticated = false;
+      const input = document.getElementById('authInput');
+      if (input) input.value = '';
+      const err = document.getElementById('authErrorMsg');
+      if (err) err.classList.add('hidden');
+      document.getElementById('screenMain').classList.add('hidden');
+      document.getElementById('screenLogin').classList.remove('hidden');
+    }
+
+    // =====================================================================
+    // SCROLLING & NAVIGATION
+    // =====================================================================
+    let scrollTimeout = null;
+    function handleAppScroll(el) {
+      if (!el) el = document.getElementById('mainAppContent');
+      if (!el) return;
+
+      el.classList.add('is-scrolling');
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        el.classList.remove('is-scrolling');
+      }, 600);
+
+      const topFade = document.getElementById('scrollFadeTop');
+      const bottomFade = document.getElementById('scrollFadeBottom');
+      const hasScrolledDown = el.scrollTop > 10;
+      const canScrollMore = (el.scrollHeight - el.scrollTop - el.clientHeight) > 16;
+
+      if (topFade) topFade.style.opacity = hasScrolledDown ? '1' : '0';
+      if (bottomFade) bottomFade.style.opacity = canScrollMore ? '1' : '0';
+    }
+
+    function setTab(tab) {
+      if (appState.role === 'staff') {
+        if (tab === 'buy') return;
+        if (tab === 'reports' && !SHOW_REPORTS_TO_STAFF) return;
+        if ((tab === 'marketing' || tab === 'customers') && !SHOW_WHATSAPP_TO_STAFF) return;
+      }
+
+      appState.currentTab = tab;
+      document.querySelectorAll('.menu-tab').forEach(b => {
+        b.className = 'menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]';
+      });
+      const activeBtn = document.getElementById(`tabBtn-${tab}`);
+      if (activeBtn) {
+        activeBtn.className = 'menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#E66E82] text-[#120E0D] shadow-sm font-bold';
+      }
+      // Update bottom dock active highlight (#E66E82 active, #A89C96 inactive)
+      ['home', 'slaughter', 'credits'].forEach(dockTab => {
+        const dockEl = document.getElementById(`bottomDockBtn-${dockTab}`);
+        if (dockEl) {
+          dockEl.className = `nav-icon-btn flex flex-col items-center justify-center ${tab === dockTab ? 'text-[#E66E82] border-b-2 border-[#E66E82]' : 'text-[#A89C96]'} font-bold hover:text-[#E66E82]`;
+        }
+      });
+      const repDockEl = document.getElementById('bottomDockReportsBtn');
+      if (repDockEl) {
+        repDockEl.className = `nav-icon-btn flex flex-col items-center justify-center ${tab === 'reports' ? 'text-[#E66E82] border-b-2 border-[#E66E82]' : 'text-[#A89C96]'} font-bold hover:text-[#E66E82]`;
+      }
+      renderActiveTab();
+      const contentEl = document.getElementById('mainAppContent');
+      if (contentEl) {
+        contentEl.scrollTop = 0;
+        setTimeout(() => handleAppScroll(contentEl), 30);
+      }
+    }
+
+    // =====================================================================
+    // URDU NAME & NORMALIZED CELL MATCHING + POPUP TIMING (PDF Point 3)
+    // =====================================================================
+    let lastAlertedCustomerId = null;
+    let pendingSaveBillAfterAlert = false;
+    let activeAlertDebtor = null;
+
+    function normalizePhone(raw) {
+      if (!raw) return '';
+      let digits = String(raw).replace(/[\s\-().+]/g, '');
+      if (digits.startsWith('92') && digits.length === 12) {
+        digits = '0' + digits.slice(2);
+      }
+      return digits;
+    }
+
+    function normalizeName(raw) {
+      if (!raw) return '';
+      return String(raw)
+        .trim()
+        .toLowerCase()
+        .replace(/[^\u0600-\u06FFa-z0-9\s]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function findCustomerByNameOrCell(nameInput, cellInput) {
+      const cleanName = normalizeName(nameInput);
+      const cleanCell = normalizePhone(cellInput);
+
+      return appState.customers.find(c => {
+        const cPhone = normalizePhone(c.phone);
+        const cNameUr = normalizeName(c.name);
+        const cNameEn = normalizeName(c.nameEn || '');
+
+        const cellMatch = cleanCell.length >= 7 && cPhone && (cPhone === cleanCell || cPhone.endsWith(cleanCell) || cleanCell.endsWith(cPhone));
+        const nameMatch = cleanName.length >= 2 && (
+          (cNameUr && (cNameUr.includes(cleanName) || cleanName.includes(cNameUr))) ||
+          (cNameEn && (cNameEn.includes(cleanName) || cleanName.includes(cNameEn)))
+        );
+        return cellMatch || nameMatch;
+      });
+    }
+
+    function handleCustomerFieldComplete() {
+      const nameEl = document.getElementById('saleCustNameInput');
+      const cellEl = document.getElementById('saleCustCellInput');
+      const nameVal = nameEl ? nameEl.value.trim() : '';
+      const cellVal = cellEl ? cellEl.value.trim() : '';
+
+      if (!nameVal && !cellVal) {
+        lastAlertedCustomerId = null;
+        return;
+      }
+
+      const matched = findCustomerByNameOrCell(nameVal, cellVal);
+      if (!matched) return;
+
+      if (nameEl && !nameEl.value.trim() && matched.name) nameEl.value = matched.name;
+      if (cellEl && !cellEl.value.trim() && matched.phone) cellEl.value = matched.phone;
+
+      if (matched.balance > 0 && lastAlertedCustomerId !== matched.id) {
+        lastAlertedCustomerId = matched.id;
+        pendingSaveBillAfterAlert = false;
+        showCreditDefaultModal(matched);
+      }
+    }
+
+    function showCreditDefaultModal(debtor) {
+      activeAlertDebtor = debtor;
+      document.getElementById('debtorName').textContent = debtor.name;
+      document.getElementById('debtorPhone').textContent = debtor.phone;
+      document.getElementById('debtorBalance').textContent = fmtNum(debtor.balance) + ' روپے';
+      document.getElementById('modalCreditWarning').classList.remove('hidden');
+    }
+
+    function acknowledgeCreditAlert() {
+      document.getElementById('modalCreditWarning').classList.add('hidden');
+      if (pendingSaveBillAfterAlert) {
+        pendingSaveBillAfterAlert = false;
+        executeSaveBillAfterCheck();
+      }
+    }
+
+    function shareDebtorWhatsApp() {
+      const name = activeAlertDebtor ? activeAlertDebtor.name : document.getElementById('debtorName').textContent;
+      const phone = activeAlertDebtor ? activeAlertDebtor.phone : document.getElementById('debtorPhone').textContent;
+      const bal = activeAlertDebtor ? (fmtNum(activeAlertDebtor.balance) + ' روپے') : document.getElementById('debtorBalance').textContent;
+      const cleanPhone = normalizePhone(phone).replace(/^0/, '');
+      const msg = encodeURIComponent(`السلام علیکم محترم ${name} صاحب! گلزار مٹن شاپ راولپنڈی کی طرف سے آپ کا بقایا ادھار ${bal} واجب الادا ہے۔ برائے مہربانی ادائیگی فرما دیں۔ شکریہ!`);
+      window.open(`https://wa.me/92${cleanPhone}?text=${msg}`, '_blank');
+    }
+
+    // =====================================================================
+    // RECEIPT MODAL & DIRECT CUSTOMER WHATSAPP SHARE (100% PURE URDU)
+    // =====================================================================
+    let lastActiveSale = null;
+
+    function openReceiptModal(sale) {
+      lastActiveSale = sale;
+      document.getElementById('receiptInvoiceNo').textContent = `بل نمبر ${sale.id}` + (sale.tokenNo ? ` • ٹوکن ${sale.tokenNo}` : '');
+      document.getElementById('receiptCustName').textContent = sale.custName || 'نقد گاہک';
+      document.getElementById('receiptCustPhoneDisplay').textContent = sale.custPhone || 'درج نہیں';
+      document.getElementById('receiptDate').textContent = sale.date;
+      document.getElementById('receiptPayModeDisplay').textContent = sale.payment === 'credit' ? 'ادھار' : 'نقد';
+      document.getElementById('receiptTotalAmount').textContent = fmtNum(sale.total) + ' روپے';
+      document.getElementById('receiptReceivedAmount').textContent = fmtNum(sale.amountReceived ?? sale.total) + ' روپے';
+      document.getElementById('receiptDiscount').textContent = (sale.discount || 0) + '%';
+
+      const credRow = document.getElementById('receiptCreditAddedRow');
+      const credAmt = document.getElementById('receiptCreditAddedAmount');
+      if (sale.creditAdded && sale.creditAdded > 0) {
+        credRow.classList.remove('hidden');
+        credAmt.textContent = fmtNum(sale.creditAdded) + ' روپے';
+      } else {
+        credRow.classList.add('hidden');
+      }
+
+      const phoneInput = document.getElementById('receiptWhatsAppPhoneInput');
+      const phoneErr = document.getElementById('receiptPhoneError');
+      if (phoneInput) phoneInput.value = sale.custPhone || '';
+      if (phoneErr) phoneErr.classList.add('hidden');
+
+      const list = document.getElementById('receiptItemsList');
+      list.innerHTML = sale.items.map(it => `
+        <div class="flex justify-between items-center py-0.5 gap-2">
+          <span class="urdu-sm text-[#F5EFEA]">${escHtml(it.name)} <span class="urdu-sm text-[#A89C96]">(${escHtml(it.qty)} کلو × ${fmtNum(it.rate)} روپے)</span></span>
+          <b class="urdu-sm font-bold text-[#F5EFEA]">${fmtNum(it.total)} روپے</b>
+        </div>
+      `).join('');
+
+      document.getElementById('modalReceipt').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('modalReceipt').classList.add('hidden');
+    }
+
+    function shareWhatsAppReceipt() {
+      const phoneInput = document.getElementById('receiptWhatsAppPhoneInput');
+      const phoneErr = document.getElementById('receiptPhoneError');
+      const rawPhone = (phoneInput?.value || lastActiveSale?.custPhone || '').trim();
+      const cleanPhone = normalizePhone(rawPhone);
+
+      if (!cleanPhone || cleanPhone.length < 10) {
+        if (phoneErr) phoneErr.classList.remove('hidden');
+        if (phoneInput) phoneInput.focus();
+        return;
+      }
+      if (phoneErr) phoneErr.classList.add('hidden');
+
+      if (lastActiveSale && !lastActiveSale.custPhone) {
+        lastActiveSale.custPhone = cleanPhone;
+        upsertCustomerFromTransaction(lastActiveSale.custName, cleanPhone, 0, lastActiveSale.payment === 'credit' ? 'credit' : 'sale', lastActiveSale.id);
+        saveDB();
+      }
+
+      const name = lastActiveSale ? lastActiveSale.custName : document.getElementById('receiptCustName').textContent;
+      const total = lastActiveSale ? (fmtNum(lastActiveSale.total) + ' روپے') : document.getElementById('receiptTotalAmount').textContent;
+      const received = lastActiveSale ? (fmtNum(lastActiveSale.amountReceived) + ' روپے') : total;
+      const payLabel = (lastActiveSale && lastActiveSale.payment === 'credit') ? 'ادھار' : 'نقد';
+      const waTarget = '92' + cleanPhone.replace(/^0/, '');
+
+      const text = encodeURIComponent(
+        `*گلزار مٹن شاپ راولپنڈی*\n` +
+        `بل نمبر: ${lastActiveSale ? lastActiveSale.id : '1001'}\n` +
+        `گاہک: ${name}\n` +
+        `فون: ${cleanPhone}\n` +
+        `طریقہ ادائیگی: ${payLabel}\n` +
+        `کل بل: ${total}\n` +
+        `وصول شدہ رقم: ${received}\n` +
+        `تازہ اور حلال مٹن کی خریداری کا شکریہ!`
+      );
+      window.open(`https://wa.me/${waTarget}?text=${text}`, '_blank');
+    }
+
+    // =====================================================================
+    // SELL SCREEN CART & BILLING STATE
+    // =====================================================================
+    let currentSaleWeight = 2.5;
+    let currentSalePayMode = 'cash';
+    let activeCart = [
+      { key: 'meat', name: 'صافی مٹن گوشت', nameEn: '', qty: 2.5, rate: 1800, total: 4500 }
+    ];
+    let saleAmountReceivedDirty = false;
+
+    function upsertCustomerFromTransaction(name, phone, addedCreditAmount, sourceType, billId) {
+      const cleanPhone = normalizePhone(phone);
+      const cleanName = (name || '').trim();
+      const today = new Date().toISOString().slice(0, 10);
+
+      let existing = findCustomerByNameOrCell(cleanName, cleanPhone);
+      if (existing) {
+        if (cleanName && cleanName !== 'نقد گاہک') existing.name = cleanName;
+        if (cleanPhone) existing.phone = cleanPhone;
+        if (addedCreditAmount > 0) {
+          existing.balance = (Number(existing.balance) || 0) + addedCreditAmount;
+          existing.source = 'credit';
+        }
+        existing.lastDate = today;
+        if (billId) existing.lastBillId = billId;
+        return existing;
+      } else {
+        const newCust = {
+          id: String(appState.customers.length + 1),
+          name: cleanName || 'گاہک',
+          nameEn: '',
+          phone: cleanPhone || '',
+          balance: addedCreditAmount > 0 ? addedCreditAmount : 0,
+          lastDate: today,
+          source: addedCreditAmount > 0 ? 'credit' : (sourceType || 'sale'),
+          isMember: false,
+          agreedToMessages: true,
+          lastBillId: billId || '-'
+        };
+        appState.customers.unshift(newCust);
+        return newCust;
+      }
+    }
+
+    // =====================================================================
+    // DYNAMIC TAB RENDERING — 100% PURE URDU (ZERO ENGLISH WORDS)
+    // =====================================================================
+    function renderActiveTab() {
+      const container = document.getElementById('mainAppContent');
+      let tab = appState.currentTab;
+      const isStaffRole = appState.role === 'staff';
+
+      // RBAC Guard: Staff cannot render Admin-only tabs even via console manipulation
+      if (isStaffRole && (tab === 'buy' || (tab === 'reports' && !SHOW_REPORTS_TO_STAFF) || ((tab === 'marketing' || tab === 'customers') && !SHOW_WHATSAPP_TO_STAFF))) {
+        tab = 'home';
+        appState.currentTab = 'home';
+      }
+
+      // -------------------------------------------------------------------
+      // 1. HOME TAB (گھر)
+      // -------------------------------------------------------------------
+      if (tab === 'home') {
+        const todayDressedKg = appState.slaughter.reduce((s, x) => s + (x.meat || 0), 0);
+        const todayMeatSold = appState.sales.flatMap(s => s.items).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+        const todaySalesRs = appState.sales.reduce((s, x) => s + (Number(x.total) || 0), 0);
+        const todayCash = appState.sales.filter(x => x.payment === 'cash').reduce((s, x) => s + (Number(x.total) || 0), 0);
+        const todayCredit = appState.sales.filter(x => x.payment === 'credit').reduce((s, x) => s + (Number(x.total) || 0), 0);
+        const totalUdhaar = appState.customers.reduce((s, c) => s + (Number(c.balance) || 0), 0);
+
+        container.innerHTML = `
+          <!-- Hero Turnover Card -->
+          <div class="p-4 rounded-3xl bg-[#241D1B] border border-[#3B312E] text-[#F5EFEA] space-y-2 shadow-sm">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <span class="urdu-lg font-extrabold text-[#A89C96] block">آج کی کل فروخت آمدنی</span>
+              </div>
+              <span class="bg-[#1F1918] border border-[#3B312E] text-[#F5EFEA] px-2.5 py-0.5 rounded-full mono text-xs font-bold">2026-11-24</span>
+            </div>
+            <div class="text-2xl font-black urdu-xl text-[#F5EFEA]">${fmtNum(todaySalesRs)} روپے</div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#3B312E]">
+              <div>
+                <span class="urdu-sm text-[#A89C96] font-bold block">نقد فروخت</span>
+                <b class="urdu-base font-extrabold text-[#37B26C]">${fmtNum(todayCash)} روپے</b>
+              </div>
+              <div>
+                <span class="urdu-sm text-[#A89C96] font-bold block">ادھار فروخت</span>
+                <b class="urdu-base font-extrabold text-[#E68A3E]">${fmtNum(todayCredit)} روپے</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="insta-card p-3.5 rounded-2xl">
+              <span class="urdu-base font-extrabold text-[#A89C96] block">فروخت شدہ گوشت</span>
+              <div class="text-xl font-black urdu-lg text-[#F5EFEA] mt-1">${todayMeatSold.toFixed(1)} کلو</div>
+              <span class="urdu-sm text-[#37B26C] font-semibold mt-0.5 block">کاؤنٹر اسٹاک فعال ہے</span>
+            </div>
+
+            <div class="insta-card p-3.5 rounded-2xl">
+              <span class="urdu-base font-extrabold text-[#A89C96] block">تیار شدہ صافی گوشت</span>
+              <div class="text-xl font-black urdu-lg text-[#F5EFEA] mt-1">${todayDressedKg.toFixed(1)} کلو</div>
+              <span class="urdu-sm text-[#A89C96] mt-0.5 block"><span class="mono">${appState.slaughter.length}</span> ذبح ریکارڈز</span>
+            </div>
+          </div>
+
+          <div class="insta-card p-3.5 rounded-2xl flex justify-between items-center gap-2">
+            <div>
+              <span class="urdu-base font-extrabold text-[#A89C96] block">کل بقایا ادھار بیلنس</span>
+            </div>
+            <div class="text-left shrink-0">
+              <span class="urdu-lg font-black text-[#E68A3E] block">${fmtNum(totalUdhaar)} روپے</span>
+              <button onclick="setTab('credits')" class="urdu-sm text-[#E66E82] font-bold hover:underline">کھاتہ دیکھیں</button>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button onclick="setTab('sell')" class="py-2.5 min-h-[52px] rounded-2xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] flex flex-col items-center justify-center shadow-sm active:scale-95 transition">
+              <span class="urdu-lg font-extrabold">نیا بل بنائیں</span>
+            </button>
+            <button onclick="setTab('slaughter')" class="py-2.5 min-h-[52px] rounded-2xl bg-[#241D1B] border border-[#3B312E] hover:border-[#E66E82] text-[#F5EFEA] flex flex-col items-center justify-center shadow-sm active:scale-95 transition">
+              <span class="urdu-lg font-extrabold">روزانہ ذبح اندراج</span>
+            </button>
+            <button onclick="setTab('rates')" class="py-2.5 rounded-2xl bg-[#241D1B] border border-[#3B312E] hover:bg-[#1F1918] text-[#F5EFEA] flex flex-col items-center justify-center">
+              <span class="urdu-base font-extrabold">آج کے ریٹ</span>
+            </button>
+            <button onclick="setTab('credits')" class="py-2.5 rounded-2xl bg-[#241D1B] border border-[#3B312E] hover:bg-[#1F1918] text-[#F5EFEA] flex flex-col items-center justify-center">
+              <span class="urdu-base font-extrabold">ادھار کھاتہ</span>
+            </button>
+          </div>
+        `;
+      }
+
+      // -------------------------------------------------------------------
+      // 2. SLAUGHTER TAB (ذبح)
+      // -------------------------------------------------------------------
+      else if (tab === 'slaughter') {
+        container.innerHTML = `
+          <div class="insta-card p-3.5 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">روزانہ ذبح اور وزن ریکارڈ</b>
+              </div>
+              <select id="slaughterAnimalType" class="px-2.5 py-1.5 rounded-xl border border-[#3B312E] font-bold urdu-sm bg-[#120E0D] text-[#E66E82] shrink-0">
+                <option value="بکرا / بھیڑ">بکرا / بھیڑ</option>
+                <option value="بکرا">بکرا</option>
+                <option value="بھیڑ / دنبہ">بھیڑ / دنبہ</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E]">
+                <span class="urdu-base font-extrabold text-[#A89C96] block">زندہ وزن (کلو)</span>
+                <input id="slLiveWt" type="number" step="0.1" value="26.5" oninput="calculateSlaughterDressing()" class="w-full text-2xl font-black mono text-[#F5EFEA] bg-transparent focus:outline-none mt-1">
+              </div>
+              <div class="p-3 rounded-xl bg-[#120E0D] border border-[#E66E82]">
+                <span class="urdu-base font-extrabold text-[#A89C96] block">صافی گوشت (کلو)</span>
+                <input id="slMeatWt" type="number" step="0.1" value="14.6" oninput="calculateSlaughterDressing()" class="w-full text-2xl font-black mono text-[#E66E82] bg-transparent focus:outline-none mt-1">
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] flex items-center justify-between gap-2">
+              <div>
+                <span class="urdu-base font-extrabold text-[#A89C96] block">صافی گوشت اوسط فیصد (معیار 50% تا 56%)</span>
+              </div>
+              <span id="slDressingVal" class="text-2xl font-black mono text-[#F5EFEA]">55.1%</span>
+            </div>
+          </div>
+
+          <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+            <div>
+              <span class="urdu-base font-extrabold text-[#F5EFEA] block">اعضاء اور دیگر حصوں کی تفصیل (عدد / کلو)</span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">کھال (عدد)</span>
+                </div>
+                <input id="slSkin" type="number" value="1" class="w-12 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">کلیجی (کلو)</span>
+                </div>
+                <input id="slLiver" type="number" step="0.05" value="0.85" class="w-14 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">پھیپھڑے (عدد)</span>
+                </div>
+                <input id="slLungs" type="number" value="2" class="w-12 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">گردے (عدد)</span>
+                </div>
+                <input id="slKidneys" type="number" value="2" class="w-12 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">دل (عدد)</span>
+                </div>
+                <input id="slHeart" type="number" value="1" class="w-12 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">اوجھڑی (عدد)</span>
+                </div>
+                <input id="slTripe" type="number" value="1" class="w-12 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">کپورے (عدد)</span>
+                </div>
+                <input id="slTesticles" type="number" value="2" class="w-12 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">مغز (عدد)</span>
+                </div>
+                <input id="slBrain" type="number" value="1" class="w-12 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">چربی (کلو)</span>
+                </div>
+                <input id="slFat" type="number" step="0.1" value="1.2" class="w-14 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">سری (عدد)</span>
+                </div>
+                <input id="slHead" type="number" value="1" class="w-12 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center col-span-2">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">پائے (عدد)</span>
+                </div>
+                <input id="slTrotters" type="number" value="4" class="w-14 text-left font-black mono bg-[#241D1B] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-1.5 py-0.5">
+              </div>
+            </div>
+
+            <button onclick="saveSlaughterEntry()" class="w-full h-12 mt-1 rounded-xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold flex flex-col items-center justify-center shadow-sm active:scale-95 transition">
+              <span class="urdu-lg font-extrabold leading-tight">ذبح ریکارڈ محفوظ کریں</span>
+            </button>
+          </div>
+        `;
+      }
+
+      // -------------------------------------------------------------------
+      // 3. SELL TAB (فروخت)
+      // -------------------------------------------------------------------
+      else if (tab === 'sell') {
+        const cartSubtotal = activeCart.reduce((s, item) => s + item.total, 0);
+
+        container.innerHTML = `
+          <!-- Product Cut Selection Card -->
+          <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="urdu-base font-extrabold text-[#F5EFEA] block">گوشت کی قسم منتخب کریں</span>
+              </div>
+              <span class="urdu-sm font-bold text-[#E66E82] shrink-0">ریٹ: <b>${fmtNum(appState.rates.meat)} روپے فی کلو</b></span>
+            </div>
+
+            <select id="saleCutSelect" onchange="updateSaleLinePrice()" class="w-full h-11 px-3 rounded-xl border border-[#3B312E] font-bold urdu-base bg-[#120E0D] text-[#F5EFEA]">
+              <option value="meat">صافی مٹن گوشت — ${fmtNum(appState.rates.meat)} روپے فی کلو</option>
+              <option value="mince">باریک قیمہ — ${fmtNum(appState.rates.mince)} روپے فی کلو + ${fmtNum(appState.rates.minceFee)} روپے پسوائی</option>
+              <option value="liver">کلیجی — ${fmtNum(appState.rates.liver)} روپے فی کلو</option>
+              <option value="lungs">پھیپھڑے — ${fmtNum(appState.rates.lungs)} روپے فی کلو</option>
+              <option value="kidneys">گردے — ${fmtNum(appState.rates.kidneys)} روپے فی کلو</option>
+              <option value="heart">دل — ${fmtNum(appState.rates.heart)} روپے فی کلو</option>
+              <option value="tripe">اوجھڑی — ${fmtNum(appState.rates.tripe)} روپے فی کلو</option>
+              <option value="testicles">کپورے — ${fmtNum(appState.rates.testicles)} روپے فی جوڑا</option>
+              <option value="brain">مغز — ${fmtNum(appState.rates.brain)} روپے فی عدد</option>
+              <option value="head">سری پائے — ${fmtNum(appState.rates.head)} روپے فی سیٹ</option>
+              <option value="skin">کھال — ${fmtNum(appState.rates.skin)} روپے فی عدد</option>
+            </select>
+
+            <!-- Stepper & Quick Weight Buttons -->
+            <div class="flex items-center justify-between bg-[#120E0D] p-2.5 rounded-xl border border-[#3B312E]">
+              <div>
+                <span class="urdu-base font-extrabold text-[#A89C96] block">وزن / مقدار (کلو)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="changeSaleWeight(-0.5)" class="w-8 h-8 bg-[#241D1B] border border-[#3B312E] rounded-lg font-bold text-[#F5EFEA] hover:bg-[#1F1918]">-</button>
+                <b id="saleWeightDisplay" class="urdu-sm font-black text-[#F5EFEA] px-1.5">${currentSaleWeight.toFixed(2)} کلو</b>
+                <button onclick="changeSaleWeight(0.5)" class="w-8 h-8 bg-[#E66E82] text-[#120E0D] rounded-lg font-bold hover:bg-[#E87688]">+</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 text-center font-bold urdu-sm">
+              <button onclick="setSaleWeight(0.5)" class="py-1.5 bg-[#1F1918] border border-[#3B312E] text-[#A89C96] hover:text-[#F5EFEA] rounded-lg">0.5 کلو</button>
+              <button onclick="setSaleWeight(1.0)" class="py-1.5 bg-[#1F1918] border border-[#3B312E] text-[#A89C96] hover:text-[#F5EFEA] rounded-lg">1.0 کلو</button>
+              <button onclick="setSaleWeight(2.0)" class="py-1.5 bg-[#1F1918] border border-[#3B312E] text-[#A89C96] hover:text-[#F5EFEA] rounded-lg">2.0 کلو</button>
+              <button onclick="setSaleWeight(2.5)" class="py-1.5 bg-[#E66E82] text-[#120E0D] rounded-lg">2.5 کلو</button>
+            </div>
+
+            <button onclick="addToSaleCart()" class="w-full h-11 rounded-xl bg-[#1F1918] border border-[#3B312E] hover:border-[#E66E82] text-[#F5EFEA] font-bold flex flex-col items-center justify-center active:scale-95 transition">
+              <span class="urdu-base font-extrabold leading-tight">بل میں شامل کریں</span>
+            </button>
+
+            <!-- Active Bill Items List -->
+            <div class="pt-2 border-t border-[#3B312E] space-y-1.5">
+              <div class="flex justify-between items-center">
+                <span class="urdu-sm font-extrabold text-[#A89C96]">بل میں شامل اشیاء</span>
+                <span id="cartCountBadge" class="urdu-sm px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#E66E82] font-bold">${activeCart.length} اشیاء</span>
+              </div>
+              <div id="cartItemList" class="space-y-1">
+                ${activeCart.map((it, idx) => `
+                  <div class="flex justify-between items-center py-1.5 px-2.5 rounded-lg bg-[#120E0D] border border-[#3B312E] gap-2">
+                    <div>
+                      <b class="urdu-sm text-[#F5EFEA] block">${escHtml(it.name)}</b>
+                      <span class="text-[#A89C96] urdu-sm">${escHtml(it.qty)} کلو × ${fmtNum(it.rate)} روپے</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="font-black urdu-sm text-[#F5EFEA]">${fmtNum(it.total)} روپے</span>
+                      ${activeCart.length > 1 ? `<button onclick="removeCartItem(${idx})" class="text-[#E66E82] text-xs font-bold px-1">×</button>` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- FINAL PAYMENT BILL CARD — CLIENT'S EXACT FIELD ORDER -->
+          <div class="insta-card p-3.5 rounded-2xl space-y-3">
+            <div class="border-b border-[#3B312E] pb-2 flex justify-between items-center">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">حتمی بل اور ادائیگی</b>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#E68A3E] urdu-sm font-bold">ادھار کھاتہ منسلک</span>
+            </div>
+
+            <!-- 1. Cash / Credit -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-center">
+                <label class="urdu-sm font-extrabold text-[#A89C96]">1. طریقہ ادائیگی (نقد / ادھار)</label>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setSalePayMode('cash')" id="btnPayCash" class="h-11 rounded-xl ${currentSalePayMode === 'cash' ? 'bg-[#37B26C] text-[#120E0D]' : 'bg-[#1F1918] border border-[#3B312E] text-[#A89C96]'} font-bold flex flex-col items-center justify-center transition">
+                  <span class="urdu-base font-extrabold leading-tight">نقد</span>
+                </button>
+                <button type="button" onclick="setSalePayMode('credit')" id="btnPayCredit" class="h-11 rounded-xl ${currentSalePayMode === 'credit' ? 'bg-[#E68A3E] text-[#120E0D]' : 'bg-[#1F1918] border border-[#3B312E] text-[#A89C96]'} font-bold flex flex-col items-center justify-center transition">
+                  <span class="urdu-base font-extrabold leading-tight">ادھار</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Buyer Name (Separate Field) -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-center">
+                <label for="saleCustNameInput" class="urdu-sm font-extrabold text-[#A89C96]">2. گاہک کا نام</label>
+              </div>
+              <input id="saleCustNameInput" type="text" onchange="handleCustomerFieldComplete()" onblur="handleCustomerFieldComplete()" placeholder="گاہک کا نام درج کریں..." class="w-full h-10 px-3.5 rounded-xl border border-[#3B312E] urdu-base bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
+            </div>
+
+            <!-- 3. Cell Number (Separate Field) -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-center">
+                <label for="saleCustCellInput" class="urdu-sm font-extrabold text-[#A89C96]">3. موبائل نمبر</label>
+              </div>
+              <input id="saleCustCellInput" type="tel" onchange="handleCustomerFieldComplete()" onblur="handleCustomerFieldComplete()" placeholder="0300-1234567" class="w-full h-10 px-3.5 rounded-xl border border-[#3B312E] mono text-xs bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
+            </div>
+
+            <!-- 4. Token / Code No & 5. Membership Discount % -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="space-y-1">
+                <label for="saleTokenInput" class="urdu-sm font-extrabold text-[#A89C96] block">4. ٹوکن / کوڈ نمبر</label>
+                <input id="saleTokenInput" type="text" placeholder="ٹوکن-42" class="w-full h-10 px-3 rounded-xl border border-[#3B312E] urdu-sm bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
+              </div>
+              <div class="space-y-1">
+                <label for="saleDiscountInput" class="urdu-sm font-extrabold text-[#A89C96] block">5. ممبرشپ رعایت %</label>
+                <input id="saleDiscountInput" type="number" min="0" max="100" value="0" oninput="calculateSaleNetTotal()" class="w-full h-10 px-3 rounded-xl border border-[#3B312E] mono text-xs bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
+              </div>
+            </div>
+
+            <!-- 6. Total Bill Amount -->
+            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center gap-2">
+              <div>
+                <span class="urdu-base font-extrabold text-[#F5EFEA] block">6. کل بل رقم</span>
+              </div>
+              <span id="saleNetTotalDisplay" class="urdu-lg font-black text-[#F5EFEA]">${fmtNum(cartSubtotal)} روپے</span>
+            </div>
+
+            <!-- 7. Net Bill Amount Received -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-center">
+                <label for="saleAmountReceivedInput" class="urdu-sm font-extrabold text-[#A89C96]">7. وصول شدہ خالص رقم (روپے)</label>
+              </div>
+              <input id="saleAmountReceivedInput" type="number" value="${currentSalePayMode === 'credit' ? 0 : cartSubtotal}" oninput="saleAmountReceivedDirty = true; updateCreditRemainderPreview()" class="w-full h-11 px-3.5 rounded-xl border-2 border-[#37B26C] mono text-sm font-black text-[#37B26C] bg-[#120E0D] focus:outline-none">
+              <p id="saleCreditPreviewNote" class="urdu-sm text-[#A89C96] font-bold"></p>
+            </div>
+
+            <!-- Save Bill Button -->
+            <button type="button" onclick="finalizeAndSaveBill()" class="w-full h-12 rounded-2xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold flex flex-col items-center justify-center shadow-md active:scale-95 transition">
+              <span class="urdu-lg font-extrabold leading-tight">بل محفوظ کریں</span>
+            </button>
+          </div>
+
+          <!-- Large Microphone Button within Thumb Reach -->
+          <div class="pt-1 pb-2 flex justify-center">
+            <button type="button" id="thumbVoiceEntryBtn" onclick="openThumbVoiceModal()" class="w-full py-3 px-4 rounded-2xl bg-[#241D1B] border border-[#3B312E] hover:border-[#E66E82] text-[#F5EFEA] thumb-mic-btn flex items-center justify-center gap-3 active:scale-95 transition">
+              <span class="w-11 h-11 rounded-full bg-[#E66E82] text-[#120E0D] flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path>
+                </svg>
+              </span>
+              <div class="text-right">
+                <span class="urdu-base font-extrabold block leading-tight">آواز سے بل لکھوائیں — مائیکرو فون بٹن</span>
+              </div>
+            </button>
+          </div>
+        `;
+        updateCreditRemainderPreview();
+      }
+
+      // -------------------------------------------------------------------
+      // 4. BUY TAB (خریداری — Admin Only)
+      // -------------------------------------------------------------------
+      else if (tab === 'buy') {
+        container.innerHTML = `
+          <div class="insta-card p-3.5 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">منڈی خریداری اور لاگت</b>
+              </div>
+              <span class="px-2.5 py-0.5 bg-[#120E0D] border border-[#3B312E] text-[#E87688] font-bold urdu-sm rounded-full shrink-0">مخصوص ایڈمن</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="urdu-sm font-bold text-[#A89C96] block">جانوروں کی تعداد</label>
+                <input id="buyCount" type="number" value="12" oninput="calculateBuyLanded()" class="w-full h-10 px-3 mt-1 rounded-xl border border-[#3B312E] bg-[#120E0D] text-[#F5EFEA] mono text-xs font-bold">
+              </div>
+              <div>
+                <label class="urdu-sm font-bold text-[#A89C96] block">کل زندہ وزن (کلو)</label>
+                <input id="buyWeight" type="number" value="318" oninput="calculateBuyLanded()" class="w-full h-10 px-3 mt-1 rounded-xl border border-[#3B312E] bg-[#120E0D] text-[#F5EFEA] mono text-xs font-bold">
+              </div>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-sm font-bold text-[#F5EFEA] block">جانوروں کی اصل قیمت (روپے)</span>
+                </div>
+                <input id="buyCost" type="number" value="412000" oninput="calculateBuyLanded()" class="w-28 text-left font-black mono text-xs bg-[#120E0D] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-2 py-1">
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-sm font-bold text-[#F5EFEA] block">گاڑی کرایہ (روپے)</span>
+                </div>
+                <input id="buyTransport" type="number" value="6000" oninput="calculateBuyLanded()" class="w-24 text-left mono text-xs bg-[#120E0D] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-2 py-1">
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-sm font-bold text-[#F5EFEA] block">مزدوری و لوڈنگ (روپے)</span>
+                </div>
+                <input id="buyLabor" type="number" value="3000" oninput="calculateBuyLanded()" class="w-24 text-left mono text-xs bg-[#120E0D] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-2 py-1">
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-sm font-bold text-[#F5EFEA] block">منڈی پرچی فیس (روپے)</span>
+                </div>
+                <input id="buyAdmin" type="number" value="4500" oninput="calculateBuyLanded()" class="w-24 text-left mono text-xs bg-[#120E0D] text-[#F5EFEA] border border-[#3B312E] rounded-lg px-2 py-1">
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center gap-2">
+              <div>
+                <span class="urdu-base font-extrabold text-[#F5EFEA] block">کل بمعہ اخراجات لاگت</span>
+                <span id="buyPerKgDisplay" class="urdu-sm text-[#A89C96] font-bold block mt-0.5">فی کلو زندہ لاگت: 1,338 روپے فی کلو</span>
+              </div>
+              <span id="buyLandedTotalDisplay" class="urdu-lg font-black text-[#E66E82]">425,500 روپے</span>
+            </div>
+
+            <button onclick="savePurchaseLot()" class="w-full h-12 rounded-xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold flex flex-col items-center justify-center shadow-sm active:scale-95 transition">
+              <span class="urdu-lg font-extrabold leading-tight">خریداری ریکارڈ محفوظ کریں</span>
+            </button>
+          </div>
+        `;
+      }
+
+      // -------------------------------------------------------------------
+      // 5. RATES TAB (ریٹ — Admin edits master rates; Staff views read-only)
+      // -------------------------------------------------------------------
+      else if (tab === 'rates') {
+        const readOnlyAttr = isStaffRole ? 'readonly disabled' : '';
+        const inputStyleClass = isStaffRole
+          ? 'w-24 text-left font-black mono text-xs bg-[#1F1918] text-[#A89C96] border border-[#3B312E] px-2.5 py-1 rounded-lg cursor-not-allowed'
+          : 'w-24 text-left font-black mono text-xs bg-[#120E0D] text-[#F5EFEA] border border-[#3B312E] px-2.5 py-1 rounded-lg';
+
+        container.innerHTML = `
+          <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+            <div class="flex justify-between items-center gap-2">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">روزانہ فروخت ریٹ لسٹ (روپے)</b>
+              </div>
+              ${!isStaffRole ? `
+                <button onclick="alert('گزشتہ کل کے ریٹ کاپی کر لیے گئے ہیں!')" class="px-2.5 py-1 bg-[#120E0D] border border-[#3B312E] text-[#E66E82] font-bold urdu-sm rounded-lg shrink-0">کل کے ریٹ کاپی کریں</button>
+              ` : `
+                <span class="px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#A89C96] urdu-sm font-bold shrink-0">صرف دیکھنے کے لیے</span>
+              `}
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-base font-bold text-[#F5EFEA] block">صافی مٹن گوشت (فی کلو)</span>
+                </div>
+                <input id="rate_meat" type="number" ${readOnlyAttr} value="${Number(appState.rates.meat) || 1800}" class="${inputStyleClass}">
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-base font-bold text-[#F5EFEA] block">باریک قیمہ (فی کلو)</span>
+                </div>
+                <input id="rate_mince" type="number" ${readOnlyAttr} value="${Number(appState.rates.mince) || 1800}" class="${inputStyleClass}">
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-base font-bold text-[#F5EFEA] block">قیمہ پسوائی (فی کلو)</span>
+                </div>
+                <input id="rate_minceFee" type="number" ${readOnlyAttr} value="${Number(appState.rates.minceFee) || 100}" class="${inputStyleClass}">
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-base font-bold text-[#F5EFEA] block">کلیجی (فی کلو)</span>
+                </div>
+                <input id="rate_liver" type="number" ${readOnlyAttr} value="${Number(appState.rates.liver) || 1200}" class="${inputStyleClass}">
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-base font-bold text-[#F5EFEA] block">دل اور گردے (فی کلو)</span>
+                </div>
+                <input id="rate_kidneys" type="number" ${readOnlyAttr} value="${Number(appState.rates.kidneys) || 1000}" class="${inputStyleClass}">
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-base font-bold text-[#F5EFEA] block">مغز (فی عدد)</span>
+                </div>
+                <input id="rate_brain" type="number" ${readOnlyAttr} value="${Number(appState.rates.brain) || 400}" class="${inputStyleClass}">
+              </div>
+            </div>
+
+            ${!isStaffRole ? `
+              <button onclick="saveDailyRates()" class="w-full h-12 rounded-xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold flex flex-col items-center justify-center shadow-sm active:scale-95 transition">
+                <span class="urdu-lg font-extrabold leading-tight">آج کے ریٹ محفوظ کریں</span>
+              </button>
+            ` : `
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] text-center">
+                <span class="urdu-sm font-bold text-[#A89C96] block">ریٹ میں تبدیلی کا اختیار صرف مالک / ایڈمنسٹریٹر کے پاس ہے۔</span>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // -------------------------------------------------------------------
+      // 6. STAFF & EXPENSES TAB (عملہ)
+      // -------------------------------------------------------------------
+      else if (tab === 'staff') {
+        const totalExp = appState.expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        container.innerHTML = `
+          ${!isStaffRole ? `
+            <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+              <div class="flex justify-between items-center gap-2">
+                <div>
+                  <b class="urdu-lg font-extrabold text-[#F5EFEA] block">ماہانہ دکان اخراجات</b>
+                </div>
+                <button onclick="promptAddExpense()" class="px-2.5 py-1 rounded-lg bg-[#120E0D] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold shrink-0">+ نیا خرچہ درج کریں</button>
+              </div>
+              <div class="space-y-1.5">
+                ${appState.expenses.map(e => `
+                  <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                    <div>
+                      <span class="urdu-sm font-bold text-[#F5EFEA] block">${escHtml(e.cat)}</span>
+                    </div>
+                    <b class="text-[#F5EFEA] urdu-sm font-bold">${fmtNum(e.amount)} روپے</b>
+                  </div>
+                `).join('')}
+                <div class="flex justify-between items-center pt-2 font-black text-[#E66E82] gap-2">
+                  <div>
+                    <span class="urdu-base font-extrabold block">کل ماہانہ اخراجات</span>
+                  </div>
+                  <span class="urdu-base font-black">${fmtNum(totalExp)} روپے</span>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+            <div class="flex justify-between items-center gap-2">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">عملے کی روزانہ حاضری</b>
+              </div>
+              <span class="text-xs text-[#A89C96] mono">2026-11-24</span>
+            </div>
+            ${appState.staff.map(s => {
+              const sUr = typeof s === 'string' ? s : s.ur;
+              const todayAtt = (appState.attendance['2026-11-24'] && appState.attendance['2026-11-24'][sUr]) || 'P';
+              return `
+                <div class="flex justify-between items-center p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] gap-2">
+                  <div>
+                    <span class="urdu-base font-bold text-[#F5EFEA] block">${escHtml(sUr)}</span>
+                  </div>
+                  <div class="flex gap-1.5 shrink-0">
+                    <button onclick="setStaffAtt('${escJs(sUr)}','P')" class="px-2.5 h-8 rounded-lg ${todayAtt === 'P' ? 'bg-[#37B26C] text-[#120E0D]' : 'bg-[#241D1B] border border-[#3B312E] text-[#A89C96]'} font-bold urdu-sm">حاضر</button>
+                    <button onclick="setStaffAtt('${escJs(sUr)}','A')" class="px-2.5 h-8 rounded-lg ${todayAtt === 'A' ? 'bg-[#E66E82] text-[#120E0D]' : 'bg-[#241D1B] border border-[#3B312E] text-[#A89C96]'} font-bold urdu-sm">ناغہ</button>
+                    <button onclick="setStaffAtt('${escJs(sUr)}','H')" class="px-2.5 h-8 rounded-lg ${todayAtt === 'H' ? 'bg-[#E68A3E] text-[#120E0D]' : 'bg-[#241D1B] border border-[#3B312E] text-[#A89C96]'} font-bold urdu-sm">نصف</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // -------------------------------------------------------------------
+      // 7. CREDITS TAB (ادھار کھاتہ)
+      // -------------------------------------------------------------------
+      else if (tab === 'credits') {
+        const totalDebt = appState.customers.reduce((s, c) => s + (Number(c.balance) || 0), 0);
+        const recoveries = Array.isArray(appState.creditRecoveries) ? appState.creditRecoveries : [];
+        const totalRecoveredThisMonth = recoveries.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        const creditSalesList = appState.sales.filter(s => s.payment === 'credit' || (s.creditAdded && s.creditAdded > 0) || s.wasCreditBill);
+
+        container.innerHTML = `
+          <!-- Top KPI Summary -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="insta-card p-3.5 rounded-2xl">
+              <span class="urdu-base font-extrabold text-[#A89C96] block">کل بقایا ادھار</span>
+              <div id="creditTotalDebtKpi" class="urdu-lg font-black text-[#E68A3E] mt-1">${fmtNum(totalDebt)} روپے</div>
+            </div>
+            <div class="insta-card p-3.5 rounded-2xl">
+              <span class="urdu-base font-extrabold text-[#A89C96] block">ماہانہ وصولی</span>
+              <div id="creditRecoveredKpi" class="urdu-lg font-black text-[#37B26C] mt-1">${fmtNum(totalRecoveredThisMonth)} روپے</div>
+            </div>
+          </div>
+
+          <!-- 1. Customer Credit Sheet with Receive Payment / Edit Receipt Action -->
+          <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+            <div class="flex justify-between items-center gap-2">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">گاہکوں کا ادھار کھاتہ اور وصولی</b>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#E68A3E] urdu-sm font-bold shrink-0">${appState.customers.filter(c => c.balance > 0).length} مقروض</span>
+            </div>
+
+            <div class="space-y-2">
+              ${appState.customers.map(c => `
+                <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-2">
+                  <div class="flex justify-between items-start gap-2">
+                    <div>
+                      <b class="urdu-base font-extrabold text-[#F5EFEA] block">${escHtml(c.name)}</b>
+                      <span class="text-[#A89C96] text-xs mono block mt-0.5">${escHtml(c.phone || 'درج نہیں')}</span>
+                      <span class="urdu-sm text-[#A89C96] block">آخری تاریخ: <span class="mono text-[#F5EFEA]">${escHtml(c.lastDate)}</span> ${c.lastBillId && c.lastBillId !== '-' ? `• بل نمبر <span class="mono text-[#F5EFEA]">${escHtml(c.lastBillId)}</span>` : ''}</span>
+                    </div>
+                    <div class="text-left shrink-0">
+                      <span class="urdu-sm text-[#A89C96] font-bold block">بقایا ادھار</span>
+                      <span class="font-black urdu-base block ${c.balance > 0 ? 'text-[#E68A3E]' : 'text-[#37B26C]'}">${fmtNum(c.balance)} روپے</span>
+                    </div>
+                  </div>
+
+                  <!-- Action Buttons: Receive Udhaar / Edit Receipt & WhatsApp Reminder -->
+                  <div class="flex items-center gap-2 pt-1.5 border-t border-[#3B312E]">
+                    <button type="button" onclick="openCustomerPaymentModal('${escJs(c.id)}')" class="flex-1 py-2 px-2.5 rounded-xl ${c.balance > 0 ? 'bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D]' : 'bg-[#241D1B] border border-[#3B312E] text-[#F5EFEA] hover:bg-[#1F1918]'} font-bold flex flex-col items-center justify-center transition">
+                      <span class="urdu-sm font-extrabold leading-tight">${c.balance > 0 ? 'ادھار وصولی / رسید ترمیم' : 'کھاتہ / رسید ترمیم'}</span>
+                    </button>
+                    ${c.balance > 0 ? `
+                      <button type="button" onclick="remindCustomerWhatsApp('${escJs(c.name)}', '${escJs(c.phone)}', ${Number(c.balance) || 0})" class="py-2 px-3 rounded-xl bg-[#37B26C] hover:opacity-90 text-[#120E0D] font-bold flex flex-col items-center justify-center shrink-0 transition">
+                        <span class="urdu-sm font-extrabold leading-tight">واٹس ایپ یاد دہانی</span>
+                      </button>
+                    ` : '<span class="px-2.5 py-1 rounded-lg bg-[#241D1B] border border-[#3B312E] text-[#37B26C] urdu-sm font-bold shrink-0">بقایا صاف</span>'}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 2. Credit Bills & Receipts Linked from Sell Screen -->
+          <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+            <div>
+              <b class="urdu-base font-extrabold text-[#F5EFEA] block">فروخت اسکرین سے منسلک ادھار بل اور رسیدیں</b>
+            </div>
+            <div class="space-y-2">
+              ${creditSalesList.map(s => {
+                const billTotal = Number(s.total) || 0;
+                const billPaid = Number(s.amountReceived) || 0;
+                const billRemaining = Math.max(0, billTotal - billPaid);
+                const isSettled = billRemaining === 0;
+                const isPartial = billPaid > 0 && billRemaining > 0;
+                return `
+                  <div class="p-3 rounded-xl bg-[#120E0D] border ${isSettled ? 'border-[#37B26C]' : 'border-[#E68A3E]'} space-y-2">
+                    <div class="flex justify-between items-start gap-2">
+                      <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <b class="urdu-base font-extrabold text-[#F5EFEA]">${escHtml(s.custName)}</b>
+                          <span class="px-2 py-0.5 rounded-full urdu-sm font-bold bg-[#241D1B] border border-[#3B312E] ${isSettled ? 'text-[#37B26C]' : 'text-[#E68A3E]'}">
+                            ${isSettled ? 'مکمل وصول شدہ' : isPartial ? 'جزوی وصولی' : 'واجب الادا ادھار'}
+                          </span>
+                        </div>
+                        <span class="urdu-sm text-[#A89C96] block mt-0.5"><span class="mono">${escHtml(s.custPhone || '-')}</span> • بل نمبر <span class="mono">${escHtml(s.id)}</span> • <span class="mono">${escHtml(s.date)}</span></span>
+                      </div>
+                      <div class="text-left shrink-0">
+                        <span class="urdu-sm text-[#A89C96] block">بقایا بل</span>
+                        <span class="font-black urdu-sm block ${isSettled ? 'text-[#37B26C]' : 'text-[#E68A3E]'}">${fmtNum(billRemaining)} روپے</span>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-1.5 text-center bg-[#241D1B] p-2 rounded-lg border border-[#3B312E] text-xs">
+                      <div>
+                        <span class="urdu-sm text-[#A89C96] block">کل بل</span>
+                        <b class="urdu-sm text-[#F5EFEA]">${fmtNum(billTotal)} روپے</b>
+                      </div>
+                      <div>
+                        <span class="urdu-sm text-[#A89C96] block">وصول شدہ</span>
+                        <b class="urdu-sm text-[#37B26C]">${fmtNum(billPaid)} روپے</b>
+                      </div>
+                      <div>
+                        <span class="urdu-sm text-[#A89C96] block">بقایا ادھار</span>
+                        <b class="urdu-sm ${isSettled ? 'text-[#37B26C]' : 'text-[#E68A3E]'}">${fmtNum(billRemaining)} روپے</b>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-1">
+                      <button type="button" onclick="openEditBillReceiptModal('${escJs(s.id)}')" class="flex-1 py-2 px-2.5 rounded-xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold flex flex-col items-center justify-center transition">
+                        <span class="urdu-sm font-extrabold leading-tight">رسید میں ترمیم / ادائیگی وصولی</span>
+                      </button>
+                      <button type="button" onclick="openReceiptById('${escJs(s.id)}')" class="py-2 px-3 rounded-xl bg-[#241D1B] border border-[#3B312E] hover:bg-[#1F1918] text-[#F5EFEA] font-bold flex flex-col items-center justify-center shrink-0 transition">
+                        <span class="urdu-sm font-extrabold leading-tight">رسید دیکھیں</span>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 3. Recorded Udhaar Payment Recoveries Log -->
+          <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+            <div class="flex justify-between items-center gap-2">
+              <div>
+                <b class="urdu-base font-extrabold text-[#F5EFEA] block">وصول شدہ ادھار کی رسیدیں</b>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#37B26C] urdu-sm font-bold shrink-0">${recoveries.length} رسیدیں</span>
+            </div>
+            <div class="space-y-2">
+              ${recoveries.map(r => `
+                <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center gap-2">
+                  <div>
+                    <b class="urdu-sm font-extrabold text-[#F5EFEA] block">${escHtml(r.custName)} • <span class="text-[#37B26C]">+${fmtNum(r.amount)} روپے</span></b>
+                    <span class="urdu-sm text-[#A89C96] block">رسید نمبر <span class="mono">${escHtml(r.id)}</span> • بل نمبر <span class="mono">${escHtml(r.billId || '-')}</span> • <span class="mono">${escHtml(r.date)}</span></span>
+                    <span class="urdu-sm text-[#A89C96] block">${escHtml((r.method || 'نقد وصولی').replace(/[A-Za-z—\-]/g, '').trim() || 'نقد وصولی')} ${r.note ? `• ${escHtml(r.note)}` : ''}</span>
+                  </div>
+                  <div class="flex flex-col items-end gap-1 shrink-0">
+                    <button type="button" onclick="openEditRecoveryModal('${escJs(r.id)}')" class="px-2.5 py-1 rounded-lg bg-[#241D1B] border border-[#3B312E] hover:bg-[#1F1918] text-[#F5EFEA] urdu-sm font-bold">
+                      رسید ترمیم
+                    </button>
+                    <button type="button" onclick="shareRecoveryWhatsAppById('${escJs(r.id)}')" class="px-2.5 py-0.5 rounded-lg bg-[#37B26C] text-[#120E0D] urdu-sm font-bold">
+                      واٹس ایپ
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // -------------------------------------------------------------------
+      // 8. REPORTS TAB (رپورٹس)
+      // -------------------------------------------------------------------
+      else if (tab === 'reports') {
+        const { fromDate, toDate, period } = appState.reportFilter;
+
+        const filteredSlaughter = appState.slaughter.filter(s => s.date >= fromDate && s.date <= toDate);
+        const filteredSales = appState.sales.filter(s => s.date >= fromDate && s.date <= toDate);
+        const filteredPurchases = appState.purchases.filter(p => p.date >= fromDate && p.date <= toDate);
+        const filteredExpenses = appState.expenses.filter(e => e.date >= fromDate && e.date <= toDate);
+
+        const meatDressedKg = filteredSlaughter.reduce((sum, s) => sum + (Number(s.meat) || 0), 0);
+        const meatSoldKg = filteredSales.flatMap(s => s.items).reduce((sum, it) => sum + (Number(it.qty) || 0), 0);
+        const totalRevenue = filteredSales.reduce((sum, s) => sum + (Number(s.total) || 0), 0);
+        const totalPurchasesLanded = filteredPurchases.reduce((sum, p) => sum + (Number(p.landed) || 0), 0);
+        const totalPurchaseLiveKg = filteredPurchases.reduce((sum, p) => sum + (Number(p.weight) || 0), 0);
+        const totalExpenses = filteredExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+
+        const avgDressingRatio = 0.551;
+        const estimatedDressedFromPurchases = totalPurchaseLiveKg * avgDressingRatio;
+        const costPerDressedKg = estimatedDressedFromPurchases > 0
+          ? (totalPurchasesLanded / estimatedDressedFromPurchases)
+          : 1338;
+
+        const costSoldRs = COST_SOLD_MODE === 'COST_OF_MEAT_SOLD'
+          ? Math.round(meatSoldKg * costPerDressedKg)
+          : totalPurchasesLanded;
+
+        const estimatedProfitRs = totalRevenue - costSoldRs - totalExpenses;
+
+        container.innerHTML = `
+          <div class="insta-card p-3.5 rounded-2xl space-y-3">
+            <div class="flex justify-between items-center border-b border-[#3B312E] pb-2.5 gap-2">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">کاروباری رپورٹس اور گوشوارہ</b>
+              </div>
+              <select id="reportPeriodSelect" onchange="handleReportPeriodChange(this.value)" class="h-10 px-3 rounded-xl border border-[#3B312E] urdu-sm font-bold bg-[#120E0D] text-[#E66E82] shrink-0">
+                <option value="daily" ${period === 'daily' ? 'selected' : ''}>روزانہ</option>
+                <option value="weekly" ${period === 'weekly' ? 'selected' : ''}>ہفتہ وار</option>
+                <option value="fortnightly" ${period === 'fortnightly' ? 'selected' : ''}>پندرہ روزہ</option>
+                <option value="monthly" ${period === 'monthly' ? 'selected' : ''}>ماہانہ</option>
+              </select>
+            </div>
+
+            <!-- Report Dates: From ___ To ___ -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="space-y-1">
+                <label for="reportFromDate" class="urdu-sm font-extrabold text-[#A89C96] block">تاریخ آغاز</label>
+                <input id="reportFromDate" type="date" value="${fromDate}" onchange="handleReportDateInput()" class="w-full h-10 px-2.5 border border-[#3B312E] rounded-xl text-xs mono font-bold bg-[#120E0D] text-[#F5EFEA]">
+              </div>
+              <div class="space-y-1">
+                <label for="reportToDate" class="urdu-sm font-extrabold text-[#A89C96] block">تاریخ اختتام</label>
+                <input id="reportToDate" type="date" value="${toDate}" onchange="handleReportDateInput()" class="w-full h-10 px-2.5 border border-[#3B312E] rounded-xl text-xs mono font-bold bg-[#120E0D] text-[#F5EFEA]">
+              </div>
+            </div>
+
+            <!-- Client's 3 Core Lines -->
+            <div class="p-3.5 rounded-2xl bg-[#120E0D] border border-[#3B312E] space-y-2.5">
+              <div class="border-b border-[#3B312E] pb-1.5">
+                <span class="urdu-base font-extrabold text-[#E87688] block">گوشت کی تیاری، فروخت اور لاگت کا خلاصہ</span>
+              </div>
+              
+              <!-- Line 1: Meat dressed (Kg) -->
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-3">
+                <div>
+                  <span class="urdu-base font-extrabold text-[#A89C96] block">تیار شدہ صافی گوشت</span>
+                </div>
+                <b id="repMeatDressedVal" class="urdu-base font-black text-[#F5EFEA] shrink-0">${meatDressedKg.toFixed(1)} کلو</b>
+              </div>
+
+              <!-- Line 2: Meat Sold (Kg) -->
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-3">
+                <div>
+                  <span class="urdu-base font-extrabold text-[#A89C96] block">فروخت شدہ گوشت</span>
+                </div>
+                <b id="repMeatSoldVal" class="urdu-base font-black text-[#F5EFEA] shrink-0">${meatSoldKg.toFixed(1)} کلو</b>
+              </div>
+
+              <!-- Line 3: Cost Sold (Rs) -->
+              <div class="flex justify-between items-center pt-1 gap-3">
+                <div>
+                  <span class="urdu-base font-extrabold text-[#E66E82] block">فروخت شدہ گوشت کی لاگت</span>
+                </div>
+                <b id="repCostSoldVal" class="urdu-lg font-black text-[#E66E82] shrink-0">${fmtNum(costSoldRs)} روپے</b>
+              </div>
+            </div>
+
+            <!-- Financial Breakdown -->
+            <div class="space-y-1.5 pt-1">
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">کل فروخت آمدنی</span>
+                </div>
+                <b class="text-[#37B26C] font-black urdu-sm shrink-0">${fmtNum(totalRevenue)} روپے</b>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">کل منڈی خریداری لاگت</span>
+                </div>
+                <b class="text-[#F5EFEA] font-bold urdu-sm shrink-0">${fmtNum(totalPurchasesLanded)} روپے</b>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                <div>
+                  <span class="urdu-sm font-bold text-[#A89C96] block">دکان کے آپریٹنگ اخراجات</span>
+                </div>
+                <b class="text-[#A89C96] font-bold urdu-sm shrink-0">${fmtNum(totalExpenses)} روپے</b>
+              </div>
+            </div>
+
+            <!-- Profit Line Clearly Marked as an Estimate -->
+            <div class="p-3.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center gap-3">
+              <div>
+                <span class="urdu-base font-extrabold text-[#F5EFEA] block">تخمینی خالص منافع (تخمینہ)</span>
+                <span class="urdu-sm text-[#A89C96] font-semibold block mt-0.5">بقایا اسٹاک کی گنتی تک یہ رقم تخمینہ ہے</span>
+              </div>
+              <span class="urdu-base font-black shrink-0 ${estimatedProfitRs >= 0 ? 'text-[#37B26C]' : 'text-[#E68A3E]'}">
+                ${estimatedProfitRs >= 0 ? '+' : ''}${fmtNum(estimatedProfitRs)} روپے
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      // -------------------------------------------------------------------
+      // 9. CUSTOMERS SCREEN (گاہک)
+      // -------------------------------------------------------------------
+      else if (tab === 'customers') {
+        const consentedCount = appState.customers.filter(c => c.agreedToMessages && c.phone).length;
+        const sourceLabels = {
+          sale: 'فروخت',
+          credit: 'ادھار',
+          manual: 'دستی'
+        };
+
+        container.innerHTML = `
+          <div class="insta-card p-3.5 rounded-2xl space-y-3">
+            <div class="flex justify-between items-center border-b border-[#3B312E] pb-2 gap-2">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">گاہکوں کی فہرست اور رضامندی</b>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#37B26C] urdu-sm font-bold shrink-0">${consentedCount} رضامند</span>
+            </div>
+
+            <!-- Add New Customer Form -->
+            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-2">
+              <span class="urdu-sm font-extrabold text-[#F5EFEA] block">نیا گاہک شامل کریں</span>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="newCustName" type="text" placeholder="گاہک کا نام..." class="h-9 px-2.5 rounded-lg border border-[#3B312E] urdu-sm bg-[#241D1B] text-[#F5EFEA]">
+                <input id="newCustPhone" type="tel" placeholder="0300-1234567" class="h-9 px-2.5 rounded-lg border border-[#3B312E] mono text-xs bg-[#241D1B] text-[#F5EFEA]">
+              </div>
+              <div class="flex items-center justify-between pt-1 gap-2">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="newCustConsent" type="checkbox" checked class="w-4 h-4 accent-[#E66E82] rounded">
+                  <span class="urdu-sm font-bold text-[#A89C96]">پیغامات کی اجازت</span>
+                </label>
+                <button onclick="addManualCustomer()" class="px-3 py-1.5 rounded-lg bg-[#E66E82] text-[#120E0D] urdu-sm font-bold shrink-0">شامل کریں</button>
+              </div>
+            </div>
+
+            <!-- Customers List -->
+            <div class="space-y-2">
+              ${appState.customers.map((c, idx) => `
+                <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-2">
+                  <div class="flex justify-between items-start gap-2">
+                    <div>
+                      <b class="urdu-base font-extrabold text-[#F5EFEA] block">${escHtml(c.name)}</b>
+                      <span class="mono text-xs text-[#A89C96] font-bold block mt-0.5">${escHtml(c.phone || 'نمبر موجود نہیں')}</span>
+                    </div>
+                    <div class="text-left flex flex-col items-end gap-1 shrink-0">
+                      <span class="px-2 py-0.5 rounded-full urdu-sm font-bold bg-[#241D1B] border border-[#3B312E] ${c.source === 'credit' ? 'text-[#E68A3E]' : c.source === 'sale' ? 'text-[#37B26C]' : 'text-[#A89C96]'}">
+                        ذریعہ: ${escHtml(sourceLabels[c.source] || 'فروخت')}
+                      </span>
+                      ${c.isMember ? '<span class="px-2 py-0.5 rounded-full urdu-sm font-bold bg-[#241D1B] border border-[#E66E82] text-[#E66E82]">ممبر</span>' : ''}
+                    </div>
+                  </div>
+                  <div class="flex justify-between items-center pt-1.5 border-t border-[#3B312E] gap-2">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" ${c.agreedToMessages ? 'checked' : ''} onchange="toggleCustomerConsent(${idx}, this.checked)" class="w-4 h-4 accent-[#37B26C] rounded">
+                      <div>
+                        <span class="urdu-sm font-bold text-[#A89C96] block">پیغامات وصول کرنے کی اجازت</span>
+                      </div>
+                    </label>
+                    <button onclick="toggleCustomerMember(${idx})" class="urdu-sm text-[#E66E82] font-bold hover:underline shrink-0">
+                      ${c.isMember ? 'ممبرشپ فعال' : 'ممبر بنائیں'}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-1">
+              <span class="urdu-sm font-extrabold text-[#37B26C] block">کاؤنٹر کیو آر اور کلک ٹو چیٹ شمولیت</span>
+              <p class="urdu-sm text-[#A89C96]">
+                گاہکوں کی رضامندی کے بغیر واٹس ایپ گروپس یا ویب سائٹس سے نمبر اسکریپنگ خارج ہے۔ صرف دکان کے ریکارڈ اور رضامند گاہکوں کو پیغام بھیجا جاتا ہے۔
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      // -------------------------------------------------------------------
+      // 10. WHATSAPP BROADCAST TAB (واٹس ایپ)
+      // -------------------------------------------------------------------
+      else if (tab === 'marketing') {
+        const { group, messageType } = appState.broadcastConfig;
+        const recipients = getFilteredBroadcastRecipients(group);
+
+        const messagePreviews = {
+          rates: `السلام علیکم! گلزار مٹن شاپ راولپنڈی پر آج کا تازہ حلال گوشت دستیاب ہے:\n• صافی مٹن گوشت: ${fmtNum(appState.rates.meat)} روپے فی کلو\n• باریک قیمہ: ${fmtNum(appState.rates.mince)} روپے فی کلو\n• کلیجی: ${fmtNum(appState.rates.liver)} روپے فی کلو\nآرڈر کے لیے تشریف لائیں یا رابطہ فرمائیں۔ شکریہ!`,
+          reminder: `السلام علیکم معزز گاہک! گلزار مٹن شاپ راولپنڈی کی جانب سے یاد دہانی ہے کہ آپ کے کھاتے میں ادھار بیلنس واجب الادا ہے۔ برائے مہربانی سہولت کے مطابق ادائیگی فرما دیں۔ جزاک اللہ!`,
+          offer: `السلام علیکم! گلزار مٹن شاپ راولپنڈی کے معزز ممبر گاہکوں کے لیے آج خصوصی رعایت دستیاب ہے۔ تازہ ذبح شدہ مٹن اور قیمہ پر خصوصی ڈسکاؤنٹ حاصل کریں!`
+        };
+
+        container.innerHTML = `
+          <div class="insta-card p-3.5 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-[#3B312E] pb-2 gap-2">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">واٹس ایپ پیغام رسانی</b>
+              </div>
+              <button onclick="setTab('customers')" class="px-2.5 py-1 bg-[#120E0D] border border-[#3B312E] text-[#E66E82] font-bold urdu-sm rounded-lg shrink-0">گاہک فہرست</button>
+            </div>
+
+            <!-- 1. Pick Recipient Group -->
+            <div class="space-y-1">
+              <label for="broadcastGroupSelect" class="urdu-sm font-extrabold text-[#A89C96] block">1. گاہکوں کا گروپ منتخب کریں</label>
+              <select id="broadcastGroupSelect" onchange="updateBroadcastConfig('group', this.value)" class="w-full h-11 px-3 rounded-xl border border-[#3B312E] urdu-base font-bold bg-[#120E0D] text-[#F5EFEA]">
+                <option value="all" ${group === 'all' ? 'selected' : ''}>تمام رضامند گاہک</option>
+                <option value="credit" ${group === 'credit' ? 'selected' : ''}>ادھار والے گاہک</option>
+                <option value="members" ${group === 'members' ? 'selected' : ''}>ممبر گاہک</option>
+              </select>
+            </div>
+
+            <!-- 2. Pick Message Type -->
+            <div class="space-y-1">
+              <label for="broadcastMsgSelect" class="urdu-sm font-extrabold text-[#A89C96] block">2. پیغام کی قسم منتخب کریں</label>
+              <select id="broadcastMsgSelect" onchange="updateBroadcastConfig('messageType', this.value)" class="w-full h-11 px-3 rounded-xl border border-[#3B312E] urdu-base font-bold bg-[#120E0D] text-[#F5EFEA]">
+                <option value="rates" ${messageType === 'rates' ? 'selected' : ''}>آج کے تازہ ریٹ</option>
+                <option value="reminder" ${messageType === 'reminder' ? 'selected' : ''}>ادھار ادائیگی یاد دہانی</option>
+                <option value="offer" ${messageType === 'offer' ? 'selected' : ''}>خصوصی رعایت / آفر</option>
+              </select>
+            </div>
+
+            <!-- 3. Recipient Count & Preview -->
+            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-1.5">
+              <div class="flex justify-between items-center gap-2">
+                <div>
+                  <span class="urdu-base font-extrabold text-[#F5EFEA] block">وصول کنندگان کی تعداد</span>
+                </div>
+                <span id="broadcastRecipientCountBadge" class="px-3 py-0.5 rounded-full bg-[#37B26C] text-[#120E0D] font-black urdu-base shrink-0">
+                  <span class="mono">${recipients.length}</span> گاہک
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${recipients.length > 0 ? recipients.map(r => `
+                  <span class="px-2 py-0.5 rounded-lg bg-[#241D1B] border border-[#3B312E] urdu-sm font-bold text-[#F5EFEA]">
+                    ${escHtml(r.name)} • <span class="mono text-[11px] text-[#A89C96]">${escHtml(r.phone)}</span>
+                  </span>
+                `).join('') : '<span class="urdu-sm text-[#E68A3E] font-bold">اس گروپ میں کوئی رضامند گاہک موجود نہیں۔</span>'}
+              </div>
+            </div>
+
+            <!-- Message Preview -->
+            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-1">
+              <span class="urdu-sm font-extrabold text-[#E66E82] block">پیغام کا متن</span>
+              <textarea id="broadcastTextPreview" rows="4" class="w-full bg-[#241D1B] p-2.5 rounded-lg border border-[#3B312E] urdu-sm text-[#F5EFEA] focus:outline-none">${messagePreviews[messageType]}</textarea>
+            </div>
+
+            <!-- 4. Broadcast Button -->
+            <button onclick="sendWhatsAppGroupBroadcast()" class="w-full h-12 rounded-xl bg-[#37B26C] hover:opacity-90 text-[#120E0D] font-bold flex flex-col items-center justify-center shadow-sm active:scale-95 transition">
+              <span class="urdu-base font-extrabold leading-tight">منتخب گروپ (${recipients.length} گاہکوں) کو واٹس ایپ پیغام بھیجیں</span>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // =====================================================================
+    // SELL SCREEN ACTIONS & CREDIT SHEET LINK (100% PURE URDU)
+    // =====================================================================
+    function setSaleWeight(w) {
+      currentSaleWeight = w;
+      const el = document.getElementById('saleWeightDisplay');
+      if (el) el.textContent = w.toFixed(2) + ' کلو';
+    }
+
+    function changeSaleWeight(delta) {
+      currentSaleWeight = Math.max(0.25, Math.round((currentSaleWeight + delta) * 100) / 100);
+      const el = document.getElementById('saleWeightDisplay');
+      if (el) el.textContent = currentSaleWeight.toFixed(2) + ' کلو';
+    }
+
+    function updateSaleLinePrice() {}
+
+    function addToSaleCart() {
+      const cutKey = document.getElementById('saleCutSelect')?.value || 'meat';
+      const cutObj = CUT_CATALOG.find(c => c.key === cutKey) || CUT_CATALOG[0];
+      const baseRate = Number(appState.rates[cutKey]) || 1800;
+      const effectiveRate = cutKey === 'mince' ? (baseRate + (Number(appState.rates.minceFee) || 100)) : baseRate;
+      const lineTotal = Math.round(currentSaleWeight * effectiveRate);
+
+      activeCart.push({
+        key: cutKey,
+        name: cutObj.nameUr,
+        nameEn: '',
+        qty: currentSaleWeight,
+        rate: effectiveRate,
+        total: lineTotal
+      });
+      saleAmountReceivedDirty = false;
+      renderActiveTab();
+    }
+
+    function removeCartItem(index) {
+      if (activeCart.length <= 1) return;
+      activeCart.splice(index, 1);
+      saleAmountReceivedDirty = false;
+      renderActiveTab();
+    }
+
+    function getCartNetPayable() {
+      const gross = activeCart.reduce((s, it) => s + it.total, 0);
+      const disc = Math.min(100, Math.max(0, parseFloat(document.getElementById('saleDiscountInput')?.value) || 0));
+      const net = Math.round(gross * (1 - disc / 100));
+      return { gross, disc, net };
+    }
+
+    function calculateSaleNetTotal() {
+      const { net } = getCartNetPayable();
+      const el = document.getElementById('saleNetTotalDisplay');
+      if (el) el.textContent = fmtNum(net) + ' روپے';
+
+      const recInput = document.getElementById('saleAmountReceivedInput');
+      if (recInput && !saleAmountReceivedDirty) {
+        recInput.value = currentSalePayMode === 'credit' ? 0 : net;
+      }
+      updateCreditRemainderPreview();
+    }
+
+    function setSalePayMode(mode) {
+      currentSalePayMode = mode;
+      const bCash = document.getElementById('btnPayCash');
+      const bCred = document.getElementById('btnPayCredit');
+      if (bCash && bCred) {
+        if (mode === 'cash') {
+          bCash.className = 'h-11 rounded-xl bg-[#37B26C] text-[#120E0D] font-bold flex flex-col items-center justify-center transition';
+          bCred.className = 'h-11 rounded-xl bg-[#1F1918] border border-[#3B312E] text-[#A89C96] font-bold flex flex-col items-center justify-center transition';
+        } else {
+          bCred.className = 'h-11 rounded-xl bg-[#E68A3E] text-[#120E0D] font-bold flex flex-col items-center justify-center transition';
+          bCash.className = 'h-11 rounded-xl bg-[#1F1918] border border-[#3B312E] text-[#A89C96] font-bold flex flex-col items-center justify-center transition';
+        }
+      }
+      const { net } = getCartNetPayable();
+      const recInput = document.getElementById('saleAmountReceivedInput');
+      if (recInput) {
+        recInput.value = mode === 'credit' ? 0 : net;
+        saleAmountReceivedDirty = false;
+      }
+      updateCreditRemainderPreview();
+    }
+
+    function updateCreditRemainderPreview() {
+      const { net } = getCartNetPayable();
+      const recVal = parseFloat(document.getElementById('saleAmountReceivedInput')?.value);
+      const received = isNaN(recVal) ? (currentSalePayMode === 'credit' ? 0 : net) : Math.max(0, recVal);
+      const remainder = Math.max(0, net - received);
+      const noteEl = document.getElementById('saleCreditPreviewNote');
+      if (!noteEl) return;
+
+      if (currentSalePayMode === 'credit' || remainder > 0) {
+        const creditAmt = currentSalePayMode === 'credit' && remainder === 0 ? net : remainder;
+        noteEl.textContent = `ادھار کھاتہ میں درج ہونے والی رقم: ${fmtNum(creditAmt)} روپے`;
+        noteEl.className = 'urdu-sm text-[#E68A3E] font-bold';
+      } else {
+        noteEl.textContent = `مکمل نقد رقم ${fmtNum(received)} روپے وصول شدہ۔`;
+        noteEl.className = 'urdu-sm text-[#37B26C] font-bold';
+      }
+    }
+
+    function finalizeAndSaveBill() {
+      const nameInput = document.getElementById('saleCustNameInput');
+      const cellInput = document.getElementById('saleCustCellInput');
+      const custName = (nameInput?.value || '').trim();
+      const custPhone = normalizePhone(cellInput?.value || '');
+
+      const matched = findCustomerByNameOrCell(custName, custPhone);
+      if (matched) {
+        if (nameInput && !custName) nameInput.value = matched.name;
+        if (cellInput && !custPhone) cellInput.value = matched.phone;
+      }
+
+      const { net } = getCartNetPayable();
+      const recVal = parseFloat(document.getElementById('saleAmountReceivedInput')?.value);
+      const amountReceived = isNaN(recVal) ? (currentSalePayMode === 'credit' ? 0 : net) : Math.max(0, recVal);
+      const creditRemainder = currentSalePayMode === 'credit' ? Math.max(0, net - amountReceived) || net : Math.max(0, net - amountReceived);
+
+      const finalName = (nameInput?.value || '').trim();
+      const finalPhone = normalizePhone(cellInput?.value || '');
+
+      if ((currentSalePayMode === 'credit' || creditRemainder > 0) && (!finalName || !finalPhone)) {
+        alert('ادھار بل محفوظ کرنے کے لیے گاہک کا نام اور موبائل نمبر دونوں درج کرنا لازمی ہیں تاکہ ادھار کھاتہ اپڈیٹ ہو سکے۔');
+        if (!finalName && nameInput) nameInput.focus();
+        else if (!finalPhone && cellInput) cellInput.focus();
+        return;
+      }
+
+      if (matched && matched.balance > 0) {
+        pendingSaveBillAfterAlert = true;
+        showCreditDefaultModal(matched);
+        return;
+      }
+
+      executeSaveBillAfterCheck();
+    }
+
+    function executeSaveBillAfterCheck() {
+      const nameInput = document.getElementById('saleCustNameInput');
+      const cellInput = document.getElementById('saleCustCellInput');
+      const tokenInput = document.getElementById('saleTokenInput');
+      const custName = (nameInput?.value || '').trim() || 'نقد گاہک';
+      const custPhone = normalizePhone(cellInput?.value || '');
+      const tokenNo = (tokenInput?.value || '').trim();
+
+      const { gross, disc, net } = getCartNetPayable();
+      const recVal = parseFloat(document.getElementById('saleAmountReceivedInput')?.value);
+      const amountReceived = isNaN(recVal) ? (currentSalePayMode === 'credit' ? 0 : net) : Math.max(0, recVal);
+      const creditAdded = currentSalePayMode === 'credit'
+        ? (net - amountReceived > 0 ? net - amountReceived : net)
+        : Math.max(0, net - amountReceived);
+
+      const effectivePayMode = creditAdded > 0 ? 'credit' : currentSalePayMode;
+      const newBillId = String(appState.sales.length + 1001);
+
+      const newSale = {
+        id: newBillId,
+        date: new Date().toISOString().slice(0, 10),
+        custName,
+        custPhone,
+        tokenNo,
+        items: activeCart.map(it => ({ ...it })),
+        discount: disc,
+        grossTotal: gross,
+        total: net,
+        amountReceived: creditAdded === net ? 0 : amountReceived,
+        creditAdded,
+        payment: effectivePayMode
+      };
+
+      appState.sales.push(newSale);
+
+      if (creditAdded > 0 || custPhone || (custName && custName !== 'نقد گاہک')) {
+        upsertCustomerFromTransaction(custName, custPhone, creditAdded, effectivePayMode, newBillId);
+      }
+
+      saveDB();
+      lastAlertedCustomerId = null;
+      openReceiptModal(newSale);
+    }
+
+    // =====================================================================
+    // REPORTS PERIOD & DATE SYNC
+    // =====================================================================
+    function handleReportPeriodChange(period) {
+      appState.reportFilter.period = period;
+      const today = new Date('2026-11-24T12:00:00');
+      const toStr = today.toISOString().slice(0, 10);
+      let fromDateObj = new Date(today);
+
+      if (period === 'daily') {
+        fromDateObj = new Date(today);
+      } else if (period === 'weekly') {
+        fromDateObj.setDate(today.getDate() - 6);
+      } else if (period === 'fortnightly') {
+        fromDateObj.setDate(today.getDate() - 13);
+      } else if (period === 'monthly') {
+        fromDateObj = new Date(today.getFullYear(), today.getMonth(), 1);
+      }
+
+      const year = fromDateObj.getFullYear();
+      const month = String(fromDateObj.getMonth() + 1).padStart(2, '0');
+      const day = String(fromDateObj.getDate()).padStart(2, '0');
+      appState.reportFilter.fromDate = `${year}-${month}-${day}`;
+      appState.reportFilter.toDate = toStr;
+
+      saveDB();
+      renderActiveTab();
+    }
+
+    function handleReportDateInput() {
+      const fromEl = document.getElementById('reportFromDate');
+      const toEl = document.getElementById('reportToDate');
+      if (fromEl && fromEl.value) appState.reportFilter.fromDate = fromEl.value;
+      if (toEl && toEl.value) appState.reportFilter.toDate = toEl.value;
+      saveDB();
+      renderActiveTab();
+    }
+
+    // =====================================================================
+    // CUSTOMERS SCREEN & WHATSAPP BROADCAST FLOW
+    // =====================================================================
+    function addManualCustomer() {
+      if (!requireAdminAccess('نیا گاہک شامل کرنا')) return;
+      const nameEl = document.getElementById('newCustName');
+      const phoneEl = document.getElementById('newCustPhone');
+      const consentEl = document.getElementById('newCustConsent');
+
+      const name = (nameEl?.value || '').trim();
+      const phone = normalizePhone(phoneEl?.value || '');
+      const agreed = consentEl ? consentEl.checked : true;
+
+      if (!name || !phone) {
+        alert('براہ کرم گاہک کا نام اور موبائل نمبر دونوں درج کریں۔');
+        return;
+      }
+
+      appState.customers.unshift({
+        id: String(appState.customers.length + 1),
+        name,
+        nameEn: '',
+        phone,
+        balance: 0,
+        lastDate: new Date().toISOString().slice(0, 10),
+        source: 'manual',
+        isMember: false,
+        agreedToMessages: agreed,
+        lastBillId: '-'
+      });
+      saveDB();
+      renderActiveTab();
+    }
+
+    function toggleCustomerConsent(idx, isChecked) {
+      if (!requireAdminAccess('گاہک پیغامات کی اجازت تبدیلی')) return;
+      if (appState.customers[idx]) {
+        appState.customers[idx].agreedToMessages = Boolean(isChecked);
+        saveDB();
+        renderActiveTab();
+      }
+    }
+
+    function toggleCustomerMember(idx) {
+      if (!requireAdminAccess('گاہک ممبرشپ تبدیلی')) return;
+      if (appState.customers[idx]) {
+        appState.customers[idx].isMember = !appState.customers[idx].isMember;
+        saveDB();
+        renderActiveTab();
+      }
+    }
+
+    function getFilteredBroadcastRecipients(group) {
+      return appState.customers.filter(c => {
+        if (!c.agreedToMessages || !c.phone) return false;
+        if (group === 'credit') return Number(c.balance) > 0;
+        if (group === 'members') return Boolean(c.isMember);
+        return true;
+      });
+    }
+
+    function updateBroadcastConfig(field, value) {
+      if (!requireAdminAccess('واٹس ایپ براڈکاسٹ ترتیب')) return;
+      appState.broadcastConfig[field] = value;
+      saveDB();
+      renderActiveTab();
+    }
+
+    function sendWhatsAppGroupBroadcast() {
+      if (!requireAdminAccess('واٹس ایپ گروپ براڈکاسٹ')) return;
+      const { group } = appState.broadcastConfig;
+      const recipients = getFilteredBroadcastRecipients(group);
+      const msgText = (document.getElementById('broadcastTextPreview')?.value || '').trim();
+
+      if (recipients.length === 0) {
+        alert('منتخب گروپ میں کوئی رضامند گاہک موجود نہیں ہے۔ پہلے گاہکوں کی فہرست میں پیغامات کی اجازت فعال کریں۔');
+        return;
+      }
+
+      const firstRecipient = recipients[0];
+      const cleanPhone = normalizePhone(firstRecipient.phone).replace(/^0/, '');
+      const encoded = encodeURIComponent(msgText);
+      window.open(`https://wa.me/92${cleanPhone}?text=${encoded}`, '_blank');
+    }
+
+    // =====================================================================
+    // CREDITS PAGE: EDIT RECEIPT & UDHAAR PAYMENT RECOVERY HANDLERS
+    // =====================================================================
+    let editReceiptCtx = {
+      mode: 'bill', // 'bill' | 'customer' | 'recovery'
+      custId: null,
+      billId: null,
+      recoveryId: null,
+      origBillTotal: 0,
+      origBillPaid: 0,
+      origCustomerDebt: 0,
+      origRecoveryAmt: 0
+    };
+
+    function openReceiptById(billId) {
+      const sale = appState.sales.find(s => s.id === billId);
+      if (sale) openReceiptModal(sale);
+    }
+
+    function openEditBillReceiptModal(billId) {
+      const sale = appState.sales.find(s => s.id === billId);
+      if (!sale) return;
+      const cust = findCustomerByNameOrCell(sale.custName, sale.custPhone) || appState.customers[0];
+
+      const billTotal = Number(sale.total) || 0;
+      const billPaid = Number(sale.amountReceived) || 0;
+      const billRem = Math.max(0, billTotal - billPaid);
+      const custDebt = cust ? (Number(cust.balance) || 0) : billRem;
+
+      editReceiptCtx = {
+        mode: 'bill',
+        custId: cust ? cust.id : null,
+        billId: sale.id,
+        recoveryId: null,
+        origBillTotal: billTotal,
+        origBillPaid: billPaid,
+        origCustomerDebt: custDebt,
+        origRecoveryAmt: 0
+      };
+
+      document.getElementById('editRecBillRefDisplay').textContent = `بل نمبر ${sale.id} (${sale.date})`;
+      document.getElementById('editRecCustNameDisplay').textContent = sale.custName;
+      document.getElementById('editRecCustPhoneDisplay').textContent = sale.custPhone || (cust ? cust.phone : '-');
+      document.getElementById('editRecBillTotalDisplay').textContent = fmtNum(billTotal) + ' روپے';
+      document.getElementById('editRecBillPrevPaidDisplay').textContent = fmtNum(billPaid) + ' روپے';
+      document.getElementById('editRecCurrentDebtDisplay').textContent = fmtNum(custDebt) + ' روپے';
+      document.getElementById('editRecBillBreakdownBox').classList.remove('hidden');
+      document.getElementById('editRecDirectTotalBox').classList.remove('hidden');
+
+      const defaultPayNow = billRem > 0 ? billRem : 0;
+      document.getElementById('editRecPayNowInput').value = defaultPayNow;
+      document.getElementById('editRecNewBillReceivedInput').value = billPaid + defaultPayNow;
+      document.getElementById('editRecNoteInput').value = `بل نمبر ${sale.id} ادھار وصولی`;
+      updateEditReceiptRemainingPreview(defaultPayNow);
+
+      document.getElementById('modalEditCreditReceipt').classList.remove('hidden');
+    }
+
+    function openCustomerPaymentModal(custId) {
+      const cust = appState.customers.find(c => c.id === custId);
+      if (!cust) return;
+
+      // Check if customer has an active linked credit bill
+      const linkedSale = appState.sales.find(s => s.id === cust.lastBillId) ||
+        appState.sales.slice().reverse().find(s =>
+          (normalizePhone(s.custPhone) && normalizePhone(s.custPhone) === normalizePhone(cust.phone)) ||
+          normalizeName(s.custName) === normalizeName(cust.name)
+        );
+
+      const billTotal = linkedSale ? (Number(linkedSale.total) || 0) : (Number(cust.balance) || 0);
+      const billPaid = linkedSale ? (Number(linkedSale.amountReceived) || 0) : 0;
+      const custDebt = Number(cust.balance) || 0;
+
+      editReceiptCtx = {
+        mode: linkedSale ? 'bill' : 'customer',
+        custId: cust.id,
+        billId: linkedSale ? linkedSale.id : (cust.lastBillId || '-'),
+        recoveryId: null,
+        origBillTotal: billTotal,
+        origBillPaid: billPaid,
+        origCustomerDebt: custDebt,
+        origRecoveryAmt: 0
+      };
+
+      document.getElementById('editRecBillRefDisplay').textContent = linkedSale ? `بل نمبر ${linkedSale.id}` : `کھاتہ نمبر ${cust.id}`;
+      document.getElementById('editRecCustNameDisplay').textContent = cust.name;
+      document.getElementById('editRecCustPhoneDisplay').textContent = cust.phone || '-';
+      document.getElementById('editRecBillTotalDisplay').textContent = fmtNum(billTotal) + ' روپے';
+      document.getElementById('editRecBillPrevPaidDisplay').textContent = fmtNum(billPaid) + ' روپے';
+      document.getElementById('editRecCurrentDebtDisplay').textContent = fmtNum(custDebt) + ' روپے';
+      document.getElementById('editRecBillBreakdownBox').classList.remove('hidden');
+      document.getElementById('editRecDirectTotalBox').classList.remove('hidden');
+
+      const defaultPay = custDebt > 0 ? custDebt : 0;
+      document.getElementById('editRecPayNowInput').value = defaultPay;
+      document.getElementById('editRecNewBillReceivedInput').value = billPaid + defaultPay;
+      document.getElementById('editRecNoteInput').value = 'کھاتہ ادھار واپسی';
+      updateEditReceiptRemainingPreview(defaultPay);
+
+      document.getElementById('modalEditCreditReceipt').classList.remove('hidden');
+    }
+
+    function openEditRecoveryModal(recoveryId) {
+      if (!Array.isArray(appState.creditRecoveries)) appState.creditRecoveries = [];
+      const rec = appState.creditRecoveries.find(r => r.id === recoveryId);
+      if (!rec) return;
+      const cust = appState.customers.find(c => c.id === rec.custId) || findCustomerByNameOrCell(rec.custName, rec.custPhone);
+      const currentDebt = cust ? (Number(cust.balance) || 0) : 0;
+      const origAmt = Number(rec.amount) || 0;
+      // Debt before this recovery was recorded:
+      const debtBeforeRecovery = currentDebt + origAmt;
+
+      editReceiptCtx = {
+        mode: 'recovery',
+        custId: cust ? cust.id : rec.custId,
+        billId: rec.billId || '-',
+        recoveryId: rec.id,
+        origBillTotal: debtBeforeRecovery,
+        origBillPaid: 0,
+        origCustomerDebt: debtBeforeRecovery,
+        origRecoveryAmt: origAmt
+      };
+
+      document.getElementById('editRecBillRefDisplay').textContent = `رسید نمبر ${rec.id} (بل نمبر ${rec.billId || '-'})`;
+      document.getElementById('editRecCustNameDisplay').textContent = rec.custName;
+      document.getElementById('editRecCustPhoneDisplay').textContent = rec.custPhone || '-';
+      document.getElementById('editRecBillTotalDisplay').textContent = fmtNum(debtBeforeRecovery) + ' روپے';
+      document.getElementById('editRecBillPrevPaidDisplay').textContent = fmtNum(origAmt) + ' روپے';
+      document.getElementById('editRecCurrentDebtDisplay').textContent = fmtNum(debtBeforeRecovery) + ' روپے';
+      document.getElementById('editRecBillBreakdownBox').classList.remove('hidden');
+      document.getElementById('editRecDirectTotalBox').classList.remove('hidden');
+
+      document.getElementById('editRecPayNowInput').value = origAmt;
+      document.getElementById('editRecNewBillReceivedInput').value = origAmt;
+      const cleanMethod = (rec.method || 'نقد وصولی').replace(/[A-Za-z—\-]/g, '').trim() || 'نقد وصولی';
+      document.getElementById('editRecMethodSelect').value = cleanMethod;
+      document.getElementById('editRecNoteInput').value = rec.note || 'ترمیم شدہ وصولی رسید';
+      updateEditReceiptRemainingPreview(origAmt);
+
+      document.getElementById('modalEditCreditReceipt').classList.remove('hidden');
+    }
+
+    function closeEditCreditReceiptModal() {
+      document.getElementById('modalEditCreditReceipt').classList.add('hidden');
+    }
+
+    function fillQuickUdhaarPayment(type) {
+      const billRem = Math.max(0, editReceiptCtx.origBillTotal - editReceiptCtx.origBillPaid);
+      const custDebt = editReceiptCtx.origCustomerDebt;
+      let payAmt = 0;
+
+      if (type === 'bill') {
+        payAmt = billRem > 0 ? billRem : custDebt;
+      } else if (type === 'half') {
+        const base = custDebt > 0 ? custDebt : billRem;
+        payAmt = Math.round(base / 2);
+      } else {
+        payAmt = custDebt > 0 ? custDebt : billRem;
+      }
+
+      document.getElementById('editRecPayNowInput').value = payAmt;
+      document.getElementById('editRecNewBillReceivedInput').value = editReceiptCtx.origBillPaid + payAmt;
+      updateEditReceiptRemainingPreview(payAmt);
+    }
+
+    function onEditRecPayNowChange() {
+      const payNow = Math.max(0, parseFloat(document.getElementById('editRecPayNowInput')?.value) || 0);
+      const directEl = document.getElementById('editRecNewBillReceivedInput');
+      if (directEl) {
+        directEl.value = editReceiptCtx.origBillPaid + payNow;
+      }
+      updateEditReceiptRemainingPreview(payNow);
+    }
+
+    function onEditRecDirectBillReceivedChange() {
+      const newTotalPaid = Math.max(0, parseFloat(document.getElementById('editRecNewBillReceivedInput')?.value) || 0);
+      const deltaPaid = Math.max(0, newTotalPaid - editReceiptCtx.origBillPaid);
+      const payNowEl = document.getElementById('editRecPayNowInput');
+      if (payNowEl) payNowEl.value = deltaPaid;
+      updateEditReceiptRemainingPreview(deltaPaid);
+    }
+
+    function updateEditReceiptRemainingPreview(payNowAmount) {
+      const remAfter = Math.max(0, editReceiptCtx.origCustomerDebt - (Number(payNowAmount) || 0));
+      const el = document.getElementById('editRecRemainingAfterDisplay');
+      if (el) {
+        el.textContent = remAfter === 0 ? '0 روپے (مکمل صاف)' : (fmtNum(remAfter) + ' روپے');
+        el.className = remAfter === 0
+          ? 'urdu-base font-black text-[#37B26C]'
+          : 'urdu-base font-black text-[#E68A3E]';
+      }
+    }
+
+    function saveEditedCreditReceipt(sendWhatsApp, openPrintModal) {
+      const payNow = Math.max(0, parseFloat(document.getElementById('editRecPayNowInput')?.value) || 0);
+      const newBillReceived = Math.max(0, parseFloat(document.getElementById('editRecNewBillReceivedInput')?.value) || 0);
+      const method = document.getElementById('editRecMethodSelect')?.value || 'نقد وصولی';
+      const note = (document.getElementById('editRecNoteInput')?.value || '').trim() || 'ادھار وصولی';
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (!Array.isArray(appState.creditRecoveries)) appState.creditRecoveries = [];
+
+      const cust = appState.customers.find(c => c.id === editReceiptCtx.custId) ||
+        findCustomerByNameOrCell(
+          document.getElementById('editRecCustNameDisplay')?.textContent || '',
+          document.getElementById('editRecCustPhoneDisplay')?.textContent || ''
+        );
+
+      const sale = appState.sales.find(s => s.id === editReceiptCtx.billId);
+      let newCustomerBalance = Math.max(0, editReceiptCtx.origCustomerDebt - payNow);
+      let savedRecoveryRecord = null;
+
+      if (editReceiptCtx.mode === 'recovery' && editReceiptCtx.recoveryId) {
+        // Editing an existing recovery receipt
+        const rec = appState.creditRecoveries.find(r => r.id === editReceiptCtx.recoveryId);
+        if (rec) {
+          rec.amount = payNow;
+          rec.method = method;
+          rec.note = note;
+          rec.date = today;
+          rec.balanceAfter = newCustomerBalance;
+          savedRecoveryRecord = rec;
+        }
+        if (cust) {
+          cust.balance = newCustomerBalance;
+          cust.lastDate = today;
+        }
+        if (sale) {
+          sale.wasCreditBill = true;
+          sale.amountReceived = Math.min(sale.total, newBillReceived);
+          sale.creditAdded = Math.max(0, sale.total - sale.amountReceived);
+        }
+      } else {
+        // Recording a payment recovery or editing a bill receipt
+        if (sale) {
+          sale.wasCreditBill = true;
+          sale.amountReceived = newBillReceived;
+          sale.creditAdded = Math.max(0, (Number(sale.total) || 0) - newBillReceived);
+          if (sale.creditAdded === 0) {
+            sale.paymentStatus = 'paid';
+          } else if (newBillReceived > 0) {
+            sale.paymentStatus = 'partial';
+          }
+        }
+        if (cust) {
+          cust.balance = newCustomerBalance;
+          cust.lastDate = today;
+        }
+        if (payNow > 0) {
+          savedRecoveryRecord = {
+            id: String(appState.creditRecoveries.length + 201),
+            date: today,
+            custId: cust ? cust.id : '1',
+            custName: cust ? cust.name : (document.getElementById('editRecCustNameDisplay')?.textContent || 'گاہک'),
+            custPhone: cust ? cust.phone : (document.getElementById('editRecCustPhoneDisplay')?.textContent || ''),
+            billId: sale ? sale.id : (editReceiptCtx.billId || '-'),
+            amount: payNow,
+            method,
+            note,
+            balanceAfter: newCustomerBalance
+          };
+          appState.creditRecoveries.unshift(savedRecoveryRecord);
+        }
+      }
+
+      saveDB();
+      closeEditCreditReceiptModal();
+      renderActiveTab();
+
+      if (sendWhatsApp) {
+        const cName = cust ? cust.name : (savedRecoveryRecord?.custName || 'گاہک');
+        const cPhone = normalizePhone(cust ? cust.phone : (savedRecoveryRecord?.custPhone || '')).replace(/^0/, '');
+        const msg = encodeURIComponent(
+          `*گلزار مٹن شاپ راولپنڈی — ادھار وصولی رسید*\n` +
+          `گاہک: ${cName}\n` +
+          `حوالہ نمبر: ${savedRecoveryRecord ? savedRecoveryRecord.id : (editReceiptCtx.billId || '201')}\n` +
+          `پہلے بقایا ادھار: ${fmtNum(editReceiptCtx.origCustomerDebt)} روپے\n` +
+          `آج وصول شدہ رقم: ${fmtNum(payNow)} روپے (${method})\n` +
+          `نیا بقایا ادھار: ${fmtNum(newCustomerBalance)} روپے\n` +
+          `ادائیگی کا بہت شکریہ!`
+        );
+        if (cPhone) {
+          window.open(`https://wa.me/92${cPhone}?text=${msg}`, '_blank');
+        }
+      } else if (openPrintModal) {
+        if (sale) {
+          openReceiptModal(sale);
+        } else if (savedRecoveryRecord) {
+          openReceiptModal({
+            id: savedRecoveryRecord.id,
+            date: savedRecoveryRecord.date,
+            custName: savedRecoveryRecord.custName,
+            custPhone: savedRecoveryRecord.custPhone,
+            tokenNo: savedRecoveryRecord.billId,
+            items: [{ name: `ادھار وصولی (${savedRecoveryRecord.method})`, qty: 1, rate: savedRecoveryRecord.amount, total: savedRecoveryRecord.amount }],
+            discount: 0,
+            total: editReceiptCtx.origCustomerDebt,
+            amountReceived: savedRecoveryRecord.amount,
+            creditAdded: savedRecoveryRecord.balanceAfter,
+            payment: savedRecoveryRecord.balanceAfter > 0 ? 'credit' : 'cash'
+          });
+        }
+      }
+    }
+
+    function shareRecoveryWhatsAppById(recoveryId) {
+      if (!Array.isArray(appState.creditRecoveries)) return;
+      const r = appState.creditRecoveries.find(x => x.id === recoveryId);
+      if (!r) return;
+      const cleanPhone = normalizePhone(r.custPhone).replace(/^0/, '');
+      const msg = encodeURIComponent(
+        `*گلزار مٹن شاپ راولپنڈی — ادھار وصولی رسید*\n` +
+        `رسید نمبر: ${r.id}\n` +
+        `گاہک: ${r.custName}\n` +
+        `وصول شدہ رقم: ${fmtNum(r.amount)} روپے (${r.method})\n` +
+        `بقایا ادھار: ${fmtNum(r.balanceAfter ?? 0)} روپے\n` +
+        `شکریہ!`
+      );
+      window.open(`https://wa.me/92${cleanPhone}?text=${msg}`, '_blank');
+    }
+
+    // =====================================================================
+    // SLAUGHTER, BUY, RATES, STAFF & THUMB VOICE HANDLERS (100% PURE URDU)
+    // =====================================================================
+    function calculateSlaughterDressing() {
+      const live = parseFloat(document.getElementById('slLiveWt')?.value) || 0;
+      const meat = parseFloat(document.getElementById('slMeatWt')?.value) || 0;
+      const dr = live > 0 ? ((meat / live) * 100).toFixed(1) : '0.0';
+      const el = document.getElementById('slDressingVal');
+      if (el) el.textContent = dr + '%';
+    }
+
+    function saveSlaughterEntry() {
+      const live = parseFloat(document.getElementById('slLiveWt')?.value) || 0;
+      const meat = parseFloat(document.getElementById('slMeatWt')?.value) || 0;
+      const dressing = live > 0 ? parseFloat(((meat / live) * 100).toFixed(1)) : 0;
+
+      appState.slaughter.push({
+        id: String(appState.slaughter.length + 1).padStart(3, '0'),
+        date: new Date().toISOString().slice(0, 10),
+        type: document.getElementById('slaughterAnimalType')?.value || 'بکرا',
+        live,
+        meat,
+        skin: parseInt(document.getElementById('slSkin')?.value) || 0,
+        liver: parseFloat(document.getElementById('slLiver')?.value) || 0,
+        lungs: parseInt(document.getElementById('slLungs')?.value) || 0,
+        kidneys: parseInt(document.getElementById('slKidneys')?.value) || 0,
+        dressing
+      });
+
+      saveDB();
+      alert('ذبح ریکارڈ کامیابی سے محفوظ کر لیا گیا ہے!');
+      setTab('home');
+    }
+
+    function calculateBuyLanded() {
+      const cost = parseFloat(document.getElementById('buyCost')?.value) || 0;
+      const tr = parseFloat(document.getElementById('buyTransport')?.value) || 0;
+      const lb = parseFloat(document.getElementById('buyLabor')?.value) || 0;
+      const ad = parseFloat(document.getElementById('buyAdmin')?.value) || 0;
+      const wt = parseFloat(document.getElementById('buyWeight')?.value) || 1;
+      const landed = cost + tr + lb + ad;
+      const perKg = Math.round(landed / wt);
+
+      const totEl = document.getElementById('buyLandedTotalDisplay');
+      const kgEl = document.getElementById('buyPerKgDisplay');
+      if (totEl) totEl.textContent = fmtNum(landed) + ' روپے';
+      if (kgEl) kgEl.textContent = 'فی کلو زندہ لاگت: ' + fmtNum(perKg) + ' روپے فی کلو';
+    }
+
+    function savePurchaseLot() {
+      if (!requireAdminAccess('منڈی خریداری اندراج')) return;
+      const cost = Math.max(0, parseFloat(document.getElementById('buyCost')?.value) || 0);
+      const tr = Math.max(0, parseFloat(document.getElementById('buyTransport')?.value) || 0);
+      const lb = Math.max(0, parseFloat(document.getElementById('buyLabor')?.value) || 0);
+      const ad = Math.max(0, parseFloat(document.getElementById('buyAdmin')?.value) || 0);
+      const count = Math.max(1, parseInt(document.getElementById('buyCount')?.value) || 1);
+      const wt = Math.max(1, parseFloat(document.getElementById('buyWeight')?.value) || 1);
+
+      appState.purchases.push({
+        id: String(appState.purchases.length + 101),
+        date: new Date().toISOString().slice(0, 10),
+        type: 'بکرا',
+        count,
+        weight: wt,
+        cost,
+        landed: cost + tr + lb + ad
+      });
+
+      saveDB();
+      alert('منڈی خریداری لاٹ محفوظ ہو گئی ہے!');
+      setTab('home');
+    }
+
+    function saveDailyRates() {
+      if (!requireAdminAccess('روزانہ ریٹ لسٹ تبدیلی')) return;
+      ['meat', 'mince', 'minceFee', 'liver', 'kidneys', 'brain'].forEach(k => {
+        const el = document.getElementById('rate_' + k);
+        if (el) appState.rates[k] = Math.max(0, parseFloat(el.value) || appState.rates[k]);
+      });
+      saveDB();
+      alert('آج کی ریٹ لسٹ محفوظ کر لی گئی ہے!');
+    }
+
+    function promptAddExpense() {
+      if (!requireAdminAccess('ماہانہ دکان اخراجات اندراج')) return;
+      const cat = prompt('خرچے کی مد درج کریں (تنخواہ، کرایہ، بجلی، مرمت):', 'بجلی بل');
+      if (!cat) return;
+      const amt = Math.max(0, parseFloat(prompt('رقم درج کریں (روپے):', '5000')) || 0);
+      if (amt > 0) {
+        appState.expenses.push({ date: new Date().toISOString().slice(0, 10), cat: cat.trim(), catEn: '', amount: amt });
+        saveDB();
+        renderActiveTab();
+      }
+    }
+
+    function setStaffAtt(name, st) {
+      const today = new Date().toISOString().slice(0, 10);
+      appState.attendance[today] = appState.attendance[today] || {};
+      appState.attendance[today][name] = st;
+      saveDB();
+      alert(`${name} کی حاضری (${st === 'P' ? 'حاضر' : st === 'A' ? 'غیر حاضر' : 'نصف دن'}) درج ہو گئی۔`);
+    }
+
+    function remindCustomerWhatsApp(name, phone, bal) {
+      const cleanPhone = normalizePhone(phone).replace(/^0/, '');
+      const text = encodeURIComponent(`السلام علیکم محترم ${name} صاحب! گلزار مٹن شاپ راولپنڈی کی طرف سے آپ کا بقایا ادھار ${fmtNum(bal)} روپے واجب الادا ہے۔ براہ کرم جلد ادائیگی فرما دیں۔ شکریہ!`);
+      window.open(`https://wa.me/92${cleanPhone}?text=${text}`, '_blank');
+    }
+
+    function openThumbVoiceModal() {
+      document.getElementById('modalVoiceEntry').classList.remove('hidden');
+      const statusEl = document.getElementById('voiceStatusText');
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRec) {
+        try {
+          const rec = new SpeechRec();
+          rec.lang = 'ur-PK';
+          rec.interimResults = false;
+          if (statusEl) statusEl.textContent = 'مائیکرو فون سن رہا ہے... اردو میں آرڈر بولیں۔';
+          rec.onresult = (e) => {
+            const transcript = e.results[0][0].transcript;
+            document.getElementById('voiceTranscriptInput').value = transcript;
+          };
+          rec.onerror = () => {};
+          rec.start();
+        } catch (err) {}
+      }
+    }
+
+    function closeVoiceModal() {
+      document.getElementById('modalVoiceEntry').classList.add('hidden');
+    }
+
+    function applyVoiceTranscriptOrder() {
+      const spoken = (document.getElementById('voiceTranscriptInput')?.value || '').trim();
+      closeVoiceModal();
+      if (!spoken) return;
+
+      const numMatch = spoken.match(/(\d+(\.\d+)?)/);
+      if (numMatch) setSaleWeight(parseFloat(numMatch[1]));
+
+      if (spoken.includes('ادھار') || spoken.toLowerCase().includes('credit')) {
+        setSalePayMode('credit');
+      } else if (spoken.includes('نقد') || spoken.toLowerCase().includes('cash')) {
+        setSalePayMode('cash');
+      }
+
+      const matchedCust = appState.customers.find(c =>
+        (c.name && spoken.includes(c.name)) ||
+        (c.nameEn && spoken.toLowerCase().includes(c.nameEn.toLowerCase()))
+      );
+      if (matchedCust) {
+        const nameInput = document.getElementById('saleCustNameInput');
+        const cellInput = document.getElementById('saleCustCellInput');
+        if (nameInput) nameInput.value = matchedCust.name;
+        if (cellInput) cellInput.value = matchedCust.phone;
+        handleCustomerFieldComplete();
+      }
+      calculateSaleNetTotal();
+    }
+
+    setInterval(() => {
+      const d = new Date();
+      const h = String(d.getHours()).padStart(2, '0');
+      const m = String(d.getMinutes()).padStart(2, '0');
+      const el = document.getElementById('statusBarClock');
+      if (el) el.textContent = `${h}:${m}`;
+    }, 1000);
+
+    applyRoleVisibility();
+    renderActiveTab();
+  </script>
+
+</body>
+</html>

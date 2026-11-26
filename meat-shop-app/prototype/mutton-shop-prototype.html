@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mutton Shop App – Live Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6F1;--cd:#fff;--ink:#1F1A17;--mu:#6B5E57;--ln:#E8DFD6;--ac:#7A1F2B;--on:#fff;--ok:#1E7A4C;--wn:#A15C07;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120F;--cd:#241D19;--ink:#F3ECE6;--mu:#B9ABA2;--ln:#3A2F29;--ac:#E0707E;--on:#17120F;--ok:#5CC48A;--wn:#E9A24B}}
+:root[data-theme="dark"]{--bg:#17120F;--cd:#241D19;--ink:#F3ECE6;--mu:#B9ABA2;--ln:#3A2F29;--ac:#E0707E;--on:#17120F;--ok:#5CC48A;--wn:#E9A24B}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+#app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header{background:var(--ac);color:var(--on);padding:12px 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center}
+header .u{color:var(--on);opacity:.85}
+main{flex:1;padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px}
+nav{position:sticky;bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(4,1fr);background:var(--cd);border-top:1px solid var(--ln)}
+nav button{min-height:52px;border:0;background:none;color:var(--mu);font:600 13px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
+nav .on{color:var(--ac);box-shadow:inset 0 3px var(--ac)}
+.u{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;line-height:1.8;font-size:12px;color:var(--mu);display:inline-block;margin:0 4px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+small{font-size:12px;color:var(--mu)}.big{font-size:22px;font-weight:700}.ok{color:var(--ok)}.wn{color:var(--wn)}
+.f{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mu)}
+input,select{min-height:48px;border:1.5px solid var(--ln);border-radius:12px;padding:0 12px;font:600 17px Inter,sans-serif;background:var(--cd);color:var(--ink);width:100%;box-sizing:border-box}
+.btn{min-height:56px;border:0;border-radius:16px;background:var(--ac);color:var(--on);font:700 17px Inter,sans-serif;width:100%}
+.sm{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ac);background:none;color:var(--ac);font:700 14px Inter,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:1 1 90px;min-height:50px;border-radius:14px;border:1.5px solid var(--ln);background:var(--cd);color:var(--ink);font:600 14px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--on)}.chip.on .u{color:var(--on)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;border-bottom:1px solid var(--ln)}.li:last-child{border:0}
+.x{min-width:44px;min-height:44px;border:0;background:none;color:var(--wn);font:700 22px Inter,sans-serif}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;z-index:9;max-width:90%}
+</style></head><body><div id="app"><header><b id="ti"></b><span class="u">مٹن شاپ</span></header><main id="m"></main><nav id="nv"></nav></div><div id="msg" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),n=v=>parseFloat(v)||0,f=v=>Math.round(v).toLocaleString('en-US'),T=()=>new Date().toLocaleDateString('en-CA'),U=(e,u)=>`${e} <span class="u">${u}</span>`;
+const IT=[['meat','Dressed meat','گوشت','kg'],['mince','Mince','قیمہ','kg'],['liver','Liver','کلیجی','kg'],['lungs','Lungs','پھیپھڑے','kg'],['kidneys','Kidneys','گردے','kg'],['heart','Heart','دل','kg'],['tripe','Tripe','اوجھڑی','kg'],['testicles','Testicles','کپورے','set'],['brain','Brain','مغز','each'],['fat','Fat','چربی','kg'],['head','Head & trotters','سری پائے','set'],['skin','Skin','کھال','each']];
+const PA=[['live','Live weight','زندہ وزن'],['meat','Meat (dressed)','گوشت'],['skin','Skin','کھال'],['liver','Liver','کلیجی'],['lungs','Lungs','پھیپھڑے'],['kidneys','Kidneys','گردے'],['heart','Heart','دل'],['tripe','Tripe','اوجھڑی'],['testicles','Testicles','کپورے'],['brain','Brain','مغز'],['fat','Fat','چربی'],['head','Head','سری'],['trotters','Trotters','پائے']];
+const TY=[['Goat','بکرا'],['Sheep','بھیڑ'],['Lamb','میمنہ']],CT=[['Salaries','تنخواہیں'],['Rent','کرایہ'],['Electricity','بجلی'],['Tools maintenance','مرمت'],['Transport','ٹرانسپورٹ'],['Other','دیگر']];
+const TB=[['home','Home','ہوم'],['buy','Buy','خریداری'],['kill','Slaughter','ذبح'],['sale','Sale','فروخت'],['rates','Rates','ریٹ'],['cred','Credit','ادھار'],['staff','Staff','عملہ'],['rep','Reports','رپورٹس']];
+const RD={meat:1800,mince:1800,minceCh:100,liver:1200,lungs:600,kidneys:1000,heart:1000,tripe:500,testicles:800,brain:400,fat:400,head:700,skin:400};
+let S,tab='home',sel='meat',pay='cash',pt='Goat',cart=[],rd=T(),clr=0,cu='',tm;
+try{S=JSON.parse(localStorage.getItem('mt1'))}catch(e){}
+S=S||{pur:[],kill:[],sale:[],pay:[],exp:[],staff:['Imran','Kamran','Naveed','Sajid'],att:{},rates:{...RD}};
+const sv=()=>{try{localStorage.setItem('mt1',JSON.stringify(S))}catch(e){}};
+const toast=m=>{const e=$('msg');e.textContent=m;e.style.display='block';clearTimeout(tm);tm=setTimeout(()=>e.style.display='none',2800)};
+const F=(i,l,v,t)=>`<label class="f">${l}<input id="${i}" type="${t||'number'}" ${t&&t!='date'?'':'inputmode="decimal" step="any" min="0"'} value="${v??''}"></label>`;
+const ag=p=>{const o={h:0,kg:0,land:0,k:0,dr:0,mk:0,ma:0,pa:0,ik:0,ia:0,cash:0,cred:0,rec:0,ex:0,it:{}};
+S.pur.filter(x=>p(x.d)).forEach(x=>{o.h+=x.n;o.kg+=x.w;o.land+=x.land});
+S.kill.filter(x=>p(x.d)).forEach(x=>{o.k++;o.dr+=x.live?x.meat/x.live*100:0});o.dr=o.k?o.dr/o.k:0;
+S.sale.filter(x=>p(x.d)).forEach(b=>{b.pay=='cash'?o.cash+=b.total:o.cred+=b.total;b.lines.forEach(l=>{o.it[l.id]=(o.it[l.id]||0)+l.a;if(l.id=='meat'){o.mk+=l.w;o.ma+=l.a}else if(l.id=='mince'){o.ik+=l.w;o.ia+=l.a}else o.pa+=l.a})});
+S.pay.filter(x=>p(x.d)).forEach(x=>o.rec+=x.a);S.exp.filter(x=>p(x.d)).forEach(x=>o.ex+=x.a);return o};
+const cards=o=>`<div class="g2"><div class="card"><small>${U('Purchased','خریداری')}</small><div class="big">${o.h} heads</div><small>${f(o.kg)} kg · landed Rs ${f(o.land)}</small></div><div class="card"><small>${U('Dressed meat sold','گوشت')}</small><div class="big">${o.mk.toFixed(1)} kg</div><small>Rs ${f(o.ma)}</small></div><div class="card"><small>Mince + other parts</small><div class="big">Rs ${f(o.ia+o.pa)}</div></div><div class="card"><small>${U('Credit given','ادھار')}</small><div class="big wn">Rs ${f(o.cred)}</div></div></div>`;
+const bal=()=>{const B={};S.sale.forEach(b=>b.pay=='credit'&&(B[b.cust]=(B[b.cust]||0)+b.total));S.pay.forEach(p=>B[p.c]=(B[p.c]||0)-p.a);return B};
+const V={
+home(){return `<b>${U('Today','آج')} · ${T()}</b>${cards(ag(d=>d==T()))}<div class="card"><small>Try it: Buy → save a purchase, Slaughter → weigh parts, Sale → make a bill, then open Reports. Data stays in this browser only.</small><div class="row"><button class="sm" onclick="A.demo()">Load sample data</button><button class="sm" onclick="A.clr()">${clr?'Tap again to clear':'Clear all data'}</button></div></div>`},
+buy(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+return `<div class="card"><small>${U('Voice entry (type or speak)','آواز سے اندراج')}</small><input id="vt" type="text" placeholder="goat 12 weight 318 cost 412000 transport 6000 labor 3000"><div class="row">${R?'<button class="sm" onclick="A.mic()">Speak</button>':''}<button class="sm" onclick="A.fill()">Fill form from text</button></div></div>
+<div class="chips" id="pt">${TY.map(([e,u])=>`<button class="chip ${pt==e?'on':''}" onclick="A.ty('${e}')">${e}<span class="u">${u}</span></button>`).join('')}</div>
+<div class="g2" oninput="A.u1()">${F('bd','Date',T(),'date')}${F('bn','Animals','')}${F('bw','Live weight kg','')}${F('bc','Cost paid','')}${F('ba','Bought from (area)','','text')}${F('bt','Transport','')}${F('bl','Labor','')}${F('bm','Admin','')}</div>
+<div class="card"><div class="row"><span>${U('Net landed cost','کل لاگت')}</span><b class="big" id="ln">Rs 0</b></div><div class="row"><small>Per kg live weight</small><b id="lk">Rs 0 / kg</b></div></div>
+<button class="btn" onclick="A.bs()">${U('Save purchase','محفوظ کریں')}</button>
+<div class="card"><small>Recent purchases</small>${S.pur.slice(-5).reverse().map(x=>`<div class="li"><span>${x.d} · ${x.n} ${x.t} · ${x.w} kg</span><b>Rs ${f(x.land)}</b></div>`).join('')||'<small>None yet</small>'}</div>`},
+kill(){return `<div class="g2">${F('kd','Date',T(),'date')}${F('kl','Animal ID','G-'+String(S.kill.length+1).padStart(4,'0'),'text')}</div><label class="f">Butcher<select id="kb">${S.staff.map(s=>`<option>${s}</option>`).join('')}</select></label>
+<div class="g2" oninput="A.u3()">${PA.map(p=>F('k_'+p[0],U(p[1]+' kg',p[2]),'')).join('')}</div>
+<div class="card"><div class="row"><span>${U('Dressing %','گوشت کا فیصد')}</span><b class="big" id="dr">0%</b></div></div>
+<button class="btn" onclick="A.ks()">${U('Save slaughter','محفوظ کریں')}</button>
+<div class="card"><small>Today’s slaughter</small>${S.kill.filter(x=>x.d==T()).reverse().map(x=>`<div class="li"><span>${x.l} · ${x.b} · ${x.live} kg</span><b>${(x.meat/x.live*100).toFixed(1)}%</b></div>`).join('')||'<small>None yet</small>'}</div>`},
+sale(){const it=IT.find(x=>x[0]==sel),r=S.rates[sel],tot=cart.reduce((s,l)=>s+l.a,0),cs=[...new Set(S.sale.map(b=>b.cust).filter(Boolean))];
+return `<div class="chips">${IT.map(x=>`<button class="chip ${x[0]==sel?'on':''}" onclick="A.si('${x[0]}')">${x[1]}<span class="u">${x[2]}</span></button>`).join('')}</div>
+<div class="card" oninput="A.u2()"><div class="g2">${F('sw',`Weight / qty (${it[3]})`,'')}${F('sr','Rate (Rs)',r)}${sel=='mince'?F('sm','Mincing charge / kg',S.rates.minceCh)+'<label class="f">Part minced<select id="sp"><option>Leg</option><option>Shoulder</option><option>Ribs</option><option>Other</option></select></label>':''}</div><div class="row"><span>Amount</span><b class="big" id="sa">Rs 0</b></div><button class="btn" onclick="A.add()">Add to bill</button></div>
+<div class="card"><small>${U('Bill','بل')}</small>${cart.map((l,i)=>`<div class="li"><span>${l.nm} · ${l.w} ${l.u}${l.note?' ('+l.note+')':''}</span><span><b>${f(l.a)}</b><button class="x" aria-label="Remove item" onclick="A.rm(${i})">×</button></span></div>`).join('')||'<small>No items yet</small>'}<div class="li"><b>Total</b><b class="big">Rs ${f(tot)}</b></div></div>
+<div class="chips"><button class="chip ${pay=='cash'?'on':''}" onclick="A.pm('cash')">Cash<span class="u">نقد</span></button><button class="chip ${pay=='credit'?'on':''}" onclick="A.pm('credit')">Credit<span class="u">ادھار</span></button></div>
+<label class="f">${U('Customer name','گاہک')}<input id="sc" list="cl" type="text" value="${cu}" oninput="cu=this.value"></label><datalist id="cl">${cs.map(c=>`<option value="${c}">`).join('')}</datalist>
+<button class="btn" onclick="A.sb()">${U('Save bill','بل محفوظ کریں')}</button>`},
+rates(){return `<div class="card"><b>${U('Today’s rates','آج کے ریٹ')}</b><div class="g2">${IT.map(x=>F('r_'+x[0],U(x[1]+' / '+x[3],x[2]),S.rates[x[0]])).join('')}${F('r_minceCh',U('Mincing charge / kg','قیمہ بنوائی'),S.rates.minceCh)}</div></div><button class="btn" onclick="A.rs()">${U('Save rates','محفوظ کریں')}</button>`},
+cred(){const B=bal(),nm=Object.keys(B).filter(k=>B[k]>0);window.CN=nm;const m=ag(d=>d.slice(0,7)==T().slice(0,7)),t=ag(d=>d==T());
+return `<div class="g2"><div class="card"><small>Outstanding</small><div class="big wn">Rs ${f(nm.reduce((s,k)=>s+B[k],0))}</div></div><div class="card"><small>Received this month</small><div class="big ok">Rs ${f(m.rec)}</div></div></div>
+<div class="card"><small>${U('Today','آج')}: cash sales Rs ${f(t.cash)} · credit sales Rs ${f(t.cred)} · received Rs ${f(t.rec)}</small></div>
+<div class="card"><b>${U('Monthly creditor statement','ماہانہ ادھار')}</b>${nm.map((k,i)=>`<div class="li" style="flex-wrap:wrap"><span>${k}<br><b class="wn">Rs ${f(B[k])}</b></span><span class="row"><input id="rc${i}" type="number" inputmode="decimal" placeholder="Amount" style="width:110px" aria-label="Amount received from ${k}"><button class="sm" onclick="A.rc(${i})">Receive</button></span></div>`).join('')||'<small>No outstanding credit</small>'}</div>`},
+staff(){const t=T(),mo=t.slice(0,7),ex={};S.exp.filter(x=>x.d.slice(0,7)==mo).forEach(x=>ex[x.c]=(ex[x.c]||0)+x.a);const at=S.att[t]||{};
+const ct=s=>Object.entries(S.att).filter(([d])=>d.slice(0,7)==mo).reduce((a,[d,m])=>a+(m[s]=='P'?1:m[s]=='H'?.5:0),0);
+return `<div class="card"><b>${U('Add expense','اخراجات')}</b><div class="g2">${F('ed','Date',t,'date')}<label class="f">Category<select id="ec">${CT.map(c=>`<option>${c[0]}</option>`).join('')}</select></label></div>${F('ea','Amount (Rs)','')}<button class="btn" onclick="A.es()">Save expense</button></div>
+<div class="card"><small>This month’s expenses</small>${Object.entries(ex).map(([c,a])=>`<div class="li"><span>${c}</span><b>${f(a)}</b></div>`).join('')||'<small>None yet</small>'}<div class="li"><b>Total</b><b class="big">Rs ${f(Object.values(ex).reduce((a,b)=>a+b,0))}</b></div></div>
+<div class="card"><b>${U('Attendance','حاضری')} · ${t}</b><small>P present · A absent · H half day</small>${S.staff.map((s,i)=>`<div class="li"><span>${s}<br><small>${ct(s)} days this month</small></span><span class="chips" style="flex-wrap:nowrap">${['P','A','H'].map(v=>`<button class="chip ${at[s]==v?'on':''}" style="flex:none;width:52px;min-height:44px" onclick="A.at(${i},'${v}')">${v}</button>`).join('')}</span></div>`).join('')}<div class="row"><input id="sn" type="text" placeholder="New staff name" aria-label="New staff name"><button class="sm" onclick="A.ns()">Add</button></div></div>`},
+rep(){const d=ag(x=>x==rd),m=ag(x=>x.slice(0,7)==rd.slice(0,7)),sl=m.ma+m.ia+m.pa;
+return `${F('rdt','Report date',rd,'date').replace('<input','<input onchange="A.rd(this.value)"')}<b>${U('Daily','روزانہ')} · ${rd}</b>${cards(d)}
+<div class="card"><div class="li"><span>Slaughtered</span><b>${d.k} · avg dressing ${d.dr.toFixed(1)}%</b></div><div class="li"><span>Mince sold</span><b>${d.ik.toFixed(1)} kg · Rs ${f(d.ia)}</b></div><div class="li"><span>Cash sales</span><b class="ok">Rs ${f(d.cash)}</b></div><div class="li"><span>Credit sales</span><b class="wn">Rs ${f(d.cred)}</b></div><div class="li"><span>Credit received</span><b>Rs ${f(d.rec)}</b></div><div class="li"><span>Expenses</span><b>Rs ${f(d.ex)}</b></div></div>
+<div class="card"><small>Sales by item (Rs)</small>${IT.filter(x=>d.it[x[0]]).map(x=>`<div class="li"><span>${U(x[1],x[2])}</span><b>${f(d.it[x[0]])}</b></div>`).join('')||'<small>No sales on this date</small>'}</div>
+<b>${U('Month','مہینہ')} · ${rd.slice(0,7)}</b><div class="card"><div class="li"><span>Purchases (landed)</span><b>Rs ${f(m.land)}</b></div><div class="li"><span>Total sales</span><b>Rs ${f(sl)}</b></div><div class="li"><span>Expenses</span><b>Rs ${f(m.ex)}</b></div><div class="li"><b>Simple margin</b><b class="big ${sl-m.land-m.ex<0?'wn':'ok'}">Rs ${f(sl-m.land-m.ex)}</b></div><small>Sales minus purchases and expenses; stock on hand is not adjusted.</small></div>`}};
+const A={
+ty(t){pt=t;document.querySelectorAll('#pt .chip').forEach((b,i)=>b.classList.toggle('on',TY[i][0]==t))},
+u1(){const l=n($('bc').value)+n($('bt').value)+n($('bl').value)+n($('bm').value),w=n($('bw').value);$('ln').textContent='Rs '+f(l);$('lk').textContent='Rs '+f(w?l/w:0)+' / kg'},
+bs(){const N=n($('bn').value),W=n($('bw').value),C=n($('bc').value);if(!(N>0&&W>0&&C>0))return toast('Enter animals, weight and cost');const tr=n($('bt').value),lb=n($('bl').value),ad=n($('bm').value);S.pur.push({d:$('bd').value||T(),t:pt,n:N,w:W,c:C,ar:$('ba').value,tr,lb,ad,land:C+tr+lb+ad});sv();toast('Purchase saved');render()},
+mic(){try{const R=window.SpeechRecognition||window.webkitSpeechRecognition,r=new R();r.lang='ur-PK';r.onresult=e=>{$('vt').value=e.results[0][0].transcript;A.fill()};r.onerror=()=>toast('Microphone not available here – type the sentence instead');r.start();toast('Listening…')}catch(e){toast('Microphone not available – type the sentence')}},
+fill(){const s=$('vt').value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/(\d)[,،](\d{3})/g,'$1$2'),g=re=>{const m=s.match(new RegExp('(?:'+re+')\\D*?(\\d+(?:\\.\\d+)?)','i'));return m?m[1]:''},set=(i,v)=>{if(v)$(i).value=v};
+if(/sheep|bheer|بھیڑ/i.test(s))A.ty('Sheep');else if(/lamb|memna|میمنہ/i.test(s))A.ty('Lamb');else if(/goat|bakr|بکر/i.test(s))A.ty('Goat');
+const c=s.match(/(\d+)\s*(?:goats?|bakr\w*|sheep|lambs?|بکر\w*|بھیڑ|میمن\w*)/i);set('bn',g('goat|bakra|bakre|sheep|bheer|lamb|memna|heads?|count|بکرا|بکرے|بھیڑ|میمنہ|تعداد')||(c?c[1]:''));
+set('bw',g('weight|wazan|وزن'));set('bc',g('cost|price|qeemat|قیمت'));set('bt',g('transport|kiraya|کرایہ'));set('bl',g('labou?r|mazdoori|مزدوری'));set('bm',g('admin|انتظامی'));A.u1();toast(s?'Form filled – please check, then save':'Type or speak first')},
+u3(){const l=n($('k_live').value),m=n($('k_meat').value);$('dr').textContent=(l?m/l*100:0).toFixed(1)+'%'},
+ks(){const l=n($('k_live').value),m=n($('k_meat').value);if(!(l>0&&m>0))return toast('Enter live weight and meat weight');const p={};PA.slice(2).forEach(x=>p[x[0]]=n($('k_'+x[0]).value));S.kill.push({d:$('kd').value||T(),l:$('kl').value,b:$('kb').value,live:l,meat:m,skin:n($('k_skin').value),p});sv();toast('Slaughter record saved');render()},
+si(k){sel=k;render()},
+u2(){$('sa').textContent='Rs '+f(n($('sw').value)*(n($('sr').value)+($('sm')?n($('sm').value):0)))},
+add(){const it=IT.find(x=>x[0]==sel),w=n($('sw').value),r=n($('sr').value),mc=$('sm')?n($('sm').value):0;if(w<=0)return toast('Enter weight or quantity');cart.push({id:sel,nm:it[1],u:it[3],w,r,mc,a:w*(r+mc),note:$('sp')?$('sp').value:''});render()},
+rm(i){cart.splice(i,1);render()},pm(p){pay=p;render()},
+sb(){if(!cart.length)return toast('Add at least one item');const c=$('sc').value.trim();if(pay=='credit'&&!c)return toast('Enter the customer name for credit');S.sale.push({d:T(),lines:cart,total:cart.reduce((s,l)=>s+l.a,0),pay,cust:c});cart=[];cu='';sv();toast('Bill saved');render()},
+rs(){Object.keys(RD).forEach(k=>S.rates[k]=n($('r_'+k).value));sv();toast('Rates saved')},
+rc(i){const a=n($('rc'+i).value);if(a<=0)return toast('Enter the amount received');S.pay.push({d:T(),c:CN[i],a});sv();toast('Payment recorded');render()},
+es(){const a=n($('ea').value);if(a<=0)return toast('Enter the amount');S.exp.push({d:$('ed').value||T(),c:$('ec').value,a});sv();toast('Expense saved');render()},
+at(i,v){const t=T();(S.att[t]=S.att[t]||{})[S.staff[i]]=v;sv();render()},
+ns(){const v=$('sn').value.trim();if(!v)return;S.staff.push(v);sv();render()},
+rd(v){rd=v||T();render()},
+demo(){const d=T();S.pur.push({d,t:'Goat',n:12,w:318,c:412000,ar:'Market',tr:6000,lb:3000,ad:4500,land:425500});S.kill.push({d,l:'G-0001',b:'Imran',live:26.5,meat:12.4,skin:2.1,p:{}});
+S.sale.push({d,lines:[{id:'meat',nm:'Dressed meat',u:'kg',w:2.5,r:1800,mc:0,a:4500,note:''},{id:'liver',nm:'Liver',u:'kg',w:.5,r:1200,mc:0,a:600,note:''}],total:5100,pay:'cash',cust:''});
+S.sale.push({d,lines:[{id:'mince',nm:'Mince',u:'kg',w:1,r:1800,mc:100,a:1900,note:'Leg'}],total:1900,pay:'credit',cust:'Ahmed Khan'});S.exp.push({d,c:'Electricity',a:600});S.att[d]={Imran:'P',Kamran:'P',Naveed:'H',Sajid:'A'};sv();toast('Sample data added');render()},
+clr(){if(!clr){clr=1;render();return}S.pur=[];S.kill=[];S.sale=[];S.pay=[];S.exp=[];S.att={};cart=[];clr=0;sv();toast('All data cleared');render()}};
+function go(k){tab=k;clr=0;render()}
+function render(){const t=TB.find(x=>x[0]==tab);$('ti').textContent=t[1];$('m').innerHTML=V[tab]();$('nv').innerHTML=TB.map(([k,e,u])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${e}<span class="u">${u}</span></button>`).join('');window.scrollTo(0,0)}
+render();
+</script></body></html>
