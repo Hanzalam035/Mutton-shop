@@ -28,3 +28,47 @@ Stage 1 of 3 ("Understand the process"): an interactive prototype is in `prototy
 - Receipts: printed, WhatsApp or none?
 - Multi-device or multi-user access needed?
 - Currency is Pakistani rupees (Rs)
+
+## Android app (v1.2.5)
+Built APK: `dist/Gulzar-Mutton-Shop-1.2.5.apk` (signed with `android/keystore`, Supabase cloud baked in).
+
+- Typography: **Noto Nastaliq Urdu** across the whole app, bundled offline in
+  `app/vendor/fonts` (variable font, 400–700) so the APK needs no network for it
+- Navigation: a single top menu only — the duplicate bottom dock was removed
+- Login screen: the small “گلزار” badge is gone, the shop name stays as the one
+  pink heading, and the heading/form gap is tightened
+- Header after login: no repeated shop name, just sync state, role and logout
+- Native Urdu speech (Android `SpeechRecognizer`) connected to bill fields
+- Staff screen: admin can add / remove staff, set role and shift, and shifts are
+  reflected immediately in the roster, the home screen duty strip and attendance
+- Attendance (حاضری) is admin-only: a staff login can open the staff screen but
+  only sees the day's attendance, it cannot mark حاضر / ناغہ / نصف
+- Orders: every new bill appears in “آج کے آرڈرز” with a نیا → تیار → مکمل status
+- Reports open on the real current month instead of fixed demo dates
+
+## Supabase (cloud database)
+1. Open the project’s **SQL Editor**, paste all of `supabase/setup.sql` and run it
+   (nothing to edit first). It creates `shops`, `shop_members`, `app_collections`,
+   `audit_log`, the shop row, both accounts and their membership, all protected by
+   row-level security. The last row of the output must read
+   `accounts=2, members=2, shops=1, collections=0`.
+   Default passwords: `admin@gulzar.shop` / `admin123` and `staff@gulzar.shop` /
+   `staff123` — change them in the `DO` block (`v_admin_pw`, `v_staff_pw`) before
+   running, or reset them later with
+   `update auth.users set encrypted_password = crypt('NEW-PASSWORD', gen_salt('bf')) where email = 'admin@gulzar.shop';`.
+   If the admin e-mail already existed with another password, running setup.sql again
+   will not overwrite it — run `supabase/reset-admin-password.sql` once instead
+   (it sets `admin@gulzar.shop` back to `admin123`).
+2. There is no cloud/DB setup screen in the app any more. The project **URL** and
+   the **publishable (anon) key** (Project Settings → API) are baked into the APK
+   at build time, because they are public values:
+   `cd android && SUPABASE_URL=https://<ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=<anon key> VERSION_CODE=10 VERSION_NAME=1.2.5 ./build.sh`.
+   The secret / service_role key is never shipped or needed. Without those two
+   variables the build stays fully offline (config.js is left as `null`).
+3. The first sync uploads the local database into `app_collections`; later edits
+   sync automatically (2.5 s debounce) and are pulled back on other devices.
+
+Staff accounts can only write the counter collections (sales, customers,
+creditRecoveries); purchases, reports, rates, the staff list and attendance
+(حاضری) stay admin-only. An older database still carrying the old policy: run
+`supabase/staff-attendance-admin-only.sql` once to close attendance for staff.

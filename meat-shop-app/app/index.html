@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self';">
   <meta name="theme-color" content="#E87688">
   <title>گلزار مٹن شاپ راولپنڈی</title>
   <link rel="manifest" href="manifest.json">
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="vendor/tailwindcss.js"></script>
+  <link href="vendor/fonts.css" rel="stylesheet">
+  <script src="config.js"></script>
+  <script src="cloud.js"></script>
   <style>
     /* ==========================================================================
        REVISION 2 PRODUCTION UI — URDU-FIRST, RTL, FULLY RESPONSIVE
        - Dark Espresso & Coral/Rose Color Scheme
-       - Font: Noto Sans Arabic (>= 14px everywhere)
+       - Font: Noto Nastaliq Urdu (>= 15px everywhere)
        - Zero mixed RTL/LTR inline bracket corruption
        - Responsive across mobile (<640px), tablet (640-1024px) & desktop
        ========================================================================== */
@@ -46,7 +46,7 @@
       padding: 0;
       direction: rtl;
       color-scheme: dark;
-      font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       font-size: 15px;
@@ -54,7 +54,7 @@
       -webkit-font-smoothing: antialiased;
     }
     button, input, select, option, textarea {
-      font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
     }
     input, select, textarea {
       color-scheme: dark;
@@ -67,25 +67,38 @@
       cursor: pointer;
     }
     /* Urdu Typography Scale — Minimum 14px everywhere (PDF Page 4, Point 4) */
+    /* Noto Nastaliq Urdu needs taller line boxes: its ascenders and long
+       descenders overflow the compact line-heights used by sans fonts. */
     .urdu-sm {
-      font-family: 'Noto Sans Arabic', system-ui, sans-serif !important;
-      font-size: 14px !important;
-      line-height: 1.55 !important;
+      font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', system-ui, sans-serif !important;
+      font-size: 15px !important;
+      line-height: 1.95 !important;
     }
     .urdu-base {
-      font-family: 'Noto Sans Arabic', system-ui, sans-serif !important;
-      font-size: 15px !important;
-      line-height: 1.6 !important;
+      font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', system-ui, sans-serif !important;
+      font-size: 16px !important;
+      line-height: 2 !important;
     }
     .urdu-lg {
-      font-family: 'Noto Sans Arabic', system-ui, sans-serif !important;
-      font-size: 17px !important;
-      line-height: 1.65 !important;
+      font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', system-ui, sans-serif !important;
+      font-size: 18px !important;
+      line-height: 2.05 !important;
     }
     .urdu-xl {
-      font-family: 'Noto Sans Arabic', system-ui, sans-serif !important;
-      font-size: 20px !important;
-      line-height: 1.7 !important;
+      font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', system-ui, sans-serif !important;
+      font-size: 21px !important;
+      line-height: 2.1 !important;
+    }
+    /* Tailwind text sizes sit on every Urdu label too — keep Nastaliq descenders inside */
+    .text-xs, .text-sm, .text-base, .text-lg, .text-xl, .text-2xl, .text-3xl {
+      line-height: 1.9 !important;
+    }
+    input, select, textarea {
+      line-height: 1.9;
+    }
+    .menu-tab span {
+      font-size: 14px !important;
+      line-height: 1.9 !important;
     }
     /* English Second Line — Isolated LTR so parentheses/punctuation NEVER flip */
     .en-sub {
@@ -145,16 +158,14 @@
       white-space: nowrap !important;
     }
     @media (max-width: 440px) {
-      .urdu-base { font-size: 14px !important; }
-      .urdu-lg { font-size: 15px !important; }
-      .urdu-xl { font-size: 18px !important; }
+      .urdu-sm { font-size: 14px !important; }
+      .urdu-base { font-size: 15px !important; }
+      .urdu-lg { font-size: 16.5px !important; }
+      .urdu-xl { font-size: 19.5px !important; }
       .en-sub { font-size: 8.5px !important; }
-      .menu-tab { height: 46px !important; padding-left: 2px !important; padding-right: 2px !important; }
-      .menu-tab .urdu-base { font-size: 13.5px !important; }
-      #mainAppContent { padding: 10px !important; padding-bottom: 64px !important; }
-    }
-    .floating-center-btn {
-      box-shadow: 0 6px 16px -2px rgba(230, 110, 130, 0.45);
+      .menu-tab { height: 50px !important; padding-left: 2px !important; padding-right: 2px !important; }
+      .menu-tab span { font-size: 13.5px !important; }
+      #mainAppContent { padding: 10px !important; padding-bottom: 14px !important; }
     }
     .thumb-mic-btn {
       box-shadow: 0 8px 22px -4px rgba(230, 110, 130, 0.35);
@@ -171,27 +182,11 @@
       overflow: hidden;
       position: relative;
     }
-    /* Tablet & Desktop Frame Mode (Default 480px wide so cards never wrap) */
+    /* Full-bleed app shell — no device bezel/frame on any screen size */
     @media (min-width: 640px) {
-      body {
-        height: 100dvh;
-        overflow: hidden;
-        padding: 10px;
-      }
       #mobileShell {
-        max-width: 480px;
-        height: min(900px, calc(100dvh - 20px));
-        max-height: min(900px, calc(100dvh - 20px));
-        border-radius: 38px;
-        border: 7px solid #241D1B;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
-      }
-      #mobileShell.expanded-view {
-        max-width: 960px;
-        height: calc(100dvh - 20px);
-        max-height: calc(100dvh - 20px);
-        border-radius: 24px;
-        border-width: 4px;
+        width: 100%;
+        max-width: 100%;
       }
     }
 
@@ -223,42 +218,22 @@
     }
   </style>
 </head>
-<body class="text-[#F5EFEA] bg-[#120E0D] min-h-dvh flex flex-col items-center justify-center antialiased select-none">
+<body class="text-[#F5EFEA] bg-[#120E0D] h-dvh w-full overflow-hidden antialiased select-none">
 
   <!-- Responsive Application Shell -->
   <div id="mobileShell">
     
-    <!-- Speaker Notch (Desktop Mobile Frame only) -->
-    <div id="desktopNotch" class="hidden sm:flex absolute top-2 left-1/2 -translate-x-1/2 w-24 h-3 bg-[#120E0D] border border-[#3B312E] rounded-full z-40 items-center justify-between px-2.5">
-      <div class="w-1.5 h-1.5 rounded-full bg-[#E66E82]"></div>
-      <div class="w-8 h-1 rounded-full bg-[#7A6F6A]"></div>
-    </div>
-
-    <!-- Top Status Bar -->
-    <div class="shrink-0 pt-2.5 px-5 pb-1 flex justify-between items-center text-[11px] font-black tracking-tight z-30 bg-[#1F1918] text-[#F5EFEA] border-b border-[#3B312E]">
-      <span id="statusBarClock" class="mono text-[#F5EFEA]">09:41</span>
-      <div class="flex items-center gap-2 text-[10px]">
-        <button type="button" onclick="toggleResponsiveWidth()" id="btnViewToggle" class="hidden sm:inline-block px-2 py-0.5 rounded bg-[#241D1B] hover:bg-[#3B312E] text-[#A89C96] border border-[#3B312E] font-bold text-[10px]">
-          فل اسکرین / موبائل منظر
-        </button>
-        <span class="urdu-sm text-[#37B26C] font-black">آن لائن</span>
-        <span class="mono font-bold text-[#A89C96]">100%</span>
-      </div>
-    </div>
-
     <!-- ===================================================================== -->
     <!-- SCREEN 1: LOGIN / ROLE GATEWAY (100% PURE URDU)                       -->
     <!-- ===================================================================== -->
-    <div id="screenLogin" class="flex-1 min-h-0 overflow-y-auto custom-scroll p-5 sm:p-6 flex flex-col justify-between bg-[#120E0D] z-20">
-      <div class="text-center mt-2">
-        <div class="w-14 h-14 rounded-2xl bg-[#E87688] text-[#120E0D] flex items-center justify-center font-black urdu-xl mx-auto shadow-md">
-          گلزار
-        </div>
-        <h1 class="urdu-xl font-black text-[#F5EFEA] mt-3">گلزار مٹن شاپ راولپنڈی</h1>
-        <p class="urdu-sm text-[#A89C96] mt-1">روزانہ دکان اور کاؤنٹر آپریشنز پورٹل میں لاگ ان کریں</p>
+    <div id="screenLogin" class="flex-1 min-h-0 overflow-y-auto custom-scroll bg-[#120E0D] z-20 flex flex-col">
+      <div class="m-auto w-full px-5 py-6 space-y-5">
+      <div class="text-center">
+        <h1 class="urdu-xl font-black text-[#E87688]">گلزار مٹن شاپ راولپنڈی</h1>
+        <p class="urdu-sm text-[#A89C96] mt-0.5">روزانہ دکان اور کاؤنٹر آپریشنز پورٹل میں لاگ ان کریں</p>
       </div>
 
-      <div class="space-y-3 my-auto py-3">
+      <div class="space-y-3">
         <!-- Administrator Card -->
         <div onclick="setAuthRole('admin')" id="roleBtnAdmin" class="p-3.5 rounded-2xl border-2 border-[#E66E82] bg-[#241D1B] cursor-pointer transition">
           <div class="flex items-center justify-between gap-2">
@@ -292,6 +267,7 @@
       <button onclick="loginUser()" class="w-full h-12 rounded-2xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold flex flex-col items-center justify-center shadow-md active:scale-95 transition">
         <span class="urdu-lg font-extrabold leading-tight">پورٹل میں داخل ہوں</span>
       </button>
+      </div>
     </div>
 
     <!-- ===================================================================== -->
@@ -300,11 +276,9 @@
     <div id="screenMain" class="flex-1 min-h-0 overflow-hidden flex flex-col hidden bg-[#120E0D]">
       
       <!-- Top Header Strip (Coral/Rose #E87688 with high-contrast dark #120E0D text) -->
-      <div class="shrink-0 bg-[#E87688] text-[#120E0D] px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-md z-20">
-        <div class="min-w-0">
-          <h2 class="urdu-lg font-black text-[#120E0D] leading-tight truncate">گلزار مٹن شاپ راولپنڈی</h2>
-        </div>
+      <div class="shrink-0 bg-[#E87688] text-[#120E0D] px-3.5 py-2 flex items-center justify-end gap-2 shadow-md z-20">
         <div class="flex items-center gap-1.5 shrink-0">
+          <span id="cloudStatusPill" title="کلاؤڈ سنک کی حالت" class="px-2 py-0.5 rounded-full urdu-sm font-bold bg-[#120E0D] text-[#A89C96] whitespace-nowrap shrink-0 hidden">آف لائن</span>
           <span id="badgeCurrentRole" class="px-2.5 py-0.5 rounded-full urdu-sm font-bold bg-[#120E0D] text-[#F5EFEA] whitespace-nowrap shrink-0">مالک / ایڈمن</span>
           <button onclick="logoutUser()" class="px-2.5 py-1 rounded-lg bg-[#1F1918] text-[#F5EFEA] border border-[#3B312E] hover:bg-[#241D1B] urdu-sm font-bold whitespace-nowrap shrink-0">لاگ آؤٹ</button>
         </div>
@@ -358,35 +332,11 @@
       <div class="relative flex-1 min-h-0 flex flex-col overflow-hidden bg-[#120E0D]">
         <div id="scrollFadeTop" class="pointer-events-none absolute top-0 left-0 right-0 h-3 bg-gradient-to-b from-[#120E0D] to-transparent z-10 transition-opacity duration-200 opacity-0"></div>
 
-        <div id="mainAppContent" onscroll="handleAppScroll(this)" class="custom-scroll flex-1 overflow-y-auto min-h-0 p-3.5 pb-16 space-y-3">
+        <div id="mainAppContent" onscroll="handleAppScroll(this)" class="custom-scroll flex-1 overflow-y-auto min-h-0 p-3.5 pb-5 space-y-3">
           <!-- Rendered dynamically -->
         </div>
 
         <div id="scrollFadeBottom" class="pointer-events-none absolute bottom-0 left-0 right-0 h-5 bg-gradient-to-t from-[#120E0D]/90 to-transparent z-10 transition-opacity duration-200"></div>
-      </div>
-
-      <!-- Bottom Quick Dock -->
-      <div id="bottomDockBar" class="shrink-0 bg-[#1F1918] border-t border-[#3B312E] px-3 py-2 flex items-center justify-around relative z-20 shadow-[0_-4px_16px_rgba(0,0,0,0.4)] text-center">
-        <button onclick="setTab('home')" id="bottomDockBtn-home" class="nav-icon-btn flex flex-col items-center justify-center text-[#E66E82] font-bold hover:text-[#E87688]">
-          <span class="urdu-base font-extrabold leading-tight">گھر</span>
-        </button>
-        <button onclick="setTab('slaughter')" id="bottomDockBtn-slaughter" class="nav-icon-btn flex flex-col items-center justify-center text-[#A89C96] font-bold hover:text-[#E66E82]">
-          <span class="urdu-base font-extrabold leading-tight">ذبح</span>
-        </button>
-
-        <!-- Center Action Button (POS Sale) -->
-        <div class="flex justify-center -mt-5">
-          <button onclick="setTab('sell')" id="bottomDockBtn-sell" class="w-14 h-14 rounded-full bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] border-b-2 border-[#E66E82] flex flex-col items-center justify-center floating-center-btn active:scale-95 transition" title="فروخت">
-            <span class="urdu-base font-black leading-none">فروخت</span>
-          </button>
-        </div>
-
-        <button onclick="setTab('credits')" id="bottomDockBtn-credits" class="nav-icon-btn flex flex-col items-center justify-center text-[#A89C96] font-bold hover:text-[#E66E82]">
-          <span class="urdu-base font-extrabold leading-tight">ادھار</span>
-        </button>
-        <button onclick="setTab('reports')" id="bottomDockReportsBtn" class="nav-icon-btn flex flex-col items-center justify-center text-[#A89C96] font-bold hover:text-[#E66E82]">
-          <span class="urdu-base font-extrabold leading-tight">رپورٹس</span>
-        </button>
       </div>
 
     </div>
@@ -519,12 +469,25 @@
       <p id="voiceStatusText" class="urdu-base text-[#A89C96] bg-[#120E0D] border border-[#3B312E] rounded-2xl p-3 font-semibold">
         مائیکرو فون تیار ہے۔ آرڈر بولیں یا نیچے صوتی کمانڈ درج کریں (مثلاً: "صافی مٹن 2 کلو ادھار ملک سہیل")۔
       </p>
+      <div class="h-1.5 rounded-full bg-[#120E0D] border border-[#3B312E] overflow-hidden">
+        <div id="voiceLevelBar" class="h-full w-0 bg-[#E66E82]" style="transition: width 90ms linear;"></div>
+      </div>
+      <div id="voiceHelpActions" class="hidden flex-col gap-2"></div>
+      <div class="flex gap-2">
+        <button type="button" onclick="startVoiceCapture()" class="flex-1 py-2 rounded-xl bg-[#241D1B] border border-[#3B312E] text-[#F5EFEA] font-bold active:scale-95 transition">
+          <span class="urdu-base font-extrabold">دوبارہ سنیں</span>
+        </button>
+        <button type="button" onclick="stopVoiceCapture()" class="px-4 py-2 rounded-xl bg-[#1F1918] border border-[#3B312E] text-[#A89C96] font-bold">
+          <span class="urdu-base">روکیں</span>
+        </button>
+      </div>
       <div class="space-y-1.5 text-right">
         <label for="voiceTranscriptInput" class="urdu-sm font-bold text-[#A89C96] block">شناخت شدہ اردو صوتی جملہ</label>
-        <input id="voiceTranscriptInput" type="text" value="صافی مٹن 2 کلو نقد" class="w-full h-10 px-3 rounded-xl border border-[#3B312E] urdu-base bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
+        <input id="voiceTranscriptInput" type="text" placeholder="مثلاً: صافی مٹن ڈھائی کلو نقد" class="w-full h-10 px-3 rounded-xl border border-[#3B312E] urdu-base bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
+        <span class="urdu-sm text-[#A89C96] block text-right">مائیک نہ چلے تو یہیں لکھ کر «بل میں درج کریں» دبائیں۔</span>
       </div>
       <div class="flex gap-2 pt-1">
-        <button onclick="applyVoiceTranscriptOrder()" class="flex-1 py-2.5 rounded-xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold">
+        <button onclick="applyVoiceEntry()" class="flex-1 py-2.5 rounded-xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold">
           <span class="urdu-base font-extrabold">بل میں درج کریں</span>
         </button>
         <button onclick="closeVoiceModal()" class="px-4 py-2.5 rounded-xl bg-[#1F1918] border border-[#3B312E] text-[#A89C96] font-bold">
@@ -683,8 +646,8 @@
       currentTab: 'home',
       reportFilter: {
         period: 'monthly',
-        fromDate: '2026-11-01',
-        toDate: '2026-11-24'
+        fromDate: monthStartISO(),
+        toDate: todayISO()
       },
       broadcastConfig: {
         group: 'all',
@@ -735,10 +698,10 @@
         { date: '2026-11-15', cat: 'اوزار مرمت', catEn: '', amount: 6500 }
       ],
       staff: [
-        { ur: 'عمران', en: '' },
-        { ur: 'کامران', en: '' },
-        { ur: 'نوید', en: '' },
-        { ur: 'ساجد', en: '' }
+        { id: 'st1', ur: 'عمران', en: '', role: 'butcher', shift: 'morning', phone: '03015556677', salary: 45000, active: true },
+        { id: 'st2', ur: 'کامران', en: '', role: 'helper', shift: 'evening', phone: '03338889911', salary: 32000, active: true },
+        { id: 'st3', ur: 'نوید', en: '', role: 'cashier', shift: 'evening', phone: '', salary: 38000, active: true },
+        { id: 'st4', ur: 'ساجد', en: '', role: 'helper', shift: 'full', phone: '', salary: 30000, active: true }
       ],
       attendance: {
         '2026-11-24': { 'عمران': 'P', 'کامران': 'P', 'نوید': 'H', 'ساجد': 'P' }
@@ -746,13 +709,9 @@
     };
 
     // =====================================================================
-    // SECURITY HARDENING: PERMANENT PASSWORDS, SESSION GUARD & XSS ESCAPING
+    // SECURITY HARDENING: SESSION GUARD & XSS ESCAPING
+    // (No plaintext passwords in the bundle: cloud auth + salted local hash.)
     // =====================================================================
-    const PERMANENT_PASSWORDS = Object.freeze({
-      admin: 'admin123',
-      staff: 'staff123'
-    });
-
     let _verifiedSession = {
       authenticated: false,
       role: 'admin',
@@ -828,15 +787,131 @@
 
     function saveDB() {
       try { localStorage.setItem(DB_KEY, JSON.stringify(appState)); } catch (e) {}
+      if (window.GulzarCloud) { try { GulzarCloud.markDirty(appState); } catch (e) {} }
     }
+
+    // Called by cloud.js after a pull so the UI reflects server data.
+    window.__gulzarApplyRemote = function (remote) {
+      if (!remote) return;
+      ['reportFilter', 'broadcastConfig', 'rates', 'purchases', 'slaughter', 'sales', 'customers', 'creditRecoveries', 'expenses', 'staff', 'attendance'].forEach(k => {
+        if (remote[k] !== undefined) appState[k] = remote[k];
+      });
+      ensureStaffShape();
+      try { localStorage.setItem(DB_KEY, JSON.stringify(appState)); } catch (e) {}
+      try { renderActiveTab(); } catch (e) {}
+    };
+
+    // Handed to cloud.js so background sync can read the live state.
+    window.__gulzarAppState = appState;
 
     function fmtNum(n) {
       return (Number(n) || 0).toLocaleString('en-US');
     }
 
-    function toggleResponsiveWidth() {
-      const shell = document.getElementById('mobileShell');
-      if (shell) shell.classList.toggle('expanded-view');
+    // ---------------------------------------------------------------------
+    // DATES, SHIFTS & STAFF MASTER DATA
+    // ---------------------------------------------------------------------
+    function todayISO() {
+      const d = new Date();
+      const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function monthStartISO() {
+      return todayISO().slice(0, 8) + '01';
+    }
+
+    function nowClock() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    const STAFF_ROLES = {
+      owner: { ur: 'مالک' },
+      manager: { ur: 'منیجر' },
+      butcher: { ur: 'قصائی' },
+      helper: { ur: 'ہیلپر' },
+      cashier: { ur: 'کیشیئر' }
+    };
+
+    const SHIFTS = {
+      morning: { ur: 'صبح', time: '07:00 – 15:00' },
+      evening: { ur: 'شام', time: '15:00 – 23:00' },
+      night: { ur: 'رات', time: '23:00 – 07:00' },
+      full: { ur: 'پورا دن', time: '09:00 – 21:00' },
+      off: { ur: 'چھٹی', time: '—' }
+    };
+
+    const ORDER_STATUS = {
+      new: { ur: 'نیا', cls: 'bg-[#E66E82] text-[#120E0D]' },
+      ready: { ur: 'تیار', cls: 'bg-[#37B26C] text-[#120E0D]' },
+      delivered: { ur: 'مکمل', cls: 'bg-[#241D1B] border border-[#3B312E] text-[#37B26C]' }
+    };
+
+    // Older builds stored staff as plain strings ([{ ur: 'عمران' }]). This keeps
+    // every stored shape valid and adds id / role / shift fields in place.
+    function ensureStaffShape() {
+      if (!Array.isArray(appState.staff)) appState.staff = [];
+      appState.staff = appState.staff.map((s, i) => {
+        if (typeof s === 'string') {
+          return { id: 'st' + (i + 1), ur: s, en: '', role: 'helper', shift: 'morning', phone: '', salary: 0, active: true };
+        }
+        return {
+          id: s.id || ('st' + (i + 1)),
+          ur: s.ur || s.name || 'ملازم',
+          en: s.en || '',
+          role: STAFF_ROLES[s.role] ? s.role : 'helper',
+          shift: SHIFTS[s.shift] ? s.shift : 'morning',
+          phone: s.phone || '',
+          salary: Number(s.salary) || 0,
+          active: s.active !== false
+        };
+      });
+    }
+
+    // The shipped demo shipped fixed 2026-11 dates; move the report window to
+    // the real current month once so the report opens on live data.
+    function migrateDemoDates() {
+      try {
+        if (localStorage.getItem('gulzar.datefix.v2') === '1') return;
+        appState.reportFilter = { period: 'monthly', fromDate: monthStartISO(), toDate: todayISO() };
+        localStorage.setItem('gulzar.datefix.v2', '1');
+      } catch (e) {}
+    }
+
+    // ---------------------------------------------------------------------
+    // ORDERS (new bill -> ready -> delivered)
+    // ---------------------------------------------------------------------
+    function orderStatusOf(sale) {
+      return ORDER_STATUS[sale && sale.status] ? sale.status : 'new';
+    }
+
+    function advanceOrderStatus(billId) {
+      const sale = appState.sales.find(s => String(s.id) === String(billId));
+      if (!sale) return;
+      const cur = orderStatusOf(sale);
+      sale.status = cur === 'new' ? 'ready' : cur === 'ready' ? 'delivered' : 'new';
+      sale.statusAt = new Date().toISOString();
+      saveDB();
+      renderActiveTab();
+      showToast(`بل ${sale.id} — ${ORDER_STATUS[sale.status].ur}`);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      try {
+        let el = document.getElementById('gulzarToast');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'gulzarToast';
+          el.style.cssText = 'position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9999;max-width:88vw;padding:10px 16px;border-radius:14px;background:#241D1B;border:1px solid #37B26C;color:#F5EFEA;font-size:14px;font-weight:800;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s ease;pointer-events:none;direction:rtl;';
+          document.body.appendChild(el);
+        }
+        el.textContent = message;
+        el.style.opacity = '1';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 2600);
+      } catch (e) {}
     }
 
     // =====================================================================
@@ -875,7 +950,6 @@
       const isStaff = appState.role === 'staff';
       const buyTab = document.getElementById('tabBtn-buy');
       const repTab = document.getElementById('tabBtn-reports');
-      const bottomRepBtn = document.getElementById('bottomDockReportsBtn');
       const custTab = document.getElementById('tabBtn-customers');
       const waTab = document.getElementById('tabBtn-marketing');
 
@@ -884,14 +958,13 @@
 
       const showReports = !isStaff || SHOW_REPORTS_TO_STAFF;
       if (repTab) repTab.style.display = showReports ? 'flex' : 'none';
-      if (bottomRepBtn) bottomRepBtn.style.display = showReports ? 'flex' : 'none';
 
       const showWhatsApp = !isStaff || SHOW_WHATSAPP_TO_STAFF;
       if (custTab) custTab.style.display = showWhatsApp ? 'flex' : 'none';
       if (waTab) waTab.style.display = showWhatsApp ? 'flex' : 'none';
     }
 
-    function loginUser() {
+    async function loginUser() {
       const input = document.getElementById('authInput');
       const err = document.getElementById('authErrorMsg');
       const pass = (input?.value || '').trim();
@@ -915,10 +988,32 @@
       }
 
       const targetRole = _verifiedSession.selectedLoginRole === 'staff' ? 'staff' : 'admin';
-      const expectedPassword = PERMANENT_PASSWORDS[targetRole];
 
-      // STRICT PASSWORD VERIFICATION: Only 'admin123' for Admin and 'staff123' for Staff
-      if (pass !== expectedPassword) {
+      // ---- Cloud (Supabase) authentication: real accounts, RLS-backed rows ----
+      if (window.GulzarCloud && GulzarCloud.enabled && GulzarCloud.enabled()) {
+        if (err) { err.textContent = 'تصدیق ہو رہی ہے...'; err.classList.remove('hidden'); }
+        let result = { ok: false, offline: true };
+        try { result = await GulzarCloud.signIn(targetRole, pass); } catch (e) { result = { ok: false, offline: true }; }
+
+        if (result && result.ok) {
+          const serverRole = result.role === 'staff' ? 'staff' : 'admin';
+          if (serverRole !== targetRole) {
+            if (err) { err.textContent = 'اس اکاؤنٹ کا کردار منتخب کردار سے مختلف ہے۔'; err.classList.remove('hidden'); }
+            return;
+          }
+          await rememberPasscode(targetRole, pass);
+          completeLogin(targetRole);
+          return;
+        }
+
+        if (!result || !result.offline) {
+          registerFailedAttempt();
+          return;
+        }
+        // Network unavailable -> fall through to the cached offline passcode.
+      }
+
+      if (!(await verifyOfflinePasscode(targetRole, pass))) {
         _verifiedSession.failedAttempts += 1;
         if (input) input.value = '';
         if (_verifiedSession.failedAttempts >= 5) {
@@ -953,10 +1048,89 @@
 
       applyRoleVisibility();
       setTab('home');
+      if (window.GulzarCloud) { try { GulzarCloud.afterLogin(appState); } catch (e) {} }
+    }
+
+    // ---- Offline passcode fallback: salted SHA-256 hash, never plaintext ----
+    const PASS_STORE_KEY = 'gulzar.pass.v1';
+
+    function readPassStore() {
+      try { return JSON.parse(localStorage.getItem(PASS_STORE_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+
+    async function sha256Hex(text) {
+      if (!(window.crypto && crypto.subtle)) return null;
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function rememberPasscode(role, pass) {
+      try {
+        const store = readPassStore();
+        const salt = store[role] && store[role].salt ? store[role].salt : (Math.random().toString(36).slice(2) + Date.now().toString(36));
+        const hash = await sha256Hex(salt + ':' + pass);
+        if (!hash) return;
+        store[role] = { salt, hash, at: Date.now() };
+        localStorage.setItem(PASS_STORE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    // First-run passcodes are stored as SHA-256 hashes, never as plaintext, so
+    // the APK bundle does not contain a readable password. As soon as a cloud
+    // build is used, the real credential is the Supabase account instead.
+    const FIRST_RUN_SALT = 'gulzar-firstrun-v1:';
+    const FIRST_RUN_HASH = Object.freeze({
+      admin: '0222386e995be36c8dd7a335074c85c917f20879002509a6ee9ce48a57b98780',
+      staff: '6090e1a04d418c57587045013ec695edb1137c046dbbd5b65200818c8393d19e'
+    });
+
+    async function verifyOfflinePasscode(role, pass) {
+      const store = readPassStore();
+      const rec = store[role];
+      if (rec && rec.hash) {
+        const hash = await sha256Hex(rec.salt + ':' + pass);
+        return !!hash && hash === rec.hash;
+      }
+      // First run on this device: compare against the baked-in first-run hash,
+      // then remember it with a fresh per-device salt.
+      const firstRunHash = await sha256Hex(FIRST_RUN_SALT + pass);
+      const firstRun = !!firstRunHash && firstRunHash === FIRST_RUN_HASH[role];
+      if (firstRun) await rememberPasscode(role, pass);
+      return firstRun;
+    }
+
+    function registerFailedAttempt() {
+      const err = document.getElementById('authErrorMsg');
+      _verifiedSession.failedAttempts = (_verifiedSession.failedAttempts || 0) + 1;
+      if (_verifiedSession.failedAttempts >= 5) {
+        _verifiedSession.lockoutUntil = Date.now() + 30000;
+        _verifiedSession.failedAttempts = 0;
+        if (err) { err.textContent = '5 غلط کوششوں کے بعد لاگ ان 30 سیکنڈ کے لیے لاک کر دیا گیا ہے۔'; err.classList.remove('hidden'); }
+        return;
+      }
+      if (err) { err.textContent = 'غلط پاس ورڈ! دوبارہ کوشش کریں۔'; err.classList.remove('hidden'); }
+    }
+
+    function completeLogin(targetRole) {
+      const input = document.getElementById('authInput');
+      const err = document.getElementById('authErrorMsg');
+      _verifiedSession.authenticated = true;
+      _verifiedSession.role = targetRole;
+      _verifiedSession.failedAttempts = 0;
+      _verifiedSession.lockoutUntil = 0;
+      if (input) input.value = '';
+      if (err) err.classList.add('hidden');
+      document.getElementById('screenLogin').classList.add('hidden');
+      document.getElementById('screenMain').classList.remove('hidden');
+      document.getElementById('badgeCurrentRole').textContent = targetRole === 'admin' ? 'مالک / ایڈمن' : 'دکان عملہ';
+      applyRoleVisibility();
+      setTab('home');
+      if (window.GulzarCloud) { try { GulzarCloud.afterLogin(appState); } catch (e) {} }
     }
 
     function logoutUser() {
       _verifiedSession.authenticated = false;
+      if (window.GulzarCloud) { try { GulzarCloud.signOut(); } catch (e) {} }
       const input = document.getElementById('authInput');
       if (input) input.value = '';
       const err = document.getElementById('authErrorMsg');
@@ -1002,17 +1176,6 @@
       const activeBtn = document.getElementById(`tabBtn-${tab}`);
       if (activeBtn) {
         activeBtn.className = 'menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#E66E82] text-[#120E0D] shadow-sm font-bold';
-      }
-      // Update bottom dock active highlight (#E66E82 active, #A89C96 inactive)
-      ['home', 'slaughter', 'credits'].forEach(dockTab => {
-        const dockEl = document.getElementById(`bottomDockBtn-${dockTab}`);
-        if (dockEl) {
-          dockEl.className = `nav-icon-btn flex flex-col items-center justify-center ${tab === dockTab ? 'text-[#E66E82] border-b-2 border-[#E66E82]' : 'text-[#A89C96]'} font-bold hover:text-[#E66E82]`;
-        }
-      });
-      const repDockEl = document.getElementById('bottomDockReportsBtn');
-      if (repDockEl) {
-        repDockEl.className = `nav-icon-btn flex flex-col items-center justify-center ${tab === 'reports' ? 'text-[#E66E82] border-b-2 border-[#E66E82]' : 'text-[#A89C96]'} font-bold hover:text-[#E66E82]`;
       }
       renderActiveTab();
       const contentEl = document.getElementById('mainAppContent');
@@ -1242,6 +1405,168 @@
     }
 
     // =====================================================================
+    // STAFF SCREEN — members, roles, shifts, attendance (admin managed)
+    // =====================================================================
+    function roleOptionsHtml(selected) {
+      return Object.keys(STAFF_ROLES).map(k =>
+        `<option value="${k}" ${k === selected ? 'selected' : ''}>${STAFF_ROLES[k].ur}</option>`
+      ).join('');
+    }
+
+    function shiftOptionsHtml(selected) {
+      return Object.keys(SHIFTS).map(k =>
+        `<option value="${k}" ${k === selected ? 'selected' : ''}>${SHIFTS[k].ur} — ${SHIFTS[k].time}</option>`
+      ).join('');
+    }
+
+    function renderStaffTab(container, isStaffRole) {
+      const today = todayISO();
+      const list = appState.staff;
+      const activeList = list.filter(s => s.active !== false);
+      const attToday = appState.attendance[today] || {};
+      const presentCount = activeList.filter(s => (attToday[s.ur] || 'P') === 'P').length;
+      const totalExp = appState.expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+
+      container.innerHTML = `
+        <!-- Shift totals -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="insta-card p-3.5 rounded-2xl">
+            <span class="urdu-sm font-extrabold text-[#A89C96] block">کل ملازمین</span>
+            <div class="urdu-lg font-black text-[#F5EFEA] mt-1"><span class="mono">${activeList.length}</span> افراد</div>
+          </div>
+          <div class="insta-card p-3.5 rounded-2xl">
+            <span class="urdu-sm font-extrabold text-[#A89C96] block">آج حاضر</span>
+            <div class="urdu-lg font-black text-[#37B26C] mt-1"><span class="mono">${presentCount}</span> / <span class="mono">${activeList.length}</span></div>
+          </div>
+        </div>
+
+        <!-- Shift roster -->
+        <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+          <div class="flex justify-between items-center gap-2">
+            <b class="urdu-lg font-extrabold text-[#F5EFEA] block">آج کی شفٹ ڈیوٹی</b>
+            <span class="text-xs text-[#A89C96] mono shrink-0">${today}</span>
+          </div>
+          <div class="space-y-1.5">
+            ${Object.keys(SHIFTS).map(k => {
+              const members = activeList.filter(s => s.shift === k);
+              return `
+                <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-1">
+                  <div class="flex justify-between items-center gap-2">
+                    <b class="urdu-base font-extrabold ${members.length ? 'text-[#F5EFEA]' : 'text-[#7A6F6A]'}">${SHIFTS[k].ur} شفٹ</b>
+                    <span class="urdu-sm font-bold text-[#A89C96] mono shrink-0">${SHIFTS[k].time}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${members.length
+                      ? members.map(m => `<span class="px-2 py-0.5 rounded-lg bg-[#241D1B] border border-[#3B312E] urdu-sm font-bold text-[#F5EFEA]">${escHtml(m.ur)}</span>`).join('')
+                      : '<span class="urdu-sm text-[#7A6F6A] font-bold">کوئی ملازم مقرر نہیں</span>'}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Members + shift editors -->
+        <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+          <div class="flex justify-between items-center gap-2">
+            <b class="urdu-lg font-extrabold text-[#F5EFEA] block">ملازمین اور ان کی شفٹ</b>
+            ${isStaffRole ? '<span class="px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#A89C96] urdu-sm font-bold shrink-0">صرف دیکھنے کے لیے</span>' : ''}
+          </div>
+
+          ${!isStaffRole ? `
+            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-2">
+              <span class="urdu-sm font-extrabold text-[#F5EFEA] block">نیا ملازم شامل کریں</span>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="newStaffName" type="text" placeholder="ملازم کا نام..." class="h-9 px-2.5 rounded-lg border border-[#3B312E] urdu-sm bg-[#241D1B] text-[#F5EFEA] min-w-0">
+                <input id="newStaffPhone" type="tel" placeholder="0300-1234567" class="h-9 px-2.5 rounded-lg border border-[#3B312E] mono text-xs bg-[#241D1B] text-[#F5EFEA] min-w-0">
+                <select id="newStaffRole" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm font-bold bg-[#241D1B] text-[#F5EFEA] min-w-0">${roleOptionsHtml('helper')}</select>
+                <select id="newStaffShift" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm font-bold bg-[#241D1B] text-[#F5EFEA] min-w-0">${shiftOptionsHtml('morning')}</select>
+                <input id="newStaffSalary" type="number" min="0" placeholder="ماہانہ تنخواہ (روپے)" class="h-9 px-2.5 rounded-lg border border-[#3B312E] mono text-xs bg-[#241D1B] text-[#F5EFEA] col-span-2">
+              </div>
+              <button type="button" onclick="addStaffMember()" class="w-full h-10 rounded-xl bg-[#E66E82] text-[#120E0D] urdu-sm font-extrabold">ملازم شامل کریں</button>
+            </div>
+          ` : ''}
+
+          <div class="space-y-2">
+            ${list.map(s => `
+              <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-2">
+                <div class="flex justify-between items-start gap-2">
+                  <div class="min-w-0">
+                    <b class="urdu-base font-extrabold text-[#F5EFEA] block truncate">${escHtml(s.ur)}</b>
+                    <span class="urdu-sm text-[#A89C96] block">${STAFF_ROLES[s.role].ur} • <span class="mono">${escHtml(s.phone || 'نمبر نہیں')}</span></span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-[#241D1B] border border-[#3B312E] urdu-sm font-bold text-[#E66E82] shrink-0">${SHIFTS[s.shift].ur}</span>
+                </div>
+                ${!isStaffRole ? `
+                  <div class="grid grid-cols-2 gap-2">
+                    <select onchange="updateStaffField('${escJs(s.id)}','role',this.value)" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm font-bold bg-[#241D1B] text-[#F5EFEA] min-w-0">${roleOptionsHtml(s.role)}</select>
+                    <select onchange="updateStaffField('${escJs(s.id)}','shift',this.value)" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm font-bold bg-[#241D1B] text-[#F5EFEA] min-w-0">${shiftOptionsHtml(s.shift)}</select>
+                  </div>
+                  <div class="flex justify-between items-center gap-2 pt-1 border-t border-[#3B312E]">
+                    <span class="urdu-sm text-[#A89C96]">تنخواہ: <b class="mono text-[#F5EFEA]">${fmtNum(s.salary)}</b> روپے</span>
+                    <button type="button" onclick="removeStaffMember('${escJs(s.id)}')" class="px-2.5 py-1 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold shrink-0">حذف کریں</button>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Attendance (today) -->
+        <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+          <div class="flex justify-between items-center gap-2">
+            <div>
+              <b class="urdu-lg font-extrabold text-[#F5EFEA] block">عملے کی روزانہ حاضری</b>
+            </div>
+            <span class="text-xs text-[#A89C96] mono shrink-0">${today}</span>
+          </div>
+          ${activeList.map(s => {
+            const todayAtt = attToday[s.ur] || 'P';
+            const attLabel = todayAtt === 'A' ? 'غیر حاضر' : todayAtt === 'H' ? 'نصف دن' : 'حاضر';
+            const attTone = todayAtt === 'A' ? 'text-[#E66E82]' : todayAtt === 'H' ? 'text-[#E68A3E]' : 'text-[#37B26C]';
+            return `
+              <div class="flex justify-between items-center p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] gap-2">
+                <div class="min-w-0">
+                  <span class="urdu-base font-bold text-[#F5EFEA] block truncate">${escHtml(s.ur)}</span>
+                  <span class="urdu-sm text-[#A89C96] block">${SHIFTS[s.shift].ur} شفٹ</span>
+                </div>
+                ${isStaffRole ? `
+                  <span class="px-2.5 h-8 flex items-center rounded-lg bg-[#241D1B] border border-[#3B312E] ${attTone} urdu-sm font-bold shrink-0">${attLabel}</span>
+                ` : `
+                <div class="flex gap-1.5 shrink-0">
+                  <button onclick="setStaffAtt('${escJs(s.ur)}','P')" class="px-2.5 h-8 rounded-lg ${todayAtt === 'P' ? 'bg-[#37B26C] text-[#120E0D]' : 'bg-[#241D1B] border border-[#3B312E] text-[#A89C96]'} font-bold urdu-sm">حاضر</button>
+                  <button onclick="setStaffAtt('${escJs(s.ur)}','A')" class="px-2.5 h-8 rounded-lg ${todayAtt === 'A' ? 'bg-[#E66E82] text-[#120E0D]' : 'bg-[#241D1B] border border-[#3B312E] text-[#A89C96]'} font-bold urdu-sm">ناغہ</button>
+                  <button onclick="setStaffAtt('${escJs(s.ur)}','H')" class="px-2.5 h-8 rounded-lg ${todayAtt === 'H' ? 'bg-[#E68A3E] text-[#120E0D]' : 'bg-[#241D1B] border border-[#3B312E] text-[#A89C96]'} font-bold urdu-sm">نصف</button>
+                </div>`}
+              </div>`;
+          }).join('')}
+        </div>
+
+        ${!isStaffRole ? `
+          <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+            <div class="flex justify-between items-center gap-2">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">ماہانہ دکان اخراجات</b>
+              </div>
+              <button onclick="promptAddExpense()" class="px-2.5 py-1 rounded-lg bg-[#120E0D] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold shrink-0">+ نیا خرچہ</button>
+            </div>
+            <div class="space-y-1.5">
+              ${appState.expenses.map(e => `
+                <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
+                  <span class="urdu-sm font-bold text-[#F5EFEA] block truncate">${escHtml(e.cat)}</span>
+                  <b class="text-[#F5EFEA] urdu-sm font-bold shrink-0">${fmtNum(e.amount)} روپے</b>
+                </div>
+              `).join('')}
+              <div class="flex justify-between items-center pt-2 font-black text-[#E66E82] gap-2">
+                <span class="urdu-base font-extrabold block">کل ماہانہ اخراجات</span>
+                <span class="urdu-base font-black shrink-0">${fmtNum(totalExp)} روپے</span>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // =====================================================================
     // DYNAMIC TAB RENDERING — 100% PURE URDU (ZERO ENGLISH WORDS)
     // =====================================================================
     function renderActiveTab() {
@@ -1259,12 +1584,18 @@
       // 1. HOME TAB (گھر)
       // -------------------------------------------------------------------
       if (tab === 'home') {
-        const todayDressedKg = appState.slaughter.reduce((s, x) => s + (x.meat || 0), 0);
-        const todayMeatSold = appState.sales.flatMap(s => s.items).reduce((s, i) => s + (Number(i.qty) || 0), 0);
-        const todaySalesRs = appState.sales.reduce((s, x) => s + (Number(x.total) || 0), 0);
-        const todayCash = appState.sales.filter(x => x.payment === 'cash').reduce((s, x) => s + (Number(x.total) || 0), 0);
-        const todayCredit = appState.sales.filter(x => x.payment === 'credit').reduce((s, x) => s + (Number(x.total) || 0), 0);
+        const today = todayISO();
+        const todaySalesList = appState.sales
+          .filter(s => s.date === today)
+          .slice()
+          .sort((a, b) => String(b.createdAt || b.id).localeCompare(String(a.createdAt || a.id)));
+        const todayDressedKg = appState.slaughter.filter(x => x.date === today).reduce((s, x) => s + (Number(x.meat) || 0), 0);
+        const todayMeatSold = todaySalesList.flatMap(s => s.items || []).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+        const todaySalesRs = todaySalesList.reduce((s, x) => s + (Number(x.total) || 0), 0);
+        const todayCash = todaySalesList.filter(x => x.payment === 'cash').reduce((s, x) => s + (Number(x.total) || 0), 0);
+        const todayCredit = todaySalesList.filter(x => x.payment === 'credit').reduce((s, x) => s + (Number(x.total) || 0), 0);
         const totalUdhaar = appState.customers.reduce((s, c) => s + (Number(c.balance) || 0), 0);
+        const dutyStaff = appState.staff.filter(s => s.active !== false && s.shift !== 'off');
 
         container.innerHTML = `
           <!-- Hero Turnover Card -->
@@ -1273,7 +1604,7 @@
               <div>
                 <span class="urdu-lg font-extrabold text-[#A89C96] block">آج کی کل فروخت آمدنی</span>
               </div>
-              <span class="bg-[#1F1918] border border-[#3B312E] text-[#F5EFEA] px-2.5 py-0.5 rounded-full mono text-xs font-bold">2026-11-24</span>
+              <span class="bg-[#1F1918] border border-[#3B312E] text-[#F5EFEA] px-2.5 py-0.5 rounded-full mono text-xs font-bold">${today}</span>
             </div>
             <div class="text-2xl font-black urdu-xl text-[#F5EFEA]">${fmtNum(todaySalesRs)} روپے</div>
             <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#3B312E]">
@@ -1310,6 +1641,57 @@
             <div class="text-left shrink-0">
               <span class="urdu-lg font-black text-[#E68A3E] block">${fmtNum(totalUdhaar)} روپے</span>
               <button onclick="setTab('credits')" class="urdu-sm text-[#E66E82] font-bold hover:underline">کھاتہ دیکھیں</button>
+            </div>
+          </div>
+
+          <!-- Today's Shift Duty (changes appear here the moment a shift is edited) -->
+          <div class="insta-card p-3 rounded-2xl space-y-1.5">
+            <div class="flex justify-between items-center gap-2">
+              <span class="urdu-base font-extrabold text-[#A89C96]">آج ڈیوٹی پر</span>
+              <button onclick="setTab('staff')" class="urdu-sm text-[#E66E82] font-bold shrink-0">شفٹ تبدیل کریں</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${dutyStaff.length ? dutyStaff.map(s => `
+                <span class="px-2 py-0.5 rounded-lg bg-[#120E0D] border border-[#3B312E] urdu-sm font-bold text-[#F5EFEA]">
+                  ${escHtml(s.ur)} • ${SHIFTS[s.shift].ur}
+                </span>
+              `).join('') : '<span class="urdu-sm text-[#A89C96] font-bold">کوئی شفٹ مقرر نہیں</span>'}
+            </div>
+          </div>
+
+          <!-- Today's Orders -->
+          <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
+            <div class="flex justify-between items-center gap-2">
+              <div>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">آج کے آرڈرز</b>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold shrink-0"><span class="mono">${todaySalesList.length}</span> بل</span>
+            </div>
+            <div class="space-y-2">
+              ${todaySalesList.length ? todaySalesList.slice(0, 8).map(s => {
+                const badge = ORDER_STATUS[orderStatusOf(s)];
+                return `
+                  <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-1.5">
+                    <div class="flex justify-between items-start gap-2">
+                      <div class="min-w-0">
+                        <b class="urdu-base font-extrabold text-[#F5EFEA] block truncate">${escHtml(s.custName || 'نقد گاہک')}</b>
+                        <span class="urdu-sm text-[#A89C96] block">بل <span class="mono">${escHtml(s.id)}</span>${s.tokenNo ? ` • ٹوکن <span class="mono">${escHtml(s.tokenNo)}</span>` : ''}${s.createdAt ? ` • <span class="mono">${escHtml(s.createdAt)}</span>` : ''}</span>
+                      </div>
+                      <div class="text-left shrink-0">
+                        <span class="font-black urdu-sm block text-[#F5EFEA]">${fmtNum(s.total)} روپے</span>
+                        <span class="urdu-sm font-bold ${s.payment === 'credit' ? 'text-[#E68A3E]' : 'text-[#37B26C]'}">${s.payment === 'credit' ? 'ادھار' : 'نقد'}</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1 border-t border-[#3B312E]">
+                      <span class="px-2 py-0.5 rounded-lg urdu-sm font-bold ${badge.cls}">${badge.ur}</span>
+                      <button onclick="advanceOrderStatus('${escJs(s.id)}')" class="flex-1 h-8 rounded-lg bg-[#241D1B] border border-[#3B312E] text-[#F5EFEA] urdu-sm font-bold min-w-0">اگلا مرحلہ</button>
+                      <button onclick="openReceiptById('${escJs(s.id)}')" class="h-8 px-2.5 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold shrink-0">رسید</button>
+                    </div>
+                  </div>`;
+              }).join('') : `
+                <div class="p-3 rounded-xl bg-[#120E0D] border border-dashed border-[#3B312E] text-center">
+                  <span class="urdu-sm text-[#A89C96] font-bold">آج ابھی کوئی نیا آرڈر نہیں آیا۔</span>
+                </div>`}
             </div>
           </div>
 
@@ -1552,6 +1934,9 @@
             <div class="space-y-1">
               <div class="flex justify-between items-center">
                 <label for="saleCustNameInput" class="urdu-sm font-extrabold text-[#A89C96]">2. گاہک کا نام</label>
+                <button type="button" onclick="startFieldVoice('name')" class="w-8 h-8 rounded-full bg-[#241D1B] border border-[#3B312E] text-[#E66E82] flex items-center justify-center shrink-0 active:scale-95 transition" aria-label="آواز سے گاہک کا نام بولیں">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                </button>
               </div>
               <input id="saleCustNameInput" type="text" onchange="handleCustomerFieldComplete()" onblur="handleCustomerFieldComplete()" placeholder="گاہک کا نام درج کریں..." class="w-full h-10 px-3.5 rounded-xl border border-[#3B312E] urdu-base bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
             </div>
@@ -1560,6 +1945,9 @@
             <div class="space-y-1">
               <div class="flex justify-between items-center">
                 <label for="saleCustCellInput" class="urdu-sm font-extrabold text-[#A89C96]">3. موبائل نمبر</label>
+                <button type="button" onclick="startFieldVoice('phone')" class="w-8 h-8 rounded-full bg-[#241D1B] border border-[#3B312E] text-[#E66E82] flex items-center justify-center shrink-0 active:scale-95 transition" aria-label="آواز سے موبائل نمبر بولیں">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
+                </button>
               </div>
               <input id="saleCustCellInput" type="tel" onchange="handleCustomerFieldComplete()" onblur="handleCustomerFieldComplete()" placeholder="0300-1234567" class="w-full h-10 px-3.5 rounded-xl border border-[#3B312E] mono text-xs bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
             </div>
@@ -1761,60 +2149,7 @@
       // 6. STAFF & EXPENSES TAB (عملہ)
       // -------------------------------------------------------------------
       else if (tab === 'staff') {
-        const totalExp = appState.expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-        container.innerHTML = `
-          ${!isStaffRole ? `
-            <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
-              <div class="flex justify-between items-center gap-2">
-                <div>
-                  <b class="urdu-lg font-extrabold text-[#F5EFEA] block">ماہانہ دکان اخراجات</b>
-                </div>
-                <button onclick="promptAddExpense()" class="px-2.5 py-1 rounded-lg bg-[#120E0D] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold shrink-0">+ نیا خرچہ درج کریں</button>
-              </div>
-              <div class="space-y-1.5">
-                ${appState.expenses.map(e => `
-                  <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
-                    <div>
-                      <span class="urdu-sm font-bold text-[#F5EFEA] block">${escHtml(e.cat)}</span>
-                    </div>
-                    <b class="text-[#F5EFEA] urdu-sm font-bold">${fmtNum(e.amount)} روپے</b>
-                  </div>
-                `).join('')}
-                <div class="flex justify-between items-center pt-2 font-black text-[#E66E82] gap-2">
-                  <div>
-                    <span class="urdu-base font-extrabold block">کل ماہانہ اخراجات</span>
-                  </div>
-                  <span class="urdu-base font-black">${fmtNum(totalExp)} روپے</span>
-                </div>
-              </div>
-            </div>
-          ` : ''}
-
-          <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
-            <div class="flex justify-between items-center gap-2">
-              <div>
-                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">عملے کی روزانہ حاضری</b>
-              </div>
-              <span class="text-xs text-[#A89C96] mono">2026-11-24</span>
-            </div>
-            ${appState.staff.map(s => {
-              const sUr = typeof s === 'string' ? s : s.ur;
-              const todayAtt = (appState.attendance['2026-11-24'] && appState.attendance['2026-11-24'][sUr]) || 'P';
-              return `
-                <div class="flex justify-between items-center p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] gap-2">
-                  <div>
-                    <span class="urdu-base font-bold text-[#F5EFEA] block">${escHtml(sUr)}</span>
-                  </div>
-                  <div class="flex gap-1.5 shrink-0">
-                    <button onclick="setStaffAtt('${escJs(sUr)}','P')" class="px-2.5 h-8 rounded-lg ${todayAtt === 'P' ? 'bg-[#37B26C] text-[#120E0D]' : 'bg-[#241D1B] border border-[#3B312E] text-[#A89C96]'} font-bold urdu-sm">حاضر</button>
-                    <button onclick="setStaffAtt('${escJs(sUr)}','A')" class="px-2.5 h-8 rounded-lg ${todayAtt === 'A' ? 'bg-[#E66E82] text-[#120E0D]' : 'bg-[#241D1B] border border-[#3B312E] text-[#A89C96]'} font-bold urdu-sm">ناغہ</button>
-                    <button onclick="setStaffAtt('${escJs(sUr)}','H')" class="px-2.5 h-8 rounded-lg ${todayAtt === 'H' ? 'bg-[#E68A3E] text-[#120E0D]' : 'bg-[#241D1B] border border-[#3B312E] text-[#A89C96]'} font-bold urdu-sm">نصف</button>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
+        renderStaffTab(container, isStaffRole);
       }
 
       // -------------------------------------------------------------------
@@ -2348,6 +2683,10 @@
     }
 
     function finalizeAndSaveBill() {
+      if (!activeCart.length) {
+        alert('بل میں کم از کم ایک چیز شامل کریں۔');
+        return;
+      }
       const nameInput = document.getElementById('saleCustNameInput');
       const cellInput = document.getElementById('saleCustCellInput');
       const custName = (nameInput?.value || '').trim();
@@ -2399,11 +2738,14 @@
         : Math.max(0, net - amountReceived);
 
       const effectivePayMode = creditAdded > 0 ? 'credit' : currentSalePayMode;
-      const newBillId = String(appState.sales.length + 1001);
+      const maxBillId = appState.sales.reduce((m, s) => Math.max(m, parseInt(s.id, 10) || 0), 1000);
+      const newBillId = String(maxBillId + 1);
 
       const newSale = {
         id: newBillId,
-        date: new Date().toISOString().slice(0, 10),
+        date: todayISO(),
+        createdAt: nowClock(),
+        status: 'new',
         custName,
         custPhone,
         tokenNo,
@@ -2424,6 +2766,17 @@
 
       saveDB();
       lastAlertedCustomerId = null;
+
+      // Reset the counter for the next order, otherwise the same items would be
+      // billed again on the next save.
+      const defaultRate = Number(appState.rates.meat) || 1800;
+      activeCart = [{ key: 'meat', name: 'صافی مٹن گوشت', nameEn: '', qty: 2.5, rate: defaultRate, total: Math.round(2.5 * defaultRate) }];
+      currentSaleWeight = 2.5;
+      currentSalePayMode = 'cash';
+      saleAmountReceivedDirty = false;
+
+      renderActiveTab();
+      showToast(`نیا آرڈر محفوظ — بل ${newBillId}`);
       openReceiptModal(newSale);
     }
 
@@ -2432,7 +2785,8 @@
     // =====================================================================
     function handleReportPeriodChange(period) {
       appState.reportFilter.period = period;
-      const today = new Date('2026-11-24T12:00:00');
+      const now = new Date();
+      const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
       const toStr = today.toISOString().slice(0, 10);
       let fromDateObj = new Date(today);
 
@@ -2967,11 +3321,74 @@
     }
 
     function setStaffAtt(name, st) {
-      const today = new Date().toISOString().slice(0, 10);
+      if (!requireAdminAccess('عملے کی حاضری')) return;
+      const today = todayISO();
       appState.attendance[today] = appState.attendance[today] || {};
       appState.attendance[today][name] = st;
       saveDB();
-      alert(`${name} کی حاضری (${st === 'P' ? 'حاضر' : st === 'A' ? 'غیر حاضر' : 'نصف دن'}) درج ہو گئی۔`);
+      renderActiveTab();
+      showToast(`${name}: ${st === 'P' ? 'حاضر' : st === 'A' ? 'غیر حاضر' : 'نصف دن'} درج ہو گیا`);
+    }
+
+    function addStaffMember() {
+      if (!requireAdminAccess('نیا ملازم شامل کرنا')) return;
+      const name = (document.getElementById('newStaffName')?.value || '').trim();
+      const phone = normalizePhone(document.getElementById('newStaffPhone')?.value || '');
+      const role = document.getElementById('newStaffRole')?.value || 'helper';
+      const shift = document.getElementById('newStaffShift')?.value || 'morning';
+      const salary = Math.max(0, parseFloat(document.getElementById('newStaffSalary')?.value) || 0);
+
+      if (name.length < 2) {
+        alert('ملازم کا نام درج کریں۔');
+        return;
+      }
+      if (appState.staff.some(s => s.ur === name)) {
+        alert('یہ نام پہلے سے فہرست میں موجود ہے۔');
+        return;
+      }
+
+      appState.staff.push({
+        id: 'st' + Date.now().toString(36),
+        ur: name,
+        en: '',
+        role: STAFF_ROLES[role] ? role : 'helper',
+        shift: SHIFTS[shift] ? shift : 'morning',
+        phone,
+        salary,
+        active: true
+      });
+      saveDB();
+      renderActiveTab();
+      showToast(`نیا ملازم شامل ہو گیا: ${name}`);
+    }
+
+    function updateStaffField(id, field, value) {
+      if (!requireAdminAccess('ملازم کی شفٹ یا عہدہ تبدیل کرنا')) {
+        renderActiveTab();
+        return;
+      }
+      const s = appState.staff.find(x => x.id === id);
+      if (!s) return;
+      if (field === 'shift' && SHIFTS[value]) s.shift = value;
+      else if (field === 'role' && STAFF_ROLES[value]) s.role = value;
+      else return;
+
+      saveDB();
+      renderActiveTab();
+      showToast(field === 'shift'
+        ? `${s.ur} کی شفٹ: ${SHIFTS[s.shift].ur} (${SHIFTS[s.shift].time})`
+        : `${s.ur} کا عہدہ: ${STAFF_ROLES[s.role].ur}`);
+    }
+
+    function removeStaffMember(id) {
+      if (!requireAdminAccess('ملازم کو فہرست سے حذف کرنا')) return;
+      const s = appState.staff.find(x => x.id === id);
+      if (!s) return;
+      if (!confirm(`${s.ur} کو ملازمین کی فہرست سے حذف کریں؟`)) return;
+      appState.staff = appState.staff.filter(x => x.id !== id);
+      saveDB();
+      renderActiveTab();
+      showToast('ملازم حذف کر دیا گیا');
     }
 
     function remindCustomerWhatsApp(name, phone, bal) {
@@ -2980,28 +3397,299 @@
       window.open(`https://wa.me/92${cleanPhone}?text=${text}`, '_blank');
     }
 
-    function openThumbVoiceModal() {
-      document.getElementById('modalVoiceEntry').classList.remove('hidden');
-      const statusEl = document.getElementById('voiceStatusText');
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SpeechRec) {
-        try {
-          const rec = new SpeechRec();
-          rec.lang = 'ur-PK';
-          rec.interimResults = false;
-          if (statusEl) statusEl.textContent = 'مائیکرو فون سن رہا ہے... اردو میں آرڈر بولیں۔';
-          rec.onresult = (e) => {
-            const transcript = e.results[0][0].transcript;
-            document.getElementById('voiceTranscriptInput').value = transcript;
-          };
-          rec.onerror = () => {};
-          rec.start();
-        } catch (err) {}
+    // ---------------------------------------------------------------------
+    // VOICE ENTRY — native Android speech bridge (WebView has no Web Speech)
+    // ---------------------------------------------------------------------
+    let voiceWebRec = null;
+    let voiceField = null;
+    let voiceAutoTimer = null;
+
+    function isNativeVoice() {
+      try { return !!(window.GulzarApp && GulzarApp.hasNativeSpeech && GulzarApp.hasNativeSpeech() === '1'); } catch (e) { return false; }
+    }
+
+    function setVoiceStatus(text, tone) {
+      const el = document.getElementById('voiceStatusText');
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = tone === 'error' ? '#E68A3E' : tone === 'ok' ? '#37B26C' : '#A89C96';
+    }
+
+    function setVoiceLevel(rms) {
+      const bar = document.getElementById('voiceLevelBar');
+      if (!bar) return;
+      const pct = Math.max(0, Math.min(100, Math.round((Number(rms) + 2) * 9)));
+      bar.style.width = pct + '%';
+      bar.style.backgroundColor = pct > 60 ? '#37B26C' : '#E66E82';
+    }
+
+    function toEnglishDigits(text) {
+      return String(text == null ? '' : text)
+        .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    }
+
+    const URDU_NUMBER_WORDS = { 'ایک': 1, 'دو': 2, 'تین': 3, 'چار': 4, 'پانچ': 5, 'چھ': 6, 'چھے': 6, 'سات': 7, 'آٹھ': 8, 'نو': 9, 'دس': 10, 'ڈیڑھ': 1.5, 'ڈھائی': 2.5, 'آدھا': 0.5 };
+
+    function parseUrduQuantity(spoken) {
+      const text = toEnglishDigits(spoken);
+      const digits = text.match(/(\d+(\.\d+)?)/);
+      if (digits) return parseFloat(digits[1]);
+      const words = text.replace(/[،۔,.:;]/g, ' ').split(/\s+/);
+      for (let i = 0; i < words.length; i++) {
+        const n = URDU_NUMBER_WORDS[words[i]];
+        if (n) return n;
+      }
+      return 0;
+    }
+
+    function fillVoiceTranscript(text, autoApply) {
+      const input = document.getElementById('voiceTranscriptInput');
+      if (input) input.value = text;
+      setVoiceStatus('شناخت: ' + text, 'ok');
+      setVoiceLevel(0);
+      if (autoApply) {
+        clearTimeout(voiceAutoTimer);
+        voiceAutoTimer = setTimeout(applyVoiceEntry, 800);
       }
     }
 
+    // Hooks invoked from MainActivity (native) — reused by the web fallback too.
+    window.__gulzarVoice = {
+      onStart() { setVoiceStatus('مائیکرو فون سن رہا ہے... اردو میں آرڈر بولیں۔'); },
+      onReady() {},
+      onSpeechStart() { setVoiceStatus('آواز موصول ہو رہی ہے...'); },
+      onVolume(level) { setVoiceLevel(level); },
+      onPartial(text) {
+        const input = document.getElementById('voiceTranscriptInput');
+        if (input && !voiceField) input.value = text;
+        setVoiceStatus('سن رہے ہیں: ' + text);
+      },
+      onResult(text) { fillVoiceTranscript(text, true); },
+      onSpeechEnd() { setVoiceLevel(0); },
+      onEnd() { setVoiceLevel(0); },
+      onError(code) {
+        setVoiceLevel(0);
+        const messages = {
+          permission: 'مائیکرو فون کی اجازت نہیں ملی۔ فون کی سیٹنگز سے مائیکرو فون کی اجازت دیں۔',
+          'not-allowed': 'مائیکرو فون کی اجازت نہیں ملی — ایڈریس بار میں مائیک/لاک آئیکن سے اجازت دیں، یا نیچے لکھ کر بل درج کریں۔',
+          'service-not-allowed': 'اس براؤزر میں آواز کی خدمت بند ہے۔ نیچے لکھ کر بل درج کریں۔',
+          'audio-capture': 'کوئی مائیکرو فون نہیں ملا۔ ڈیوائس میں مائیک چیک کریں یا لکھ کر درج کریں۔',
+          'language-not-supported': 'اردو آواز پیک دستیاب نہیں۔ نیچے لکھ کر بل درج کریں۔',
+          client: 'آواز کا انجن مصروف تھا۔ دوبارہ سنیں دبائیں۔',
+          unavailable: 'اس فون پر آواز کی سہولت دستیاب نہیں۔ نیچے لکھ کر بل درج کریں۔',
+          network: 'انٹرنیٹ نہیں — آواز پہچاننے کے لیے کنکشن درکار ہے۔ لکھ کر درج کریں۔',
+          nomatch: 'آواز صاف نہیں ملی۔ دوبارہ بولیں یا لکھ کر درج کریں۔',
+          silence: 'کوئی آواز نہیں آئی۔ مائیکرو فون بٹن دبا کر دوبارہ بولیں۔',
+          busy: 'مائیکرو فون مصروف ہے، ایک لمحہ بعد دوبارہ کوشش کریں۔',
+          'start-failed': 'آواز کا انجن شروع نہیں ہو سکا۔ «دوبارہ سنیں» دبائیں یا لکھ کر درج کریں۔',
+          language: 'اردو آواز پیک نہیں ملا۔ Google ایپ سے اردو (پاکستان) آواز انسٹال کریں۔',
+          server: 'آواز سرور تک نہیں پہنچی۔ دوبارہ کوشش کریں۔',
+          audio: 'مائیکرو فون کی آواز نہیں پکڑی جا سکی۔ دوبارہ کوشش کریں۔'
+        };
+        setVoiceStatus(messages[code] || ('آواز کی خرابی (' + code + ')۔ دوبارہ کوشش کریں۔'), 'error');
+      }
+    };
+
+    // True inside an embedded preview iframe (mic is usually blocked there).
+    function voiceContextIsFrame() {
+      try { return window.self !== window.top; } catch (e) { return true; }
+    }
+
+    function voiceHideHelp() {
+      const box = document.getElementById('voiceHelpActions');
+      if (box) { box.classList.add('hidden'); box.classList.remove('flex'); box.innerHTML = ''; }
+    }
+
+    function voiceShowHelp(kind) {
+      const box = document.getElementById('voiceHelpActions');
+      if (!box) return;
+      const items = [];
+      if (kind === 'frame') {
+        items.push('<button type="button" onclick="voiceOpenInNewTab()" class="w-full h-10 rounded-xl bg-[#E66E82] text-[#120E0D] urdu-sm font-extrabold">ایپ نئی ٹیب میں کھولیں (مائیک کے لیے ضروری)</button>');
+      }
+      if (kind === 'frame' || kind === 'permission') {
+        items.push('<button type="button" onclick="voiceRetry()" class="w-full h-9 rounded-xl bg-[#241D1B] border border-[#3B312E] text-[#F5EFEA] urdu-sm font-bold">اجازت دے کر دوبارہ سنیں</button>');
+      }
+      if (kind === 'native') {
+        items.push('<button type="button" onclick="voiceOpenSettings()" class="w-full h-9 rounded-xl bg-[#241D1B] border border-[#3B312E] text-[#F5EFEA] urdu-sm font-bold">ایپ سیٹنگز کھولیں</button>');
+      }
+      items.push('<button type="button" onclick="voiceFocusTyping()" class="w-full h-9 rounded-xl bg-[#1F1918] border border-[#3B312E] text-[#A89C96] urdu-sm font-bold">لکھ کر درج کریں</button>');
+      box.innerHTML = items.join('');
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+    }
+
+    function voiceOpenInNewTab() {
+      try { window.open(window.location.href, '_blank', 'noopener'); } catch (e) {}
+      setVoiceStatus('نئی ٹیب کھلنے کے بعد مائیکرو فون کی اجازت دیں، پھر «دوبارہ سنیں» دبائیں۔', 'ok');
+    }
+
+    function voiceRetry() {
+      voiceHideHelp();
+      startVoiceCapture();
+    }
+
+    function voiceFocusTyping() {
+      const el = document.getElementById('voiceTranscriptInput');
+      if (el) { el.focus(); el.select(); }
+      setVoiceStatus('اپنا آرڈر یہاں لکھیں (مثلاً: صافی مٹن ڈھائی کلو نقد)، پھر «بل میں درج کریں» دبائیں۔', 'ok');
+    }
+
+    function voiceOpenSettings() {
+      try {
+        if (window.GulzarApp && GulzarApp.openMicSettings) { GulzarApp.openMicSettings(); return; }
+      } catch (e) {}
+      setVoiceStatus('ایپ کی سیٹنگز کھول کر مائیکرو فون کی اجازت دیں، پھر ایپ دوبارہ کھولیں۔', 'error');
+    }
+
+    // Chrome only prompts for the mic after a real getUserMedia request. Doing it
+    // first turns a silent 'not-allowed' into a proper permission prompt.
+    async function ensureMicAccess() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return { ok: false, reason: 'unsupported' };
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+        return { ok: true };
+      } catch (err) {
+        const name = (err && err.name) || 'Error';
+        if (name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'OverconstrainedError') {
+          return { ok: false, reason: 'nodevice' };
+        }
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+          return { ok: false, reason: 'permission' };
+        }
+        return { ok: false, reason: 'failed', name };
+      }
+    }
+
+    let voiceStarting = false;
+
+    async function startVoiceCapture() {
+      if (isNativeVoice()) {
+        try { window.GulzarApp.startVoice('ur-PK'); return; } catch (e) {}
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        setVoiceStatus('اس براؤزر میں آواز سے لکھنے کی سہولت نہیں — نیچے لکھ کر بل درج کریں، پھر «بل میں درج کریں» دبائیں۔', 'error');
+        voiceShowHelp('unsupported');
+        const typingEl = document.getElementById('voiceTranscriptInput');
+        if (typingEl) typingEl.focus();
+        return;
+      }
+
+      if (voiceStarting) return;
+      voiceStarting = true;
+      const inFrame = voiceContextIsFrame();
+      setVoiceStatus('مائیکرو فون کی اجازت چیک ہو رہی ہے...');
+
+      const access = await ensureMicAccess();
+      voiceStarting = false;
+
+      if (!access.ok) {
+        if (access.reason === 'unsupported' || access.reason === 'nodevice' || access.reason === 'failed') {
+          setVoiceStatus(access.reason === 'nodevice'
+            ? 'کوئی مائیکرو فون نہیں ملا۔ نیچے لکھ کر بل درج کریں۔'
+            : 'اس براؤزر میں مائیکرو فون دستیاب نہیں۔ نیچے لکھ کر بل درج کریں۔', 'error');
+          voiceShowHelp('unsupported');
+        } else if (inFrame) {
+          setVoiceStatus('پیش نظارے (iframe) کے اندر مائیکرو فون بلاک ہے۔ «ایپ نئی ٹیب میں کھولیں» دبائیں، پھر اجازت دیں۔', 'error');
+          voiceShowHelp('frame');
+        } else {
+          setVoiceStatus('مائیکرو فون کی اجازت نہیں ملی۔ ایڈریس بار میں مائیک/لاک آئیکن سے اجازت دیں اور دوبارہ سنیں۔', 'error');
+          voiceShowHelp('permission');
+        }
+        return;
+      }
+
+      voiceHideHelp();
+      try {
+        if (voiceWebRec) { try { voiceWebRec.abort(); } catch (e) {} voiceWebRec = null; }
+        voiceWebRec = new SpeechRec();
+        voiceWebRec.lang = 'ur-PK';
+        voiceWebRec.continuous = false;
+        voiceWebRec.interimResults = true;
+        voiceWebRec.maxAlternatives = 3;
+        voiceWebRec.onstart = () => window.__gulzarVoice.onStart();
+        voiceWebRec.onresult = (e) => {
+          const last = e.results[e.results.length - 1];
+          const text = last[0].transcript;
+          if (last.isFinal) window.__gulzarVoice.onResult(text);
+          else window.__gulzarVoice.onPartial(text);
+        };
+        voiceWebRec.onerror = (e) => {
+          const code = (e && e.error) || 'unknown';
+          window.__gulzarVoice.onError(code);
+          if (code === 'not-allowed' || code === 'service-not-allowed' || code === 'audio-capture') {
+            voiceShowHelp(inFrame ? 'frame' : 'permission');
+          } else if (code === 'network') {
+            voiceShowHelp('unsupported');
+          }
+        };
+        voiceWebRec.onend = () => window.__gulzarVoice.onEnd();
+        voiceWebRec.start();
+        return;
+      } catch (e) {}
+      setVoiceStatus('آواز شروع نہیں ہو سکی۔ نیچے لکھ کر بل درج کریں۔', 'error');
+      voiceShowHelp('unsupported');
+    }
+
+    function stopVoiceCapture() {
+      try { if (window.GulzarApp && GulzarApp.stopVoice) GulzarApp.stopVoice(); } catch (e) {}
+      try { if (voiceWebRec) { voiceWebRec.abort(); voiceWebRec = null; } } catch (e) {}
+      setVoiceLevel(0);
+    }
+
+    function openThumbVoiceModal() {
+      voiceField = null;
+      document.getElementById('modalVoiceEntry').classList.remove('hidden');
+      const input = document.getElementById('voiceTranscriptInput');
+      if (input) input.value = '';
+      voiceHideHelp();
+      setVoiceStatus('مائیکرو فون تیار ہے — بولیں، آواز خود بل میں درج ہو جائے گی۔');
+      setTimeout(startVoiceCapture, 250);
+    }
+
     function closeVoiceModal() {
+      stopVoiceCapture();
+      clearTimeout(voiceAutoTimer);
+      voiceField = null;
+      voiceHideHelp();
       document.getElementById('modalVoiceEntry').classList.add('hidden');
+    }
+
+    // Small mic buttons next to the customer name / cell fields.
+    function startFieldVoice(field) {
+      voiceField = field;
+      document.getElementById('modalVoiceEntry').classList.remove('hidden');
+      const input = document.getElementById('voiceTranscriptInput');
+      if (input) input.value = '';
+      voiceHideHelp();
+      setVoiceStatus(field === 'name' ? 'گاہک کا نام بولیں...' : 'موبائل نمبر بولیں، ہندسے واضح کہیں...');
+      setTimeout(startVoiceCapture, 250);
+    }
+
+    function applyVoiceEntry() {
+      if (voiceField) applyVoiceToField();
+      else applyVoiceTranscriptOrder();
+    }
+
+    function applyVoiceToField() {
+      const spoken = (document.getElementById('voiceTranscriptInput')?.value || '').trim();
+      const field = voiceField;
+      closeVoiceModal();
+      if (!spoken || !field) return;
+      if (field === 'name') {
+        const el = document.getElementById('saleCustNameInput');
+        if (el) { el.value = spoken; handleCustomerFieldComplete(); }
+      } else {
+        const digits = toEnglishDigits(spoken).replace(/[^0-9]/g, '');
+        const el = document.getElementById('saleCustCellInput');
+        if (el) { el.value = digits.length >= 10 ? normalizePhone(digits) : spoken; handleCustomerFieldComplete(); }
+      }
     }
 
     function applyVoiceTranscriptOrder() {
@@ -3009,8 +3697,8 @@
       closeVoiceModal();
       if (!spoken) return;
 
-      const numMatch = spoken.match(/(\d+(\.\d+)?)/);
-      if (numMatch) setSaleWeight(parseFloat(numMatch[1]));
+      const qty = parseUrduQuantity(spoken);
+      if (qty) setSaleWeight(qty);
 
       if (spoken.includes('ادھار') || spoken.toLowerCase().includes('credit')) {
         setSalePayMode('credit');
@@ -3032,14 +3720,8 @@
       calculateSaleNetTotal();
     }
 
-    setInterval(() => {
-      const d = new Date();
-      const h = String(d.getHours()).padStart(2, '0');
-      const m = String(d.getMinutes()).padStart(2, '0');
-      const el = document.getElementById('statusBarClock');
-      if (el) el.textContent = `${h}:${m}`;
-    }, 1000);
-
+    ensureStaffShape();
+    migrateDemoDates();
     applyRoleVisibility();
     renderActiveTab();
   </script>
