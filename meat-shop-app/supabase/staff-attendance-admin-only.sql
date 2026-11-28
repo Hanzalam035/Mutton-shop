@@ -17,7 +17,7 @@ create policy collections_insert_staff on public.app_collections
   for insert to authenticated
   with check (
     public.shop_role(shop_id) = 'staff'
-    and collection in ('sales', 'customers', 'creditRecoveries')
+    and collection in ('sales', 'customers', 'creditRecoveries', 'slaughter')
   );
 
 drop policy if exists collections_update_staff on public.app_collections;
@@ -25,11 +25,11 @@ create policy collections_update_staff on public.app_collections
   for update to authenticated
   using (
     public.shop_role(shop_id) = 'staff'
-    and collection in ('sales', 'customers', 'creditRecoveries')
+    and collection in ('sales', 'customers', 'creditRecoveries', 'slaughter')
   )
   with check (
     public.shop_role(shop_id) = 'staff'
-    and collection in ('sales', 'customers', 'creditRecoveries')
+    and collection in ('sales', 'customers', 'creditRecoveries', 'slaughter')
   );
 
 -- جانچ: یہاں صرف دو policies نظر آنی چاہئیں، دونوں میں attendance نہ ہو

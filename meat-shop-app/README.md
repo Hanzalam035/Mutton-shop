@@ -31,10 +31,44 @@ Stage 1 of 3 ("Understand the process"): an interactive prototype is in `prototy
 
 ## End-user guide
 Every screen with its buttons and fields explained in Urdu, with screenshots:
-[docs/USER-GUIDE.md](docs/USER-GUIDE.md) (images in `docs/screens/`).
+[docs/USER-GUIDE.md](docs/USER-GUIDE.md) (images in `docs/screens/`, refreshed for v1.2.6).
 
-## Android app (v1.2.5)
-Built APK: `dist/Gulzar-Mutton-Shop-1.2.5.apk` (signed with `android/keystore`, Supabase cloud baked in).
+The client's 23 observations and what was done for each:
+[docs/CLIENT-RESPONSE-v1.2.6.md](docs/CLIENT-RESPONSE-v1.2.6.md).
+
+## Android app (v1.2.6)
+Built APK: `dist/Gulzar-Mutton-Shop-1.2.6.apk` (versionCode 11, signed with `android/keystore`, Supabase cloud baked in).
+
+Changes from the client's November review:
+
+- **Menus:** the owner keeps all 10 menus; staff see only Customers, Slaughter,
+  Sale and Credit and land on Sale. The Slaughter button moves next to them.
+- **Login & password:** “مجھے یاد رکھیں” keeps the shop signed in for 30 days
+  (survives an incoming call or app restart), and a password button in the header
+  changes the passcode on the device and in the cloud account.
+- **Sale:** a new bill starts empty and uses today's Rates; weight and rate are
+  editable per line; the bill record button now sits right after cash/credit;
+  customer picking by 2 letters, recent-customer chips and the phone book;
+  pending credit shows as soon as the customer is picked.
+- **Home:** animals handed over today (goats/sheep + live kg) and the dressed-meat
+  balance (prepared minus sold).
+- **Staff:** the add-employee form moved to the top, every employee's name, phone,
+  appointment, shift, timing and salary is editable in place, and an expense can
+  no longer be entered twice in the same month (each row has a delete).
+- **Slaughter:** one daily entry — goat count, sheep count, total dressed weight
+  and total purchase cost. Cost per kg is real (cost ÷ dressed kg) and the dressing
+  percentage is gone.
+- **Credit:** every balance is rebuilt from the full bill and recovery history,
+  wrong recoveries can be cancelled, “کل کھاتہ صاف” clears in one tap, and popups
+  use a back arrow that the phone's back button also triggers.
+- **Reports:** a separate dressed-meat profit line and the exact formula under the
+  estimate, using the real cost per kg.
+- **WhatsApp:** ready messages in a dropdown; the owner can edit and save any text
+  or add new messages.
+- **Dates:** entries between midnight and 5 am now use Pakistan time.
+
+Previous release (v1.2.5): Noto Nastaliq Urdu bundled offline, single top menu,
+login/header cleanup, native Urdu speech.
 
 - Typography: **Noto Nastaliq Urdu** across the whole app, bundled offline in
   `app/vendor/fonts` (variable font, 400–700) so the APK needs no network for it
@@ -66,13 +100,14 @@ Built APK: `dist/Gulzar-Mutton-Shop-1.2.5.apk` (signed with `android/keystore`, 
 2. There is no cloud/DB setup screen in the app any more. The project **URL** and
    the **publishable (anon) key** (Project Settings → API) are baked into the APK
    at build time, because they are public values:
-   `cd android && SUPABASE_URL=https://<ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=<anon key> VERSION_CODE=10 VERSION_NAME=1.2.5 ./build.sh`.
+   `cd android && SUPABASE_URL=https://<ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=<anon key> VERSION_CODE=11 VERSION_NAME=1.2.6 ./build.sh`.
    The secret / service_role key is never shipped or needed. Without those two
    variables the build stays fully offline (config.js is left as `null`).
 3. The first sync uploads the local database into `app_collections`; later edits
    sync automatically (2.5 s debounce) and are pulled back on other devices.
 
 Staff accounts can only write the counter collections (sales, customers,
-creditRecoveries); purchases, reports, rates, the staff list and attendance
-(حاضری) stay admin-only. An older database still carrying the old policy: run
-`supabase/staff-attendance-admin-only.sql` once to close attendance for staff.
+creditRecoveries, slaughter); purchases, reports, rates, the staff list and
+attendance (حاضری) stay admin-only. An older database still carrying the old
+policy: run `supabase/staff-attendance-admin-only.sql` once — it closes
+attendance for staff and allows staff slaughter entries to reach the cloud.

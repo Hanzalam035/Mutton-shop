@@ -27,7 +27,7 @@
   // Staff may only write these (mirrors the RLS policies in supabase/setup.sql).
   // One forbidden row would make the whole upsert fail, so every push filters
   // by the signed-in role instead of relying on the server to reject the batch.
-  var STAFF_WRITE = ['sales', 'customers', 'creditRecoveries'];
+  var STAFF_WRITE = ['sales', 'customers', 'creditRecoveries', 'slaughter'];
   function canWrite(collection) {
     var s = session();
     return !s || s.role !== 'staff' || STAFF_WRITE.indexOf(collection) !== -1;
@@ -121,11 +121,14 @@
   }
 
   function setPillIdle() {
+    var pill = document.getElementById('cloudStatusPill');
     if (!enabled()) {
-      setPill('آف لائن', 'muted');
+      // No cloud project configured: hide the status chip instead of showing a
+      // label nobody understands.
+      if (pill) pill.classList.add('hidden');
       return;
     }
-    setPill(session() ? 'کلاؤڈ: تیار' : 'کلاؤڈ: لاگ آؤٹ', 'muted');
+    setPill(session() ? 'آن لائن ✓' : 'آف لائن', 'muted');
   }
 
   // ------------------------------------------------------------------- fetch
@@ -187,7 +190,7 @@
         email: user.email || email,
         role: claims === 'staff' ? 'staff' : 'admin'
       });
-      setPill('کلاؤڈ: جڑا', 'ok');
+      setPill('آن لائن ✓', 'ok');
       return { ok: true, role: claims === 'staff' ? 'staff' : 'admin' };
     });
   }
@@ -203,7 +206,7 @@
       if (!res.ok || !res.data || !res.data.access_token) {
         if (!res.offline) {
           try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
-          setPill('کلاؤڈ: دوبارہ لاگ ان کریں', 'warn');
+          setPill('آف لائن', 'warn');
         }
         return null;
       }
@@ -226,6 +229,27 @@
     if (!s) return Promise.resolve(null);
     if (s.expires_at && s.expires_at > Date.now()) return Promise.resolve(s.access_token);
     return refresh().then(function (next) { return next ? next.access_token : null; });
+  }
+
+  // Change the signed-in account password. Supabase requires the current
+  // password, so this signs in first, then updates the user.
+  function changePassword(role, currentPass, newPass) {
+    if (!enabled()) return Promise.resolve({ ok: false, offline: true });
+    return signIn(role, currentPass).then(function (res) {
+      if (!res || res.offline) return { ok: false, offline: true };
+      if (!res.ok) return { ok: false, message: 'موجودہ پاس ورڈ غلط ہے۔' };
+      var s = session();
+      if (!s) return { ok: false, message: 'دوبارہ لاگ ان کریں۔' };
+      return request('/auth/v1/user', {
+        method: 'PUT',
+        headers: authHeaders(s.access_token),
+        body: JSON.stringify({ password: newPass })
+      }, 15000).then(function (upd) {
+        if (upd.offline) return { ok: false, offline: true };
+        if (!upd.ok) return { ok: false, message: 'کلاؤڈ پر پاس ورڈ تبدیل نہیں ہو سکا۔' };
+        return { ok: true };
+      });
+    }).catch(function () { return { ok: false, offline: true }; });
   }
 
   function signOut() {
@@ -316,15 +340,15 @@
   function syncNow(appState) {
     if (!enabled() || state.syncing) return Promise.resolve({ skipped: true });
     state.syncing = true;
-    setPill('سنک ہو رہا ہے…', 'warn');
+    setPill('محفوظ ہو رہا ہے…', 'warn');
     return validToken().then(function (token) {
       if (!token) {
-        setPill('کلاؤڈ: لاگ آؤٹ', 'muted');
+        setPill('آف لائن', 'muted');
         return { skipped: true };
       }
       return resolveShop(token).then(function (shopId) {
         if (!shopId) {
-          setPill('کلاؤڈ: دکان منسلک نہیں', 'warn');
+          setPill('آف لائن', 'warn');
           return { skipped: true };
         }
         state.shopId = shopId;
@@ -336,13 +360,13 @@
           }
           return push(token, shopId, appState);
         }).then(function (result) {
-          setPill('کلاؤڈ: محفوظ ✓', 'ok');
+          setPill('محفوظ ✓', 'ok');
           return result;
         });
       });
     }).catch(function (err) {
       state.lastError = err;
-      setPill('کلاؤڈ: خرابی', 'warn');
+      setPill('آف لائن', 'warn');
       return { error: String(err) };
     }).then(function (result) {
       state.syncing = false;
@@ -383,6 +407,7 @@
     config: configInfo,
     refreshStatus: setPillIdle,
     signIn: signIn,
+    changePassword: changePassword,
     signOut: signOut,
     afterLogin: afterLogin,
     markDirty: markDirty,

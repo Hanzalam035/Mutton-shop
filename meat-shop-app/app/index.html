@@ -250,7 +250,7 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <b class="urdu-lg font-extrabold text-[#F5EFEA] block">دکان عملہ / کیشیئر</b>
-              <span class="urdu-sm text-[#A89C96] mt-0.5 block">کاؤنٹر فروخت، ذبح، ریٹ اور ادھار (خریداری و رپورٹس مخفی)</span>
+              <span class="urdu-sm text-[#A89C96] mt-0.5 block">صرف گاہک، ذبح، فروخت اور ادھار (باقی تمام مینیو مخفی)</span>
             </div>
             <span id="roleDotStaff" class="w-3.5 h-3.5 rounded-full bg-[#3B312E] shrink-0"></span>
           </div>
@@ -261,6 +261,10 @@
           <label id="authLabel" for="authInput" class="urdu-base font-bold text-[#F5EFEA] block">ایڈمنسٹریٹر پاس ورڈ درج کریں</label>
           <input id="authInput" type="password" value="" placeholder="پاس ورڈ درج کریں..." autocomplete="off" class="w-full h-11 px-3.5 rounded-xl border border-[#3B312E] bg-[#241D1B] text-[#F5EFEA] text-sm focus:outline-none focus:border-[#E66E82]">
           <p id="authErrorMsg" class="urdu-sm text-[#E66E82] font-bold hidden">براہ کرم پاس ورڈ درج کریں۔</p>
+          <label class="flex items-center gap-2 cursor-pointer pt-1">
+            <input id="rememberLogin" type="checkbox" checked class="w-4 h-4 accent-[#E66E82] rounded shrink-0">
+            <span class="urdu-sm font-bold text-[#A89C96]">مجھے یاد رکھیں — فون بند ہونے یا کال آنے پر دوبارہ لاگ ان نہیں کرنا پڑے گا</span>
+          </label>
         </div>
       </div>
 
@@ -278,8 +282,9 @@
       <!-- Top Header Strip (Coral/Rose #E87688 with high-contrast dark #120E0D text) -->
       <div class="shrink-0 bg-[#E87688] text-[#120E0D] px-3.5 py-2 flex items-center justify-end gap-2 shadow-md z-20">
         <div class="flex items-center gap-1.5 shrink-0">
-          <span id="cloudStatusPill" title="کلاؤڈ سنک کی حالت" class="px-2 py-0.5 rounded-full urdu-sm font-bold bg-[#120E0D] text-[#A89C96] whitespace-nowrap shrink-0 hidden">آف لائن</span>
+          <span id="cloudStatusPill" title="ڈیٹا آن لائن محفوظ ہونے کی حالت" class="px-2 py-0.5 rounded-full urdu-sm font-bold bg-[#120E0D] text-[#A89C96] whitespace-nowrap shrink-0 hidden">آف لائن</span>
           <span id="badgeCurrentRole" class="px-2.5 py-0.5 rounded-full urdu-sm font-bold bg-[#120E0D] text-[#F5EFEA] whitespace-nowrap shrink-0">مالک / ایڈمن</span>
+          <button id="btnChangePass" onclick="openChangePasswordModal()" title="پاس ورڈ تبدیل کریں" class="px-2.5 py-1 rounded-lg bg-[#1F1918] text-[#F5EFEA] border border-[#3B312E] hover:bg-[#241D1B] urdu-sm font-bold whitespace-nowrap shrink-0">پاس ورڈ</button>
           <button onclick="logoutUser()" class="px-2.5 py-1 rounded-lg bg-[#1F1918] text-[#F5EFEA] border border-[#3B312E] hover:bg-[#241D1B] urdu-sm font-bold whitespace-nowrap shrink-0">لاگ آؤٹ</button>
         </div>
       </div>
@@ -290,7 +295,7 @@
            =================================================================== -->
       <div id="topMenuBar" class="shrink-0 bg-[#1F1918] border-b border-[#3B312E] p-2 space-y-1.5 select-none z-20">
         <!-- Row 1 (Right to Left): گھر -> عملہ -> ریٹ -> خریداری -> ذبح -->
-        <div class="flex items-stretch gap-1.5 w-full">
+        <div id="menuRow1" class="flex items-stretch gap-1.5 w-full">
           <button onclick="setTab('home')" id="tabBtn-home" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#E66E82] text-[#120E0D] shadow-sm font-bold">
             <span class="urdu-base font-extrabold leading-tight">گھر</span>
           </button>
@@ -309,7 +314,7 @@
         </div>
 
         <!-- Row 2 (Right to Left): فروخت -> ادھار -> رپورٹس -> گاہک -> واٹس ایپ -->
-        <div class="flex items-stretch gap-1.5 w-full">
+        <div id="menuRow2" class="flex items-stretch gap-1.5 w-full">
           <button onclick="setTab('sell')" id="tabBtn-sell" class="menu-tab flex-1 h-[44px] px-1 rounded-xl text-center transition flex flex-col items-center justify-center bg-[#241D1B] text-[#A89C96] border border-[#3B312E] font-bold hover:text-[#F5EFEA]">
             <span class="urdu-base font-extrabold leading-tight">فروخت</span>
           </button>
@@ -398,7 +403,7 @@
           <span class="urdu-lg font-black text-[#E87688] block">گلزار مٹن شاپ راولپنڈی</span>
           <span id="receiptInvoiceNo" class="urdu-sm text-[#A89C96] block font-bold mt-0.5">بل نمبر 1003</span>
         </div>
-        <button onclick="closeReceiptModal()" class="px-3 py-1 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#A89C96] hover:text-[#F5EFEA] urdu-sm font-bold">بند کریں</button>
+        <button onclick="closeReceiptModal()" class="w-9 h-9 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#F5EFEA] text-xl font-black flex items-center justify-center shrink-0" aria-label="واپس">→</button>
       </div>
 
       <div class="bg-[#120E0D] p-3.5 rounded-2xl border border-[#3B312E] space-y-1.5 text-[#F5EFEA]">
@@ -504,7 +509,7 @@
         <div>
           <span class="urdu-lg font-black text-[#F5EFEA] block">رسید میں ترمیم اور ادھار وصولی</span>
         </div>
-        <button type="button" onclick="closeEditCreditReceiptModal()" class="px-2.5 py-1 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#A89C96] hover:text-[#F5EFEA] urdu-sm font-bold shrink-0">بند کریں</button>
+        <button type="button" onclick="closeEditCreditReceiptModal()" class="w-9 h-9 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#F5EFEA] text-xl font-black flex items-center justify-center shrink-0" aria-label="واپس">→</button>
       </div>
 
       <!-- Customer & Bill Reference Summary -->
@@ -549,7 +554,7 @@
           <button type="button" onclick="fillQuickUdhaarPayment('half')" class="py-1.5 px-2 rounded-xl bg-[#1F1918] hover:bg-[#3B312E] border border-[#3B312E] text-[#F5EFEA] urdu-sm font-bold text-center">
             نصف (50%)
           </button>
-          <button type="button" onclick="fillQuickUdhaarPayment('all')" class="py-1.5 px-2 rounded-xl bg-[#120E0D] hover:bg-[#1F1918] border border-[#37B26C] text-[#37B26C] urdu-sm font-bold text-center">
+          <button type="button" onclick="settleFullAccount()" class="py-1.5 px-2 rounded-xl bg-[#120E0D] hover:bg-[#1F1918] border border-[#37B26C] text-[#37B26C] urdu-sm font-bold text-center">
             کل کھاتہ صاف
           </button>
         </div>
@@ -612,6 +617,32 @@
     </div>
   </div>
 
+  <!-- POPUP 5: CHANGE PASSWORD (OWNER / STAFF) -->
+  <div id="modalChangePassword" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#241D1B] border-2 border-[#E66E82] rounded-3xl max-w-sm w-full p-5 text-[#F5EFEA] shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-[#3B312E] pb-2 gap-2">
+        <b class="urdu-lg font-black text-[#F5EFEA] block">پاس ورڈ تبدیل کریں</b>
+        <button type="button" onclick="closeChangePasswordModal()" class="w-9 h-9 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#F5EFEA] text-xl font-black flex items-center justify-center shrink-0" aria-label="واپس">→</button>
+      </div>
+      <p id="changePassRoleNote" class="urdu-sm text-[#A89C96] font-bold"></p>
+      <div class="space-y-1">
+        <label for="cpCurrent" class="urdu-sm font-extrabold text-[#A89C96] block">موجودہ پاس ورڈ</label>
+        <input id="cpCurrent" type="password" autocomplete="off" class="w-full h-10 px-3 rounded-xl border border-[#3B312E] bg-[#120E0D] text-[#F5EFEA]">
+      </div>
+      <div class="space-y-1">
+        <label for="cpNew" class="urdu-sm font-extrabold text-[#A89C96] block">نیا پاس ورڈ</label>
+        <input id="cpNew" type="password" autocomplete="new-password" class="w-full h-10 px-3 rounded-xl border border-[#3B312E] bg-[#120E0D] text-[#F5EFEA]">
+      </div>
+      <div class="space-y-1">
+        <label for="cpConfirm" class="urdu-sm font-extrabold text-[#A89C96] block">نیا پاس ورڈ دوبارہ لکھیں</label>
+        <input id="cpConfirm" type="password" autocomplete="new-password" class="w-full h-10 px-3 rounded-xl border border-[#3B312E] bg-[#120E0D] text-[#F5EFEA]">
+      </div>
+      <p id="cpMsg" class="urdu-sm font-bold hidden"></p>
+      <button type="button" onclick="saveNewPassword()" class="w-full py-2.5 rounded-xl bg-[#E66E82] text-[#120E0D] urdu-base font-extrabold">نیا پاس ورڈ محفوظ کریں</button>
+      <p class="urdu-sm text-[#7A6F6A]">یہ پاس ورڈ اسی فون پر محفوظ رہتا ہے اور آن لائن لاگ ان میں بھی استعمال ہوتا ہے۔</p>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- APPLICATION STATE & REVISION 2 BUSINESS LOGIC                         -->
   <!-- ===================================================================== -->
@@ -621,7 +652,9 @@
     // =====================================================================
     const COST_SOLD_MODE = 'COST_OF_MEAT_SOLD'; // 'COST_OF_MEAT_SOLD' vs 'TOTAL_PURCHASES'
     const SHOW_REPORTS_TO_STAFF = false;        // Hide Reports from Shop Staff
-    const SHOW_WHATSAPP_TO_STAFF = false;       // Hide WhatsApp & Customers from Shop Staff
+    const SHOW_WHATSAPP_TO_STAFF = false;       // Hide WhatsApp from Shop Staff
+    // Staff gets exactly the four counter menus the owner asked for.
+    const STAFF_TABS = ['customers', 'slaughter', 'sell', 'credits'];
     const DIGIT_STYLE = '0-9';                  // Standard 0-9 digits everywhere
     const ENABLE_SCRAPING = false;              // Scraping EXCLUDED
 
@@ -651,7 +684,12 @@
       },
       broadcastConfig: {
         group: 'all',
-        messageType: 'rates'
+        messageType: 'rates',
+        templates: {
+          rates: 'السلام علیکم! گلزار مٹن شاپ راولپنڈی پر آج کا تازہ حلال گوشت دستیاب ہے:\n• صافی مٹن گوشت: {meat} روپے فی کلو\n• باریک قیمہ: {mince} روپے فی کلو\n• کلیجی: {liver} روپے فی کلو\nآرڈر کے لیے تشریف لائیں یا رابطہ فرمائیں۔ شکریہ!',
+          reminder: 'السلام علیکم معزز گاہک! گلزار مٹن شاپ راولپنڈی کی جانب سے یاد دہانی ہے کہ آپ کے کھاتے میں ادھار بیلنس واجب الادا ہے۔ برائے مہربانی سہولت کے مطابق ادائیگی فرما دیں۔ جزاک اللہ!',
+          offer: 'السلام علیکم! گلزار مٹن شاپ راولپنڈی کے معزز ممبر گاہکوں کے لیے آج خصوصی رعایت دستیاب ہے۔ تازہ ذبح شدہ مٹن اور قیمہ پر خصوصی ڈسکاؤنٹ حاصل کریں!'
+        }
       },
       rates: {
         meat: 1800,
@@ -811,10 +849,14 @@
     // ---------------------------------------------------------------------
     // DATES, SHIFTS & STAFF MASTER DATA
     // ---------------------------------------------------------------------
+    // Pakistan Standard Time (UTC+5, no daylight saving). Entries made between
+    // midnight and 5 am must land on the same business day, not the UTC date.
+    function pkNow() {
+      return new Date(Date.now() + 5 * 60 * 60 * 1000);
+    }
+
     function todayISO() {
-      const d = new Date();
-      const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
-      return local.toISOString().slice(0, 10);
+      return pkNow().toISOString().slice(0, 10);
     }
 
     function monthStartISO() {
@@ -822,8 +864,8 @@
     }
 
     function nowClock() {
-      const d = new Date();
-      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      const d = pkNow();
+      return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
     }
 
     const STAFF_ROLES = {
@@ -948,20 +990,28 @@
 
     function applyRoleVisibility() {
       const isStaff = appState.role === 'staff';
-      const buyTab = document.getElementById('tabBtn-buy');
-      const repTab = document.getElementById('tabBtn-reports');
+
+      // Owner sees the complete menu; staff sees only the four counter menus.
+      ['home', 'staff', 'rates', 'buy', 'reports', 'marketing'].forEach(t => {
+        const b = document.getElementById('tabBtn-' + t);
+        if (b) b.style.display = isStaff ? 'none' : 'flex';
+      });
       const custTab = document.getElementById('tabBtn-customers');
-      const waTab = document.getElementById('tabBtn-marketing');
+      if (custTab) custTab.style.display = 'flex';
 
-      // Staff strictly cannot see Buy, Reports, Customers, or WhatsApp
-      if (buyTab) buyTab.style.display = isStaff ? 'none' : 'flex';
+      // Collapse the now-empty first menu row for staff, and move Slaughter into
+      // the second row so all four staff menus sit together.
+      const row1 = document.getElementById('menuRow1');
+      const row2 = document.getElementById('menuRow2');
+      const slaughterBtn = document.getElementById('tabBtn-slaughter');
+      if (row1) row1.style.display = isStaff ? 'none' : 'flex';
+      if (slaughterBtn && row1 && row2) {
+        if (isStaff) row2.appendChild(slaughterBtn);
+        else if (slaughterBtn.parentElement !== row1) row1.appendChild(slaughterBtn);
+      }
 
-      const showReports = !isStaff || SHOW_REPORTS_TO_STAFF;
-      if (repTab) repTab.style.display = showReports ? 'flex' : 'none';
-
-      const showWhatsApp = !isStaff || SHOW_WHATSAPP_TO_STAFF;
-      if (custTab) custTab.style.display = showWhatsApp ? 'flex' : 'none';
-      if (waTab) waTab.style.display = showWhatsApp ? 'flex' : 'none';
+      const passBtn = document.getElementById('btnChangePass');
+      if (passBtn) passBtn.style.display = 'inline-flex';
     }
 
     async function loginUser() {
@@ -1034,21 +1084,8 @@
         return;
       }
 
-      // Authenticated successfully
-      _verifiedSession.authenticated = true;
-      _verifiedSession.role = targetRole;
-      _verifiedSession.failedAttempts = 0;
-      _verifiedSession.lockoutUntil = 0;
-
-      if (input) input.value = '';
-      if (err) err.classList.add('hidden');
-      document.getElementById('screenLogin').classList.add('hidden');
-      document.getElementById('screenMain').classList.remove('hidden');
-      document.getElementById('badgeCurrentRole').textContent = targetRole === 'admin' ? 'مالک / ایڈمن' : 'دکان عملہ';
-
-      applyRoleVisibility();
-      setTab('home');
-      if (window.GulzarCloud) { try { GulzarCloud.afterLogin(appState); } catch (e) {} }
+      // Authenticated successfully — one path for both online and offline login
+      completeLogin(targetRole);
     }
 
     // ---- Offline passcode fallback: salted SHA-256 hash, never plaintext ----
@@ -1124,12 +1161,106 @@
       document.getElementById('screenMain').classList.remove('hidden');
       document.getElementById('badgeCurrentRole').textContent = targetRole === 'admin' ? 'مالک / ایڈمن' : 'دکان عملہ';
       applyRoleVisibility();
-      setTab('home');
+      // Staff opens on Sale so the counter starts on the busiest screen.
+      setTab(targetRole === 'staff' ? 'sell' : 'home');
+      rememberUiSession(targetRole);
       if (window.GulzarCloud) { try { GulzarCloud.afterLogin(appState); } catch (e) {} }
+    }
+
+    // ------------------------------------------------------------------
+    // STAY SIGNED IN ACROSS CALLS / APP RESTARTS
+    // The Android host can be paused or recreated when a call arrives; keeping
+    // the role in storage means the shop does not have to log in again.
+    // ------------------------------------------------------------------
+    const UI_SESSION_KEY = 'gulzar.ui.session.v1';
+
+    function rememberUiSession(role) {
+      try {
+        const box = document.getElementById('rememberLogin');
+        const wanted = box ? !!box.checked : true;
+        if (!wanted) { localStorage.removeItem(UI_SESSION_KEY); return; }
+        localStorage.setItem(UI_SESSION_KEY, JSON.stringify({ role, at: Date.now() }));
+      } catch (e) {}
+    }
+
+    function restoreUiSession() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(UI_SESSION_KEY) || 'null');
+        if (!saved || (saved.role !== 'admin' && saved.role !== 'staff')) return false;
+        if (Date.now() - (Number(saved.at) || 0) > 30 * 24 * 60 * 60 * 1000) {
+          localStorage.removeItem(UI_SESSION_KEY);
+          return false;
+        }
+        completeLogin(saved.role);
+        return true;
+      } catch (e) { return false; }
+    }
+
+    // ------------------------------------------------------------------
+    // CHANGE PASSWORD (owner or staff, on this device and in the cloud)
+    // ------------------------------------------------------------------
+    function openChangePasswordModal() {
+      const role = appState.role === 'staff' ? 'staff' : 'admin';
+      const note = document.getElementById('changePassRoleNote');
+      if (note) note.textContent = 'اکاؤنٹ: ' + (role === 'staff' ? 'دکان عملہ' : 'مالک / ایڈمن');
+      ['cpCurrent', 'cpNew', 'cpConfirm'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const msg = document.getElementById('cpMsg');
+      if (msg) msg.classList.add('hidden');
+      document.getElementById('modalChangePassword').classList.remove('hidden');
+    }
+
+    function closeChangePasswordModal() {
+      document.getElementById('modalChangePassword').classList.add('hidden');
+    }
+
+    function cpShowMessage(text, ok) {
+      const msg = document.getElementById('cpMsg');
+      if (!msg) return;
+      msg.textContent = text;
+      msg.className = 'urdu-sm font-bold ' + (ok ? 'text-[#37B26C]' : 'text-[#E66E82]');
+    }
+
+    async function saveNewPassword() {
+      const role = appState.role === 'staff' ? 'staff' : 'admin';
+      const current = document.getElementById('cpCurrent')?.value || '';
+      const next = document.getElementById('cpNew')?.value || '';
+      const confirm = document.getElementById('cpConfirm')?.value || '';
+
+      if (next.length < 4) { cpShowMessage('نیا پاس ورڈ کم از کم 4 حروف کا ہونا چاہیے۔', false); return; }
+      if (next !== confirm) { cpShowMessage('دونوں نئے پاس ورڈ ایک جیسے نہیں ہیں۔', false); return; }
+
+      if (window.GulzarCloud && GulzarCloud.enabled && GulzarCloud.enabled() && GulzarCloud.changePassword) {
+        let res = null;
+        try { res = await GulzarCloud.changePassword(role, current, next); } catch (e) { res = null; }
+        if (res && res.ok) {
+          await rememberPasscode(role, next);
+          closeChangePasswordModal();
+          showToast('پاس ورڈ تبدیل ہو گیا');
+          return;
+        }
+        if (res && res.offline) {
+          // No connection: verify against the passcode saved on this device.
+        } else {
+          cpShowMessage((res && res.message) || 'موجودہ پاس ورڈ غلط ہے یا کلاؤڈ نے تبدیل نہیں کیا۔', false);
+          return;
+        }
+      }
+
+      if (!(await verifyOfflinePasscode(role, current))) {
+        cpShowMessage('موجودہ پاس ورڈ غلط ہے۔', false);
+        return;
+      }
+      await rememberPasscode(role, next);
+      closeChangePasswordModal();
+      showToast('پاس ورڈ تبدیل ہو گیا');
     }
 
     function logoutUser() {
       _verifiedSession.authenticated = false;
+      try { localStorage.removeItem(UI_SESSION_KEY); } catch (e) {}
       if (window.GulzarCloud) { try { GulzarCloud.signOut(); } catch (e) {} }
       const input = document.getElementById('authInput');
       if (input) input.value = '';
@@ -1163,11 +1294,8 @@
     }
 
     function setTab(tab) {
-      if (appState.role === 'staff') {
-        if (tab === 'buy') return;
-        if (tab === 'reports' && !SHOW_REPORTS_TO_STAFF) return;
-        if ((tab === 'marketing' || tab === 'customers') && !SHOW_WHATSAPP_TO_STAFF) return;
-      }
+      // Staff can only reach the four counter menus.
+      if (appState.role === 'staff' && STAFF_TABS.indexOf(tab) === -1) tab = 'sell';
 
       appState.currentTab = tab;
       document.querySelectorAll('.menu-tab').forEach(b => {
@@ -1240,10 +1368,15 @@
       }
 
       const matched = findCustomerByNameOrCell(nameVal, cellVal);
-      if (!matched) return;
+      if (!matched) {
+        updateSaleCreditNotice(null);
+        return;
+      }
 
       if (nameEl && !nameEl.value.trim() && matched.name) nameEl.value = matched.name;
       if (cellEl && !cellEl.value.trim() && matched.phone) cellEl.value = matched.phone;
+
+      updateSaleCreditNotice(matched);
 
       if (matched.balance > 0 && lastAlertedCustomerId !== matched.id) {
         lastAlertedCustomerId = matched.id;
@@ -1365,15 +1498,14 @@
     // =====================================================================
     let currentSaleWeight = 2.5;
     let currentSalePayMode = 'cash';
-    let activeCart = [
-      { key: 'meat', name: 'صافی مٹن گوشت', nameEn: '', qty: 2.5, rate: 1800, total: 4500 }
-    ];
+    // A new bill always starts empty and takes today's rate, never a fixed sample line.
+    let activeCart = [];
     let saleAmountReceivedDirty = false;
 
     function upsertCustomerFromTransaction(name, phone, addedCreditAmount, sourceType, billId) {
       const cleanPhone = normalizePhone(phone);
       const cleanName = (name || '').trim();
-      const today = new Date().toISOString().slice(0, 10);
+      const today = todayISO();
 
       let existing = findCustomerByNameOrCell(cleanName, cleanPhone);
       if (existing) {
@@ -1428,6 +1560,24 @@
       const totalExp = appState.expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
 
       container.innerHTML = `
+        ${!isStaffRole ? `
+          <!-- Employee entry form: always the first thing on the Staff screen -->
+          <div class="insta-card p-3.5 rounded-2xl space-y-2 border-2 border-[#E66E82]">
+            <div class="flex justify-between items-center gap-2">
+              <b class="urdu-lg font-extrabold text-[#F5EFEA] block">نیا ملازم شامل کریں</b>
+              <span class="urdu-sm font-bold text-[#A89C96] shrink-0">کل: ${activeList.length}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="newStaffName" type="text" placeholder="ملازم کا نام..." class="h-9 px-2.5 rounded-lg border border-[#3B312E] urdu-sm bg-[#241D1B] text-[#F5EFEA] min-w-0">
+              <input id="newStaffPhone" type="tel" placeholder="0300-1234567" class="h-9 px-2.5 rounded-lg border border-[#3B312E] mono text-xs bg-[#241D1B] text-[#F5EFEA] min-w-0">
+              <select id="newStaffRole" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm font-bold bg-[#241D1B] text-[#F5EFEA] min-w-0">${roleOptionsHtml('helper')}</select>
+              <select id="newStaffShift" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm font-bold bg-[#241D1B] text-[#F5EFEA] min-w-0">${shiftOptionsHtml('morning')}</select>
+              <input id="newStaffSalary" type="number" min="0" placeholder="ماہانہ تنخواہ (روپے)" class="h-9 px-2.5 rounded-lg border border-[#3B312E] mono text-xs bg-[#241D1B] text-[#F5EFEA] col-span-2">
+            </div>
+            <button type="button" onclick="addStaffMember()" class="w-full h-10 rounded-xl bg-[#E66E82] text-[#120E0D] urdu-sm font-extrabold">ملازم شامل کریں</button>
+          </div>
+        ` : ''}
+
         <!-- Shift totals -->
         <div class="grid grid-cols-2 gap-2.5">
           <div class="insta-card p-3.5 rounded-2xl">
@@ -1472,20 +1622,6 @@
             ${isStaffRole ? '<span class="px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#A89C96] urdu-sm font-bold shrink-0">صرف دیکھنے کے لیے</span>' : ''}
           </div>
 
-          ${!isStaffRole ? `
-            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-2">
-              <span class="urdu-sm font-extrabold text-[#F5EFEA] block">نیا ملازم شامل کریں</span>
-              <div class="grid grid-cols-2 gap-2">
-                <input id="newStaffName" type="text" placeholder="ملازم کا نام..." class="h-9 px-2.5 rounded-lg border border-[#3B312E] urdu-sm bg-[#241D1B] text-[#F5EFEA] min-w-0">
-                <input id="newStaffPhone" type="tel" placeholder="0300-1234567" class="h-9 px-2.5 rounded-lg border border-[#3B312E] mono text-xs bg-[#241D1B] text-[#F5EFEA] min-w-0">
-                <select id="newStaffRole" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm font-bold bg-[#241D1B] text-[#F5EFEA] min-w-0">${roleOptionsHtml('helper')}</select>
-                <select id="newStaffShift" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm font-bold bg-[#241D1B] text-[#F5EFEA] min-w-0">${shiftOptionsHtml('morning')}</select>
-                <input id="newStaffSalary" type="number" min="0" placeholder="ماہانہ تنخواہ (روپے)" class="h-9 px-2.5 rounded-lg border border-[#3B312E] mono text-xs bg-[#241D1B] text-[#F5EFEA] col-span-2">
-              </div>
-              <button type="button" onclick="addStaffMember()" class="w-full h-10 rounded-xl bg-[#E66E82] text-[#120E0D] urdu-sm font-extrabold">ملازم شامل کریں</button>
-            </div>
-          ` : ''}
-
           <div class="space-y-2">
             ${list.map(s => `
               <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-2">
@@ -1497,12 +1633,16 @@
                   <span class="px-2 py-0.5 rounded-full bg-[#241D1B] border border-[#3B312E] urdu-sm font-bold text-[#E66E82] shrink-0">${SHIFTS[s.shift].ur}</span>
                 </div>
                 ${!isStaffRole ? `
+                  <!-- Everything about the employee is editable here: name, cell, appointment, shift, salary -->
                   <div class="grid grid-cols-2 gap-2">
+                    <input value="${escHtml(s.ur)}" onchange="updateStaffField('${escJs(s.id)}','name',this.value)" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm bg-[#241D1B] text-[#F5EFEA] min-w-0" placeholder="نام">
+                    <input value="${escHtml(s.phone || '')}" onchange="updateStaffField('${escJs(s.id)}','phone',this.value)" class="h-9 px-2 rounded-lg border border-[#3B312E] mono text-xs bg-[#241D1B] text-[#F5EFEA] min-w-0" placeholder="موبائل">
                     <select onchange="updateStaffField('${escJs(s.id)}','role',this.value)" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm font-bold bg-[#241D1B] text-[#F5EFEA] min-w-0">${roleOptionsHtml(s.role)}</select>
                     <select onchange="updateStaffField('${escJs(s.id)}','shift',this.value)" class="h-9 px-2 rounded-lg border border-[#3B312E] urdu-sm font-bold bg-[#241D1B] text-[#F5EFEA] min-w-0">${shiftOptionsHtml(s.shift)}</select>
+                    <input type="number" min="0" value="${Number(s.salary) || 0}" onchange="updateStaffField('${escJs(s.id)}','salary',this.value)" class="h-9 px-2 rounded-lg border border-[#3B312E] mono text-xs bg-[#241D1B] text-[#F5EFEA] col-span-2" placeholder="ماہانہ تنخواہ">
                   </div>
                   <div class="flex justify-between items-center gap-2 pt-1 border-t border-[#3B312E]">
-                    <span class="urdu-sm text-[#A89C96]">تنخواہ: <b class="mono text-[#F5EFEA]">${fmtNum(s.salary)}</b> روپے</span>
+                    <span class="urdu-sm text-[#A89C96]">شفٹ وقت: <b class="mono text-[#F5EFEA]">${SHIFTS[s.shift].time}</b></span>
                     <button type="button" onclick="removeStaffMember('${escJs(s.id)}')" class="px-2.5 py-1 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold shrink-0">حذف کریں</button>
                   </div>
                 ` : ''}
@@ -1550,10 +1690,16 @@
               <button onclick="promptAddExpense()" class="px-2.5 py-1 rounded-lg bg-[#120E0D] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold shrink-0">+ نیا خرچہ</button>
             </div>
             <div class="space-y-1.5">
-              ${appState.expenses.map(e => `
+              ${appState.expenses.map((e, idx) => `
                 <div class="flex justify-between items-center py-1.5 border-b border-[#3B312E] gap-2">
-                  <span class="urdu-sm font-bold text-[#F5EFEA] block truncate">${escHtml(e.cat)}</span>
-                  <b class="text-[#F5EFEA] urdu-sm font-bold shrink-0">${fmtNum(e.amount)} روپے</b>
+                  <div class="min-w-0">
+                    <span class="urdu-sm font-bold text-[#F5EFEA] block truncate">${escHtml(e.cat)}</span>
+                    <span class="mono text-[11px] text-[#A89C96] block">${escHtml(e.date || '-')}</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <b class="text-[#F5EFEA] urdu-sm font-bold">${fmtNum(e.amount)} روپے</b>
+                    <button type="button" onclick="deleteExpense(${idx})" class="px-2 py-0.5 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold">حذف</button>
+                  </div>
                 </div>
               `).join('')}
               <div class="flex justify-between items-center pt-2 font-black text-[#E66E82] gap-2">
@@ -1574,10 +1720,10 @@
       let tab = appState.currentTab;
       const isStaffRole = appState.role === 'staff';
 
-      // RBAC Guard: Staff cannot render Admin-only tabs even via console manipulation
-      if (isStaffRole && (tab === 'buy' || (tab === 'reports' && !SHOW_REPORTS_TO_STAFF) || ((tab === 'marketing' || tab === 'customers') && !SHOW_WHATSAPP_TO_STAFF))) {
-        tab = 'home';
-        appState.currentTab = 'home';
+      // RBAC Guard: staff can never render another tab, even from the console.
+      if (isStaffRole && STAFF_TABS.indexOf(tab) === -1) {
+        tab = 'sell';
+        appState.currentTab = 'sell';
       }
 
       // -------------------------------------------------------------------
@@ -1596,6 +1742,13 @@
         const todayCredit = todaySalesList.filter(x => x.payment === 'credit').reduce((s, x) => s + (Number(x.total) || 0), 0);
         const totalUdhaar = appState.customers.reduce((s, c) => s + (Number(c.balance) || 0), 0);
         const dutyStaff = appState.staff.filter(s => s.active !== false && s.shift !== 'off');
+        const todayPurchases = appState.purchases.filter(p => p.date === today);
+        const todaySheep = todayPurchases.filter(p => String(p.type || '').indexOf('بھیڑ') !== -1)
+          .reduce((s, p) => s + (Number(p.count) || 0), 0);
+        const todayGoats = todayPurchases.filter(p => String(p.type || '').indexOf('بھیڑ') === -1)
+          .reduce((s, p) => s + (Number(p.count) || 0), 0);
+        const todayLiveKg = todayPurchases.reduce((s, p) => s + (Number(p.weight) || 0), 0);
+        const meatBalanceKg = todayDressedKg - todayMeatSold;
 
         container.innerHTML = `
           <!-- Hero Turnover Card -->
@@ -1631,6 +1784,28 @@
               <span class="urdu-base font-extrabold text-[#A89C96] block">تیار شدہ صافی گوشت</span>
               <div class="text-xl font-black urdu-lg text-[#F5EFEA] mt-1">${todayDressedKg.toFixed(1)} کلو</div>
               <span class="urdu-sm text-[#A89C96] mt-0.5 block"><span class="mono">${appState.slaughter.length}</span> ذبح ریکارڈز</span>
+            </div>
+          </div>
+
+          <!-- Animals handed over to the shop today -->
+          <div class="insta-card p-3.5 rounded-2xl space-y-2">
+            <div class="flex justify-between items-center gap-2">
+              <span class="urdu-base font-extrabold text-[#A89C96]">آج دکان کے حوالے کیے جانور</span>
+              <span class="urdu-sm font-bold text-[#E66E82] shrink-0">${fmtNum(todayLiveKg)} کلو زندہ وزن</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] text-center">
+                <span class="urdu-sm font-bold text-[#A89C96] block">بکری</span>
+                <b class="urdu-lg font-black text-[#F5EFEA]"><span class="mono">${todayGoats}</span> عدد</b>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#120E0D] border border-[#3B312E] text-center">
+                <span class="urdu-sm font-bold text-[#A89C96] block">بھیڑ / دنبہ</span>
+                <b class="urdu-lg font-black text-[#F5EFEA]"><span class="mono">${todaySheep}</span> عدد</b>
+              </div>
+            </div>
+            <div class="flex justify-between items-center pt-1.5 border-t border-[#3B312E] gap-2">
+              <span class="urdu-sm font-bold text-[#A89C96]">گوشت بیلنس (تیار − فروخت)</span>
+              <b class="urdu-base font-black ${meatBalanceKg >= 0 ? 'text-[#37B26C]' : 'text-[#E68A3E]'} shrink-0">${meatBalanceKg.toFixed(1)} کلو</b>
             </div>
           </div>
 
@@ -1717,36 +1892,56 @@
       // 2. SLAUGHTER TAB (ذبح)
       // -------------------------------------------------------------------
       else if (tab === 'slaughter') {
+        const slToday = todayISO();
+        const slTodayCost = appState.purchases.filter(p => p.date === slToday)
+          .reduce((s, p) => s + (Number(p.landed) || 0), 0);
         container.innerHTML = `
           <div class="insta-card p-3.5 rounded-2xl space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">روزانہ ذبح اور وزن ریکارڈ</b>
+                <b class="urdu-lg font-extrabold text-[#F5EFEA] block">آج کا ذبح — کل تعداد اور وزن</b>
+                <span class="urdu-sm text-[#A89C96] block">پہلے جانوروں کی تعداد، پھر کل صافی گوشت کا وزن درج کریں</span>
               </div>
-              <select id="slaughterAnimalType" class="px-2.5 py-1.5 rounded-xl border border-[#3B312E] font-bold urdu-sm bg-[#120E0D] text-[#E66E82] shrink-0">
-                <option value="بکرا / بھیڑ">بکرا / بھیڑ</option>
-                <option value="بکرا">بکرا</option>
-                <option value="بھیڑ / دنبہ">بھیڑ / دنبہ</option>
-              </select>
+              <span class="text-xs text-[#A89C96] mono shrink-0">${slToday}</span>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
               <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E]">
-                <span class="urdu-base font-extrabold text-[#A89C96] block">زندہ وزن (کلو)</span>
-                <input id="slLiveWt" type="number" step="0.1" value="26.5" oninput="calculateSlaughterDressing()" class="w-full text-2xl font-black mono text-[#F5EFEA] bg-transparent focus:outline-none mt-1">
+                <span class="urdu-base font-extrabold text-[#A89C96] block">بکری (تعداد)</span>
+                <input id="slGoatCount" type="number" min="0" value="0" class="w-full text-2xl font-black mono text-[#F5EFEA] bg-transparent focus:outline-none mt-1">
+              </div>
+              <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E]">
+                <span class="urdu-base font-extrabold text-[#A89C96] block">بھیڑ / دنبہ (تعداد)</span>
+                <input id="slSheepCount" type="number" min="0" value="0" class="w-full text-2xl font-black mono text-[#F5EFEA] bg-transparent focus:outline-none mt-1">
+              </div>
+              <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E]">
+                <span class="urdu-base font-extrabold text-[#A89C96] block">کل زندہ وزن (کلو)</span>
+                <input id="slLiveWt" type="number" step="0.1" value="0" oninput="calculateSlaughterCost()" class="w-full text-2xl font-black mono text-[#F5EFEA] bg-transparent focus:outline-none mt-1">
               </div>
               <div class="p-3 rounded-xl bg-[#120E0D] border border-[#E66E82]">
-                <span class="urdu-base font-extrabold text-[#A89C96] block">صافی گوشت (کلو)</span>
-                <input id="slMeatWt" type="number" step="0.1" value="14.6" oninput="calculateSlaughterDressing()" class="w-full text-2xl font-black mono text-[#E66E82] bg-transparent focus:outline-none mt-1">
+                <span class="urdu-base font-extrabold text-[#A89C96] block">کل صافی گوشت (کلو)</span>
+                <input id="slMeatWt" type="number" step="0.1" value="0" oninput="calculateSlaughterCost()" class="w-full text-2xl font-black mono text-[#E66E82] bg-transparent focus:outline-none mt-1">
               </div>
             </div>
 
-            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] flex items-center justify-between gap-2">
-              <div>
-                <span class="urdu-base font-extrabold text-[#A89C96] block">صافی گوشت اوسط فیصد (معیار 50% تا 56%)</span>
-              </div>
-              <span id="slDressingVal" class="text-2xl font-black mono text-[#F5EFEA]">55.1%</span>
+            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-1">
+              <span class="urdu-base font-extrabold text-[#A89C96] block">آج کی کل خرید لاگت (روپے)</span>
+              <input id="slTotalCost" type="number" min="0" value="${Math.round(slTodayCost)}" oninput="calculateSlaughterCost()" class="w-full text-xl font-black mono text-[#F5EFEA] bg-transparent focus:outline-none">
+              <span class="urdu-sm text-[#7A6F6A] block">آج کی خریداری سے خود بھر جاتا ہے — ضرورت ہو تو بدل دیں</span>
             </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl bg-[#241D1B] border border-[#3B312E]">
+                <span class="urdu-sm font-bold text-[#A89C96] block">اصل لاگت فی کلو</span>
+                <b id="slCostPerKg" class="urdu-lg font-black text-[#E87688] block">0 روپے</b>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#241D1B] border border-[#3B312E]">
+                <span class="urdu-sm font-bold text-[#A89C96] block">آج کا فروخت ریٹ</span>
+                <b class="urdu-lg font-black text-[#37B26C] block">${fmtNum(appState.rates.meat)} روپے</b>
+              </div>
+            </div>
+            <p id="slProfitNote" class="urdu-sm font-bold text-[#37B26C]"></p>
+            <p class="urdu-sm text-[#7A6F6A]">لاگت فی کلو = کل خرید لاگت ÷ کل صافی گوشت کا وزن۔ یہی لاگت رپورٹس کے منافع میں استعمال ہوتی ہے۔</p>
           </div>
 
           <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
@@ -1824,7 +2019,7 @@
             </div>
 
             <button onclick="saveSlaughterEntry()" class="w-full h-12 mt-1 rounded-xl bg-[#E66E82] hover:bg-[#E87688] text-[#120E0D] font-bold flex flex-col items-center justify-center shadow-sm active:scale-95 transition">
-              <span class="urdu-lg font-extrabold leading-tight">ذبح ریکارڈ محفوظ کریں</span>
+              <span class="urdu-lg font-extrabold leading-tight">آج کا ذبح محفوظ کریں</span>
             </button>
           </div>
         `;
@@ -1835,6 +2030,9 @@
       // -------------------------------------------------------------------
       else if (tab === 'sell') {
         const cartSubtotal = activeCart.reduce((s, item) => s + item.total, 0);
+        const recentCustomers = appState.customers.slice()
+          .sort((a, b) => String(b.lastDate || '').localeCompare(String(a.lastDate || '')))
+          .slice(0, 6);
 
         container.innerHTML = `
           <!-- Product Cut Selection Card -->
@@ -1889,19 +2087,32 @@
                 <span class="urdu-sm font-extrabold text-[#A89C96]">بل میں شامل اشیاء</span>
                 <span id="cartCountBadge" class="urdu-sm px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#E66E82] font-bold">${activeCart.length} اشیاء</span>
               </div>
-              <div id="cartItemList" class="space-y-1">
-                ${activeCart.map((it, idx) => `
-                  <div class="flex justify-between items-center py-1.5 px-2.5 rounded-lg bg-[#120E0D] border border-[#3B312E] gap-2">
-                    <div>
-                      <b class="urdu-sm text-[#F5EFEA] block">${escHtml(it.name)}</b>
-                      <span class="text-[#A89C96] urdu-sm">${escHtml(it.qty)} کلو × ${fmtNum(it.rate)} روپے</span>
+              <div id="cartItemList" class="space-y-1.5">
+                ${activeCart.length ? activeCart.map((it, idx) => `
+                  <div class="p-2.5 rounded-lg bg-[#120E0D] border border-[#3B312E] space-y-1.5">
+                    <div class="flex justify-between items-start gap-2">
+                      <b class="urdu-sm text-[#F5EFEA] block min-w-0">${escHtml(it.name)}</b>
+                      <button type="button" onclick="removeCartItem(${idx})" class="w-7 h-7 rounded-lg bg-[#241D1B] border border-[#3B312E] text-[#E66E82] font-black shrink-0" aria-label="ہٹائیں">×</button>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                      <span class="font-black urdu-sm text-[#F5EFEA]">${fmtNum(it.total)} روپے</span>
-                      ${activeCart.length > 1 ? `<button onclick="removeCartItem(${idx})" class="text-[#E66E82] text-xs font-bold px-1">×</button>` : ''}
+                    <div class="grid grid-cols-3 gap-1.5 items-end">
+                      <div>
+                        <span class="urdu-sm text-[#A89C96] block">کلو</span>
+                        <input type="number" step="0.1" min="0" value="${it.qty}" onchange="updateCartLine(${idx}, 'qty', this.value)" class="w-full h-9 px-2 rounded-lg border border-[#3B312E] mono text-sm bg-[#241D1B] text-[#F5EFEA]">
+                      </div>
+                      <div>
+                        <span class="urdu-sm text-[#A89C96] block">ریٹ فی کلو</span>
+                        <input type="number" min="0" value="${it.rate}" onchange="updateCartLine(${idx}, 'rate', this.value)" class="w-full h-9 px-2 rounded-lg border-2 border-[#E66E82] mono text-sm bg-[#241D1B] text-[#F5EFEA]">
+                      </div>
+                      <div class="text-left">
+                        <span class="urdu-sm text-[#A89C96] block">کل</span>
+                        <b id="cartLineTotal-${idx}" class="urdu-sm font-black text-[#F5EFEA] block">${fmtNum(it.total)} روپے</b>
+                      </div>
                     </div>
                   </div>
-                `).join('')}
+                `).join('') : `
+                  <div class="p-3 rounded-xl bg-[#120E0D] border border-dashed border-[#3B312E] text-center">
+                    <span class="urdu-sm text-[#A89C96] font-bold">نیا بل خالی ہے — اوپر سے گوشت اور وزن منتخب کر کے «بل میں شامل کریں» دبائیں۔</span>
+                  </div>`}
               </div>
             </div>
           </div>
@@ -1915,25 +2126,30 @@
               <span class="px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#E68A3E] urdu-sm font-bold">ادھار کھاتہ منسلک</span>
             </div>
 
-            <!-- 1. Cash / Credit -->
-            <div class="space-y-1">
-              <div class="flex justify-between items-center">
-                <label class="urdu-sm font-extrabold text-[#A89C96]">1. طریقہ ادائیگی (نقد / ادھار)</label>
+            <!-- Quick customer lookup: 2 letters, a recent tap, or the phone book -->
+            <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-2">
+              <div class="flex justify-between items-center gap-2">
+                <span class="urdu-sm font-extrabold text-[#F5EFEA]">گاہک جلدی منتخب کریں</span>
+                <button type="button" onclick="pickCustomerFromContacts()" class="px-2.5 py-1 rounded-lg bg-[#241D1B] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold shrink-0">فون بُک سے</button>
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="setSalePayMode('cash')" id="btnPayCash" class="h-11 rounded-xl ${currentSalePayMode === 'cash' ? 'bg-[#37B26C] text-[#120E0D]' : 'bg-[#1F1918] border border-[#3B312E] text-[#A89C96]'} font-bold flex flex-col items-center justify-center transition">
-                  <span class="urdu-base font-extrabold leading-tight">نقد</span>
-                </button>
-                <button type="button" onclick="setSalePayMode('credit')" id="btnPayCredit" class="h-11 rounded-xl ${currentSalePayMode === 'credit' ? 'bg-[#E68A3E] text-[#120E0D]' : 'bg-[#1F1918] border border-[#3B312E] text-[#A89C96]'} font-bold flex flex-col items-center justify-center transition">
-                  <span class="urdu-base font-extrabold leading-tight">ادھار</span>
-                </button>
+              <input id="saleCustSearch" type="text" oninput="renderCustomerSuggestions()" placeholder="نام کے 2 حرف یا موبائل نمبر لکھیں..." class="w-full h-10 px-3 rounded-xl border border-[#3B312E] urdu-sm bg-[#241D1B] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
+              <div id="saleCustSuggestions" class="space-y-1.5"></div>
+              <div class="space-y-1">
+                <span class="urdu-sm font-bold text-[#A89C96] block">حالیہ گاہک — ایک ٹیپ</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${recentCustomers.map(c => `
+                    <button type="button" onclick="selectSaleCustomer('${escJs(c.id)}')" class="px-2 py-1 rounded-lg bg-[#241D1B] border border-[#3B312E] hover:border-[#E66E82] urdu-sm font-bold text-[#F5EFEA]">
+                      ${escHtml(c.name)}${Number(c.balance) > 0 ? ` <span class="text-[#E68A3E]">• ${fmtNum(c.balance)}</span>` : ''}
+                    </button>`).join('') || '<span class="urdu-sm text-[#7A6F6A] font-bold">ابھی کوئی حالیہ گاہک نہیں</span>'}
+                </div>
               </div>
+              <div id="saleCustCreditNotice" class="hidden p-2.5 rounded-xl bg-[#241D1B] border border-[#E68A3E]"></div>
             </div>
 
-            <!-- 2. Buyer Name (Separate Field) -->
+            <!-- 1. Buyer Name (Separate Field) -->
             <div class="space-y-1">
               <div class="flex justify-between items-center">
-                <label for="saleCustNameInput" class="urdu-sm font-extrabold text-[#A89C96]">2. گاہک کا نام</label>
+                <label for="saleCustNameInput" class="urdu-sm font-extrabold text-[#A89C96]">1. گاہک کا نام</label>
                 <button type="button" onclick="startFieldVoice('name')" class="w-8 h-8 rounded-full bg-[#241D1B] border border-[#3B312E] text-[#E66E82] flex items-center justify-center shrink-0 active:scale-95 transition" aria-label="آواز سے گاہک کا نام بولیں">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
                 </button>
@@ -1944,7 +2160,7 @@
             <!-- 3. Cell Number (Separate Field) -->
             <div class="space-y-1">
               <div class="flex justify-between items-center">
-                <label for="saleCustCellInput" class="urdu-sm font-extrabold text-[#A89C96]">3. موبائل نمبر</label>
+                <label for="saleCustCellInput" class="urdu-sm font-extrabold text-[#A89C96]">2. موبائل نمبر</label>
                 <button type="button" onclick="startFieldVoice('phone')" class="w-8 h-8 rounded-full bg-[#241D1B] border border-[#3B312E] text-[#E66E82] flex items-center justify-center shrink-0 active:scale-95 transition" aria-label="آواز سے موبائل نمبر بولیں">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"></path></svg>
                 </button>
@@ -1955,11 +2171,11 @@
             <!-- 4. Token / Code No & 5. Membership Discount % -->
             <div class="grid grid-cols-2 gap-2.5">
               <div class="space-y-1">
-                <label for="saleTokenInput" class="urdu-sm font-extrabold text-[#A89C96] block">4. ٹوکن / کوڈ نمبر</label>
+                <label for="saleTokenInput" class="urdu-sm font-extrabold text-[#A89C96] block">3. ٹوکن / کوڈ نمبر</label>
                 <input id="saleTokenInput" type="text" placeholder="ٹوکن-42" class="w-full h-10 px-3 rounded-xl border border-[#3B312E] urdu-sm bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
               </div>
               <div class="space-y-1">
-                <label for="saleDiscountInput" class="urdu-sm font-extrabold text-[#A89C96] block">5. ممبرشپ رعایت %</label>
+                <label for="saleDiscountInput" class="urdu-sm font-extrabold text-[#A89C96] block">4. ممبرشپ رعایت %</label>
                 <input id="saleDiscountInput" type="number" min="0" max="100" value="0" oninput="calculateSaleNetTotal()" class="w-full h-10 px-3 rounded-xl border border-[#3B312E] mono text-xs bg-[#120E0D] text-[#F5EFEA] focus:outline-none focus:border-[#E66E82]">
               </div>
             </div>
@@ -1967,7 +2183,7 @@
             <!-- 6. Total Bill Amount -->
             <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center gap-2">
               <div>
-                <span class="urdu-base font-extrabold text-[#F5EFEA] block">6. کل بل رقم</span>
+                <span class="urdu-base font-extrabold text-[#F5EFEA] block">5. کل بل رقم</span>
               </div>
               <span id="saleNetTotalDisplay" class="urdu-lg font-black text-[#F5EFEA]">${fmtNum(cartSubtotal)} روپے</span>
             </div>
@@ -1975,10 +2191,25 @@
             <!-- 7. Net Bill Amount Received -->
             <div class="space-y-1">
               <div class="flex justify-between items-center">
-                <label for="saleAmountReceivedInput" class="urdu-sm font-extrabold text-[#A89C96]">7. وصول شدہ خالص رقم (روپے)</label>
+                <label for="saleAmountReceivedInput" class="urdu-sm font-extrabold text-[#A89C96]">6. وصول شدہ خالص رقم (روپے)</label>
               </div>
               <input id="saleAmountReceivedInput" type="number" value="${currentSalePayMode === 'credit' ? 0 : cartSubtotal}" oninput="saleAmountReceivedDirty = true; updateCreditRemainderPreview()" class="w-full h-11 px-3.5 rounded-xl border-2 border-[#37B26C] mono text-sm font-black text-[#37B26C] bg-[#120E0D] focus:outline-none">
               <p id="saleCreditPreviewNote" class="urdu-sm text-[#A89C96] font-bold"></p>
+            </div>
+
+            <!-- 7. Cash / Credit — the bill record button comes straight after it -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-center">
+                <label class="urdu-sm font-extrabold text-[#A89C96]">7. طریقہ ادائیگی (نقد / ادھار)</label>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setSalePayMode('cash')" id="btnPayCash" class="h-11 rounded-xl ${currentSalePayMode === 'cash' ? 'bg-[#37B26C] text-[#120E0D]' : 'bg-[#1F1918] border border-[#3B312E] text-[#A89C96]'} font-bold flex flex-col items-center justify-center transition">
+                  <span class="urdu-base font-extrabold leading-tight">نقد</span>
+                </button>
+                <button type="button" onclick="setSalePayMode('credit')" id="btnPayCredit" class="h-11 rounded-xl ${currentSalePayMode === 'credit' ? 'bg-[#E68A3E] text-[#120E0D]' : 'bg-[#1F1918] border border-[#3B312E] text-[#A89C96]'} font-bold flex flex-col items-center justify-center transition">
+                  <span class="urdu-base font-extrabold leading-tight">ادھار</span>
+                </button>
+              </div>
             </div>
 
             <!-- Save Bill Button -->
@@ -2156,6 +2387,9 @@
       // 7. CREDITS TAB (ادھار کھاتہ)
       // -------------------------------------------------------------------
       else if (tab === 'credits') {
+        // Always show balances rebuilt from the full bill + recovery history, so
+        // a customer who already paid cash never carries a wrong balance.
+        recalcAllCustomerBalances(true);
         const totalDebt = appState.customers.reduce((s, c) => s + (Number(c.balance) || 0), 0);
         const recoveries = Array.isArray(appState.creditRecoveries) ? appState.creditRecoveries : [];
         const totalRecoveredThisMonth = recoveries.reduce((s, r) => s + (Number(r.amount) || 0), 0);
@@ -2176,11 +2410,14 @@
 
           <!-- 1. Customer Credit Sheet with Receive Payment / Edit Receipt Action -->
           <div class="insta-card p-3.5 rounded-2xl space-y-2.5">
-            <div class="flex justify-between items-center gap-2">
+            <div class="flex justify-between items-center gap-2 flex-wrap">
               <div>
                 <b class="urdu-lg font-extrabold text-[#F5EFEA] block">گاہکوں کا ادھار کھاتہ اور وصولی</b>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#E68A3E] urdu-sm font-bold shrink-0">${appState.customers.filter(c => c.balance > 0).length} مقروض</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#120E0D] border border-[#3B312E] text-[#E68A3E] urdu-sm font-bold">${appState.customers.filter(c => c.balance > 0).length} مقروض</span>
+                <button type="button" onclick="recalcAllCustomerBalances(false)" class="px-2.5 py-1 rounded-lg bg-[#120E0D] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold">کھاتہ دوبارہ حساب</button>
+              </div>
             </div>
 
             <div class="space-y-2">
@@ -2293,6 +2530,9 @@
                     <button type="button" onclick="openEditRecoveryModal('${escJs(r.id)}')" class="px-2.5 py-1 rounded-lg bg-[#241D1B] border border-[#3B312E] hover:bg-[#1F1918] text-[#F5EFEA] urdu-sm font-bold">
                       رسید ترمیم
                     </button>
+                    <button type="button" onclick="deleteCreditRecovery('${escJs(r.id)}')" class="px-2.5 py-0.5 rounded-lg bg-[#1F1918] border border-[#3B312E] text-[#E66E82] urdu-sm font-bold">
+                      منسوخ
+                    </button>
                     <button type="button" onclick="shareRecoveryWhatsAppById('${escJs(r.id)}')" class="px-2.5 py-0.5 rounded-lg bg-[#37B26C] text-[#120E0D] urdu-sm font-bold">
                       واٹس ایپ
                     </button>
@@ -2322,17 +2562,31 @@
         const totalPurchaseLiveKg = filteredPurchases.reduce((sum, p) => sum + (Number(p.weight) || 0), 0);
         const totalExpenses = filteredExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
 
-        const avgDressingRatio = 0.551;
-        const estimatedDressedFromPurchases = totalPurchaseLiveKg * avgDressingRatio;
-        const costPerDressedKg = estimatedDressedFromPurchases > 0
-          ? (totalPurchasesLanded / estimatedDressedFromPurchases)
-          : 1338;
+        // Real cost per dressed kg: use the slaughter entries' own cost when the
+        // owner recorded it, otherwise the landed purchase cost over actual
+        // dressed weight (never a fixed average).
+        const slaughterCostRs = filteredSlaughter.reduce((s, r) => s + (Number(r.cost) || 0), 0);
+        const costBaseRs = slaughterCostRs > 0 ? slaughterCostRs : totalPurchasesLanded;
+        // Only trust dressed weight as the divisor when the slaughter entry also
+        // carries its own cost; otherwise fall back to live weight × dressing ratio.
+        const costBaseKg = (slaughterCostRs > 0 && meatDressedKg > 0)
+          ? meatDressedKg
+          : (totalPurchaseLiveKg * 0.551);
+        const costPerDressedKg = costBaseKg > 0 ? (costBaseRs / costBaseKg) : 0;
 
         const costSoldRs = COST_SOLD_MODE === 'COST_OF_MEAT_SOLD'
           ? Math.round(meatSoldKg * costPerDressedKg)
           : totalPurchasesLanded;
 
         const estimatedProfitRs = totalRevenue - costSoldRs - totalExpenses;
+
+        // Dressed meat alone: only "meat" lines against the meat cost of those kg.
+        const meatOnlyKg = filteredSales.reduce((sum, s) => sum +
+          (s.items || []).filter(it => it.key === 'meat').reduce((a, it) => a + (Number(it.qty) || 0), 0), 0);
+        const meatRevenueRs = filteredSales.reduce((sum, s) => sum +
+          (s.items || []).filter(it => it.key === 'meat').reduce((a, it) => a + (Number(it.total) || 0), 0), 0);
+        const meatCostRs = Math.round(meatOnlyKg * costPerDressedKg);
+        const dressedMeatProfitRs = meatRevenueRs - meatCostRs;
 
         container.innerHTML = `
           <div class="insta-card p-3.5 rounded-2xl space-y-3">
@@ -2413,11 +2667,22 @@
               </div>
             </div>
 
+            <!-- Dressed meat profit on its own -->
+            <div class="p-3.5 rounded-xl bg-[#120E0D] border border-[#E87688] space-y-1.5">
+              <div class="flex justify-between items-center gap-3">
+                <span class="urdu-base font-extrabold text-[#F5EFEA]">فروخت شدہ صافی گوشت کا منافع</span>
+                <span class="urdu-base font-black shrink-0 ${dressedMeatProfitRs >= 0 ? 'text-[#37B26C]' : 'text-[#E68A3E]'}">${dressedMeatProfitRs >= 0 ? '+' : ''}${fmtNum(dressedMeatProfitRs)} روپے</span>
+              </div>
+              <p class="urdu-sm text-[#A89C96]">
+                ${meatOnlyKg.toFixed(1)} کلو × ${fmtNum(Math.round(costPerDressedKg))} روپے اصل لاگت = ${fmtNum(meatCostRs)} روپے لاگت، فروخت ${fmtNum(meatRevenueRs)} روپے۔
+              </p>
+            </div>
+
             <!-- Profit Line Clearly Marked as an Estimate -->
             <div class="p-3.5 rounded-xl bg-[#120E0D] border border-[#3B312E] flex justify-between items-center gap-3">
               <div>
                 <span class="urdu-base font-extrabold text-[#F5EFEA] block">تخمینی خالص منافع (تخمینہ)</span>
-                <span class="urdu-sm text-[#A89C96] font-semibold block mt-0.5">بقایا اسٹاک کی گنتی تک یہ رقم تخمینہ ہے</span>
+                <span class="urdu-sm text-[#A89C96] font-semibold block mt-0.5">حساب: کل فروخت − (فروخت شدہ کلو × اصل لاگت فی کلو ${fmtNum(Math.round(costPerDressedKg))} روپے) − اخراجات</span>
               </div>
               <span class="urdu-base font-black shrink-0 ${estimatedProfitRs >= 0 ? 'text-[#37B26C]' : 'text-[#E68A3E]'}">
                 ${estimatedProfitRs >= 0 ? '+' : ''}${fmtNum(estimatedProfitRs)} روپے
@@ -2511,11 +2776,11 @@
         const { group, messageType } = appState.broadcastConfig;
         const recipients = getFilteredBroadcastRecipients(group);
 
-        const messagePreviews = {
-          rates: `السلام علیکم! گلزار مٹن شاپ راولپنڈی پر آج کا تازہ حلال گوشت دستیاب ہے:\n• صافی مٹن گوشت: ${fmtNum(appState.rates.meat)} روپے فی کلو\n• باریک قیمہ: ${fmtNum(appState.rates.mince)} روپے فی کلو\n• کلیجی: ${fmtNum(appState.rates.liver)} روپے فی کلو\nآرڈر کے لیے تشریف لائیں یا رابطہ فرمائیں۔ شکریہ!`,
-          reminder: `السلام علیکم معزز گاہک! گلزار مٹن شاپ راولپنڈی کی جانب سے یاد دہانی ہے کہ آپ کے کھاتے میں ادھار بیلنس واجب الادا ہے۔ برائے مہربانی سہولت کے مطابق ادائیگی فرما دیں۔ جزاک اللہ!`,
-          offer: `السلام علیکم! گلزار مٹن شاپ راولپنڈی کے معزز ممبر گاہکوں کے لیے آج خصوصی رعایت دستیاب ہے۔ تازہ ذبح شدہ مٹن اور قیمہ پر خصوصی ڈسکاؤنٹ حاصل کریں!`
-        };
+        const templates = ensureBroadcastTemplates();
+        const messagePreviews = {};
+        Object.keys(templates).forEach(k => { messagePreviews[k] = applyRatePlaceholders(templates[k]); });
+        const templateLabels = {};
+        Object.keys(templates).forEach(k => { templateLabels[k] = templateLabel(k); });
 
         container.innerHTML = `
           <div class="insta-card p-3.5 rounded-2xl space-y-3">
@@ -2540,10 +2805,9 @@
             <div class="space-y-1">
               <label for="broadcastMsgSelect" class="urdu-sm font-extrabold text-[#A89C96] block">2. پیغام کی قسم منتخب کریں</label>
               <select id="broadcastMsgSelect" onchange="updateBroadcastConfig('messageType', this.value)" class="w-full h-11 px-3 rounded-xl border border-[#3B312E] urdu-base font-bold bg-[#120E0D] text-[#F5EFEA]">
-                <option value="rates" ${messageType === 'rates' ? 'selected' : ''}>آج کے تازہ ریٹ</option>
-                <option value="reminder" ${messageType === 'reminder' ? 'selected' : ''}>ادھار ادائیگی یاد دہانی</option>
-                <option value="offer" ${messageType === 'offer' ? 'selected' : ''}>خصوصی رعایت / آفر</option>
+                ${Object.keys(templates).map(k => `<option value="${escJs(k)}" ${messageType === k ? 'selected' : ''}>${escHtml(templateLabels[k])}</option>`).join('')}
               </select>
+              <span class="urdu-sm text-[#7A6F6A] block">تیار پیغام منتخب کریں، نیچے متن بدلیں، اور مالک اسے محفوظ کر سکتا ہے۔</span>
             </div>
 
             <!-- 3. Recipient Count & Preview -->
@@ -2568,7 +2832,14 @@
             <!-- Message Preview -->
             <div class="p-3 rounded-xl bg-[#120E0D] border border-[#3B312E] space-y-1">
               <span class="urdu-sm font-extrabold text-[#E66E82] block">پیغام کا متن</span>
-              <textarea id="broadcastTextPreview" rows="4" class="w-full bg-[#241D1B] p-2.5 rounded-lg border border-[#3B312E] urdu-sm text-[#F5EFEA] focus:outline-none">${messagePreviews[messageType]}</textarea>
+              <textarea id="broadcastTextPreview" rows="5" class="w-full bg-[#241D1B] p-2.5 rounded-lg border border-[#3B312E] urdu-sm text-[#F5EFEA] focus:outline-none">${escHtml(messagePreviews[messageType] || messagePreviews.rates || '')}</textarea>
+              <span class="urdu-sm text-[#7A6F6A] block">{meat}، {mince} اور {liver} کی جگہ آج کے ریٹ خود بھر جاتے ہیں۔</span>
+              ${!appState.role || appState.role === 'admin' ? `
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button type="button" onclick="saveBroadcastTemplate()" class="h-10 rounded-xl bg-[#E66E82] text-[#120E0D] urdu-sm font-extrabold">یہ متن محفوظ کریں</button>
+                  <button type="button" onclick="addBroadcastTemplate()" class="h-10 rounded-xl bg-[#241D1B] border border-[#3B312E] text-[#F5EFEA] urdu-sm font-bold">نیا پیغام شامل کریں</button>
+                </div>
+              ` : ''}
             </div>
 
             <!-- 4. Broadcast Button -->
@@ -2617,10 +2888,108 @@
     }
 
     function removeCartItem(index) {
-      if (activeCart.length <= 1) return;
+      if (!activeCart[index]) return;
       activeCart.splice(index, 1);
       saleAmountReceivedDirty = false;
       renderActiveTab();
+    }
+
+    // Rate and weight stay editable on every bill line, so the shop can honour
+    // the rate it actually agreed with the customer.
+    function updateCartLine(index, field, raw) {
+      const item = activeCart[index];
+      if (!item) return;
+      const val = Math.max(0, parseFloat(raw) || 0);
+      if (field === 'qty') item.qty = val;
+      else item.rate = Math.round(val);
+      item.total = Math.round(item.qty * item.rate);
+      saleAmountReceivedDirty = false;
+      const lineTotal = document.getElementById('cartLineTotal-' + index);
+      if (lineTotal) lineTotal.textContent = fmtNum(item.total) + ' روپے';
+      calculateSaleNetTotal();
+    }
+
+    // ---------------------------------------------------------------
+    // QUICK CUSTOMER PICKING (type 2 letters / recent tap / phone book)
+    // ---------------------------------------------------------------
+    function renderCustomerSuggestions() {
+      const box = document.getElementById('saleCustSuggestions');
+      if (!box) return;
+      const raw = (document.getElementById('saleCustSearch')?.value || '').trim();
+      const nameQuery = normalizeName(raw);
+      const phoneQuery = normalizePhone(raw);
+      if (!nameQuery && phoneQuery.length < 3) { box.innerHTML = ''; return; }
+
+      const list = appState.customers.filter(c => {
+        const nameOk = nameQuery.length >= 1 && normalizeName(c.name).includes(nameQuery);
+        const phoneOk = phoneQuery.length >= 3 && normalizePhone(c.phone).includes(phoneQuery);
+        return nameOk || phoneOk;
+      }).slice(0, 6);
+
+      if (!list.length) {
+        box.innerHTML = '<span class="urdu-sm text-[#7A6F6A] font-bold">کوئی گاہک نہیں ملا — نیا نام لکھ کر بل بنا لیں۔</span>';
+        return;
+      }
+
+      box.innerHTML = list.map(c => `
+        <button type="button" onclick="selectSaleCustomer('${escJs(c.id)}')" class="w-full flex justify-between items-center gap-2 p-2 rounded-lg bg-[#241D1B] border border-[#3B312E] text-right">
+          <span class="urdu-sm font-bold text-[#F5EFEA] min-w-0 truncate">${escHtml(c.name)}</span>
+          <span class="mono text-[11px] text-[#A89C96] shrink-0">${escHtml(c.phone || '-')}</span>
+          ${Number(c.balance) > 0 ? `<span class="urdu-sm font-black text-[#E68A3E] shrink-0">${fmtNum(c.balance)} روپے</span>` : ''}
+        </button>`).join('');
+    }
+
+    function selectSaleCustomer(id) {
+      const cust = appState.customers.find(c => String(c.id) === String(id));
+      if (!cust) return;
+      const nameEl = document.getElementById('saleCustNameInput');
+      const cellEl = document.getElementById('saleCustCellInput');
+      if (nameEl) nameEl.value = cust.name || '';
+      if (cellEl) cellEl.value = cust.phone || '';
+      const search = document.getElementById('saleCustSearch');
+      if (search) search.value = '';
+      const box = document.getElementById('saleCustSuggestions');
+      if (box) box.innerHTML = '';
+      lastAlertedCustomerId = cust.id;
+      updateSaleCreditNotice(cust);
+    }
+
+    // The shop person sees a customer's pending credit the moment the customer
+    // is picked, before the bill is saved.
+    function updateSaleCreditNotice(cust) {
+      const box = document.getElementById('saleCustCreditNotice');
+      if (!box) return;
+      if (!cust || !(Number(cust.balance) > 0)) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex justify-between items-center gap-2">
+          <span class="urdu-sm font-bold text-[#E68A3E]">⚠ پرانا بقایا ادھار: ${fmtNum(cust.balance)} روپے</span>
+          <button type="button" onclick="openCustomerPaymentModal('${escJs(cust.id)}')" class="px-2 py-1 rounded-lg bg-[#E66E82] text-[#120E0D] urdu-sm font-bold shrink-0">وصولی</button>
+        </div>`;
+    }
+
+    async function pickCustomerFromContacts() {
+      if (!navigator.contacts || !navigator.contacts.select) {
+        showToast('یہ فون فون بُک نہیں کھول سکتا — نام لکھیں یا حالیہ گاہک منتخب کریں۔');
+        return;
+      }
+      try {
+        const picked = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+        if (!picked || !picked.length) return;
+        const name = (picked[0].name && picked[0].name[0]) || '';
+        const tel = (picked[0].tel && picked[0].tel[0]) || '';
+        const nameEl = document.getElementById('saleCustNameInput');
+        const cellEl = document.getElementById('saleCustCellInput');
+        if (nameEl && name) nameEl.value = name;
+        if (cellEl && tel) cellEl.value = normalizePhone(toEnglishDigits(tel));
+        handleCustomerFieldComplete();
+      } catch (e) {
+        showToast('فون بُک سے نمبر نہیں مل سکا — نام لکھ کر درج کریں۔');
+      }
     }
 
     function getCartNetPayable() {
@@ -2768,9 +3137,8 @@
       lastAlertedCustomerId = null;
 
       // Reset the counter for the next order, otherwise the same items would be
-      // billed again on the next save.
-      const defaultRate = Number(appState.rates.meat) || 1800;
-      activeCart = [{ key: 'meat', name: 'صافی مٹن گوشت', nameEn: '', qty: 2.5, rate: defaultRate, total: Math.round(2.5 * defaultRate) }];
+      // billed again on the next save. The next bill starts empty.
+      activeCart = [];
       currentSaleWeight = 2.5;
       currentSalePayMode = 'cash';
       saleAmountReceivedDirty = false;
@@ -2843,7 +3211,7 @@
         nameEn: '',
         phone,
         balance: 0,
-        lastDate: new Date().toISOString().slice(0, 10),
+        lastDate: todayISO(),
         source: 'manual',
         isMember: false,
         agreedToMessages: agreed,
@@ -3102,7 +3470,7 @@
       const newBillReceived = Math.max(0, parseFloat(document.getElementById('editRecNewBillReceivedInput')?.value) || 0);
       const method = document.getElementById('editRecMethodSelect')?.value || 'نقد وصولی';
       const note = (document.getElementById('editRecNoteInput')?.value || '').trim() || 'ادھار وصولی';
-      const today = new Date().toISOString().slice(0, 10);
+      const today = todayISO();
 
       if (!Array.isArray(appState.creditRecoveries)) appState.creditRecoveries = [];
 
@@ -3228,34 +3596,77 @@
     // =====================================================================
     // SLAUGHTER, BUY, RATES, STAFF & THUMB VOICE HANDLERS (100% PURE URDU)
     // =====================================================================
-    function calculateSlaughterDressing() {
+    function calculateSlaughterCost() {
       const live = parseFloat(document.getElementById('slLiveWt')?.value) || 0;
       const meat = parseFloat(document.getElementById('slMeatWt')?.value) || 0;
-      const dr = live > 0 ? ((meat / live) * 100).toFixed(1) : '0.0';
-      const el = document.getElementById('slDressingVal');
-      if (el) el.textContent = dr + '%';
+      const cost = parseFloat(document.getElementById('slTotalCost')?.value) || 0;
+      const perKg = meat > 0 ? Math.round(cost / meat) : 0;
+      const saleRate = Number(appState.rates.meat) || 0;
+
+      const perKgEl = document.getElementById('slCostPerKg');
+      if (perKgEl) perKgEl.textContent = fmtNum(perKg) + ' روپے';
+
+      const noteEl = document.getElementById('slProfitNote');
+      if (noteEl) {
+        const margin = saleRate - perKg;
+        if (perKg > 0 && saleRate > 0) {
+          noteEl.textContent = margin >= 0
+            ? `فی کلو متوقع منافع: ${fmtNum(margin)} روپے`
+            : `خبردار: لاگت فروخت ریٹ سے ${fmtNum(Math.abs(margin))} روپے زیادہ ہے`;
+          noteEl.className = 'urdu-sm font-bold ' + (margin >= 0 ? 'text-[#37B26C]' : 'text-[#E68A3E]');
+        } else {
+          noteEl.textContent = live > 0 ? 'کل صافی گوشت کا وزن درج کریں تاکہ لاگت فی کلو نکل سکے۔' : '';
+        }
+      }
     }
 
+    // One daily entry: goat count, sheep count, total dressed weight and cost.
+    // Saving again on the same day updates that entry instead of adding a
+    // duplicate, so the slaughter numbers always match reality.
     function saveSlaughterEntry() {
-      const live = parseFloat(document.getElementById('slLiveWt')?.value) || 0;
-      const meat = parseFloat(document.getElementById('slMeatWt')?.value) || 0;
-      const dressing = live > 0 ? parseFloat(((meat / live) * 100).toFixed(1)) : 0;
+      const goats = Math.max(0, parseInt(document.getElementById('slGoatCount')?.value) || 0);
+      const sheep = Math.max(0, parseInt(document.getElementById('slSheepCount')?.value) || 0);
+      const live = Math.max(0, parseFloat(document.getElementById('slLiveWt')?.value) || 0);
+      const meat = Math.max(0, parseFloat(document.getElementById('slMeatWt')?.value) || 0);
+      const cost = Math.max(0, parseFloat(document.getElementById('slTotalCost')?.value) || 0);
+      const today = todayISO();
 
-      appState.slaughter.push({
-        id: String(appState.slaughter.length + 1).padStart(3, '0'),
-        date: new Date().toISOString().slice(0, 10),
-        type: document.getElementById('slaughterAnimalType')?.value || 'بکرا',
+      if (!goats && !sheep) {
+        alert('کم از کم ایک جانور کی تعداد (بکری یا بھیڑ) درج کریں۔');
+        return;
+      }
+      if (!meat) {
+        alert('کل صافی گوشت کا وزن (کلو) درج کریں۔');
+        return;
+      }
+
+      const record = {
+        date: today,
+        type: 'روزانہ',
+        goats,
+        sheep,
+        count: goats + sheep,
         live,
         meat,
+        cost,
+        costPerKg: meat > 0 ? Math.round(cost / meat) : 0,
         skin: parseInt(document.getElementById('slSkin')?.value) || 0,
         liver: parseFloat(document.getElementById('slLiver')?.value) || 0,
         lungs: parseInt(document.getElementById('slLungs')?.value) || 0,
-        kidneys: parseInt(document.getElementById('slKidneys')?.value) || 0,
-        dressing
-      });
+        kidneys: parseInt(document.getElementById('slKidneys')?.value) || 0
+      };
+
+      const existing = appState.slaughter.find(s => s.date === today && s.type === 'روزانہ');
+      if (existing) {
+        Object.assign(existing, record);
+      } else {
+        appState.slaughter.push(Object.assign({
+          id: String(appState.slaughter.length + 1).padStart(3, '0')
+        }, record));
+      }
 
       saveDB();
-      alert('ذبح ریکارڈ کامیابی سے محفوظ کر لیا گیا ہے!');
+      showToast(`آج کا ذبح محفوظ: ${goats} بکری، ${sheep} بھیڑ، ${meat.toFixed(1)} کلو گوشت`);
       setTab('home');
     }
 
@@ -3285,7 +3696,7 @@
 
       appState.purchases.push({
         id: String(appState.purchases.length + 101),
-        date: new Date().toISOString().slice(0, 10),
+        date: todayISO(),
         type: 'بکرا',
         count,
         weight: wt,
@@ -3313,11 +3724,36 @@
       const cat = prompt('خرچے کی مد درج کریں (تنخواہ، کرایہ، بجلی، مرمت):', 'بجلی بل');
       if (!cat) return;
       const amt = Math.max(0, parseFloat(prompt('رقم درج کریں (روپے):', '5000')) || 0);
-      if (amt > 0) {
-        appState.expenses.push({ date: new Date().toISOString().slice(0, 10), cat: cat.trim(), catEn: '', amount: amt });
-        saveDB();
-        renderActiveTab();
+      if (amt <= 0) return;
+
+      const cleanCat = cat.trim();
+      const today = todayISO();
+      const month = today.slice(0, 7);
+      const duplicate = (appState.expenses || []).find(e =>
+        String(e.cat || '').trim() === cleanCat &&
+        Number(e.amount) === amt &&
+        String(e.date || '').slice(0, 7) === month
+      );
+      if (duplicate) {
+        alert(`«${cleanCat}» کا ${fmtNum(amt)} روپے کا خرچہ اس مہینے پہلے ہی درج ہے (${duplicate.date})۔\nایک ہی خرچہ دوبارہ درج نہیں ہو سکتا۔`);
+        return;
       }
+
+      appState.expenses.push({ date: today, cat: cleanCat, catEn: '', amount: amt });
+      saveDB();
+      renderActiveTab();
+      showToast('خرچہ درج ہو گیا');
+    }
+
+    function deleteExpense(index) {
+      if (!requireAdminAccess('اخراجات کا اندراج حذف کرنا')) return;
+      const e = appState.expenses[index];
+      if (!e) return;
+      if (!confirm(`«${e.cat}» کا ${fmtNum(e.amount)} روپے کا خرچہ حذف کریں؟`)) return;
+      appState.expenses.splice(index, 1);
+      saveDB();
+      renderActiveTab();
+      showToast('خرچہ حذف کر دیا گیا');
     }
 
     function setStaffAtt(name, st) {
@@ -3371,13 +3807,26 @@
       if (!s) return;
       if (field === 'shift' && SHIFTS[value]) s.shift = value;
       else if (field === 'role' && STAFF_ROLES[value]) s.role = value;
+      else if (field === 'name') {
+        const name = String(value || '').trim();
+        if (name.length < 2) { renderActiveTab(); return; }
+        // Attendance is keyed by name, so carry today's mark to the new name.
+        const today = todayISO();
+        const att = appState.attendance[today];
+        if (att && att[s.ur] !== undefined) { att[name] = att[s.ur]; delete att[s.ur]; }
+        s.ur = name;
+      }
+      else if (field === 'phone') s.phone = normalizePhone(value);
+      else if (field === 'salary') s.salary = Math.max(0, parseFloat(value) || 0);
       else return;
 
       saveDB();
       renderActiveTab();
       showToast(field === 'shift'
         ? `${s.ur} کی شفٹ: ${SHIFTS[s.shift].ur} (${SHIFTS[s.shift].time})`
-        : `${s.ur} کا عہدہ: ${STAFF_ROLES[s.role].ur}`);
+        : field === 'role'
+          ? `${s.ur} کا عہدہ: ${STAFF_ROLES[s.role].ur}`
+          : 'ملازم کی معلومات محفوظ ہو گئیں');
     }
 
     function removeStaffMember(id) {
@@ -3508,11 +3957,12 @@
       if (kind === 'frame') {
         items.push('<button type="button" onclick="voiceOpenInNewTab()" class="w-full h-10 rounded-xl bg-[#E66E82] text-[#120E0D] urdu-sm font-extrabold">ایپ نئی ٹیب میں کھولیں (مائیک کے لیے ضروری)</button>');
       }
-      if (kind === 'frame' || kind === 'permission') {
+      if (kind === 'frame' || kind === 'permission' || kind === 'native') {
         items.push('<button type="button" onclick="voiceRetry()" class="w-full h-9 rounded-xl bg-[#241D1B] border border-[#3B312E] text-[#F5EFEA] urdu-sm font-bold">اجازت دے کر دوبارہ سنیں</button>');
       }
-      if (kind === 'native') {
-        items.push('<button type="button" onclick="voiceOpenSettings()" class="w-full h-9 rounded-xl bg-[#241D1B] border border-[#3B312E] text-[#F5EFEA] urdu-sm font-bold">ایپ سیٹنگز کھولیں</button>');
+      // Settings only when the shop person taps it — the app never jumps out on its own.
+      if ((kind === 'native' || kind === 'permission') && isNativeVoice()) {
+        items.push('<button type="button" onclick="voiceOpenSettings()" class="w-full h-9 rounded-xl bg-[#1F1918] border border-[#3B312E] text-[#A89C96] urdu-sm font-bold">مائیک اجازت کی سیٹنگز کھولیں</button>');
       }
       items.push('<button type="button" onclick="voiceFocusTyping()" class="w-full h-9 rounded-xl bg-[#1F1918] border border-[#3B312E] text-[#A89C96] urdu-sm font-bold">لکھ کر درج کریں</button>');
       box.innerHTML = items.join('');
@@ -3599,8 +4049,10 @@
           setVoiceStatus('پیش نظارے (iframe) کے اندر مائیکرو فون بلاک ہے۔ «ایپ نئی ٹیب میں کھولیں» دبائیں، پھر اجازت دیں۔', 'error');
           voiceShowHelp('frame');
         } else {
-          setVoiceStatus('مائیکرو فون کی اجازت نہیں ملی۔ ایڈریس بار میں مائیک/لاک آئیکن سے اجازت دیں اور دوبارہ سنیں۔', 'error');
-          voiceShowHelp('permission');
+          setVoiceStatus(isNativeVoice()
+            ? 'مائیکرو فون کی اجازت نہیں ملی۔ «اجازت دے کر دوبارہ سنیں» دبائیں اور Allow کو منتخب کریں۔'
+            : 'مائیکرو فون کی اجازت نہیں ملی۔ ایڈریس بار میں مائیک/لاک آئیکن سے اجازت دیں اور دوبارہ سنیں۔', 'error');
+          voiceShowHelp(isNativeVoice() ? 'native' : 'permission');
         }
         return;
       }
@@ -3720,10 +4172,170 @@
       calculateSaleNetTotal();
     }
 
+    // =====================================================================
+    // CREDIT: REBUILD EVERY BALANCE FROM HISTORY + CORRECT WRONG ENTRIES
+    // =====================================================================
+    function recalcAllCustomerBalances(silent) {
+      let changed = 0;
+      appState.customers.forEach(c => {
+        const phone = normalizePhone(c.phone);
+        const name = normalizeName(c.name);
+
+        const billed = appState.sales.reduce((sum, s) => {
+          const samePhone = phone && normalizePhone(s.custPhone) === phone;
+          const sameName = name && normalizeName(s.custName) === name;
+          if (!samePhone && !sameName) return sum;
+          const added = Number(s.creditAdded) || Math.max(0, (Number(s.total) || 0) - (Number(s.amountReceived) || 0));
+          return (s.payment === 'credit' || added > 0) ? sum + added : sum;
+        }, 0);
+
+        const paid = (Array.isArray(appState.creditRecoveries) ? appState.creditRecoveries : []).reduce((sum, r) => {
+          const sameId = r.custId && String(r.custId) === String(c.id);
+          const samePhone = phone && normalizePhone(r.custPhone) === phone;
+          const sameName = name && normalizeName(r.custName) === name;
+          return (sameId || samePhone || sameName) ? sum + (Number(r.amount) || 0) : sum;
+        }, 0);
+
+        const next = Math.max(0, Math.round(billed - paid));
+        if (next !== (Number(c.balance) || 0)) { c.balance = next; changed++; }
+      });
+
+      if (changed) saveDB();
+      if (!silent) {
+        renderActiveTab();
+        showToast(changed ? `${changed} گاہکوں کا کھاتہ دوبارہ حساب ہو گیا` : 'تمام کھاتے پہلے ہی درست ہیں');
+      }
+      return changed;
+    }
+
+    function deleteCreditRecovery(id) {
+      if (!requireAdminAccess('ادھار وصولی کا اندراج منسوخ کرنا')) return;
+      const list = Array.isArray(appState.creditRecoveries) ? appState.creditRecoveries : [];
+      const rec = list.find(r => String(r.id) === String(id));
+      if (!rec) return;
+      if (!confirm(`رسید ${rec.id} (${fmtNum(rec.amount)} روپے) منسوخ کریں؟ کھاتہ دوبارہ حساب ہو جائے گا۔`)) return;
+      appState.creditRecoveries = list.filter(r => String(r.id) !== String(id));
+      recalcAllCustomerBalances(true);
+      saveDB();
+      renderActiveTab();
+      showToast('وصولی رسید منسوخ، کھاتہ دوبارہ حساب ہو گیا');
+    }
+
+    // "کل کھاتہ صاف" now clears the account in one tap after a confirmation.
+    function settleFullAccount() {
+      const debt = Number(editReceiptCtx.origCustomerDebt) || 0;
+      if (!debt) { showToast('اس گاہک کا کوئی بقایا نہیں ہے'); return; }
+      if (!confirm(`پورا بقایا ${fmtNum(debt)} روپے وصول شدہ درج کر کے کھاتہ صاف کریں؟`)) return;
+      const payEl = document.getElementById('editRecPayNowInput');
+      const billEl = document.getElementById('editRecNewBillReceivedInput');
+      const noteEl = document.getElementById('editRecNoteInput');
+      if (payEl) payEl.value = debt;
+      if (billEl) billEl.value = editReceiptCtx.origBillPaid + debt;
+      if (noteEl) noteEl.value = 'کل کھاتہ صاف';
+      updateEditReceiptRemainingPreview(debt);
+      saveEditedCreditReceipt(false, false);
+    }
+
+    // =====================================================================
+    // WHATSAPP READY MESSAGES: CHOOSE, EDIT, ADD (OWNER ONLY)
+    // =====================================================================
+    const BROADCAST_TEMPLATE_LABELS = {
+      rates: 'آج کے تازہ ریٹ',
+      reminder: 'ادھار ادائیگی یاد دہانی',
+      offer: 'خصوصی رعایت / آفر'
+    };
+
+    function templateLabel(key) {
+      return BROADCAST_TEMPLATE_LABELS[key] || String(key);
+    }
+
+    function ensureBroadcastTemplates() {
+      const defaults = {
+        rates: 'السلام علیکم! گلزار مٹن شاپ راولپنڈی پر آج کا تازہ حلال گوشت دستیاب ہے:\n• صافی مٹن گوشت: {meat} روپے فی کلو\n• باریک قیمہ: {mince} روپے فی کلو\n• کلیجی: {liver} روپے فی کلو\nآرڈر کے لیے تشریف لائیں یا رابطہ فرمائیں۔ شکریہ!',
+        reminder: 'السلام علیکم معزز گاہک! گلزار مٹن شاپ راولپنڈی کی جانب سے یاد دہانی ہے کہ آپ کے کھاتے میں ادھار بیلنس واجب الادا ہے۔ برائے مہربانی سہولت کے مطابق ادائیگی فرما دیں۔ جزاک اللہ!',
+        offer: 'السلام علیکم! گلزار مٹن شاپ راولپنڈی کے معزز ممبر گاہکوں کے لیے آج خصوصی رعایت دستیاب ہے۔ تازہ ذبح شدہ مٹن اور قیمہ پر خصوصی ڈسکاؤنٹ حاصل کریں!'
+      };
+
+      if (!appState.broadcastConfig || typeof appState.broadcastConfig !== 'object') {
+        appState.broadcastConfig = { group: 'all', messageType: 'rates' };
+      }
+      const templates = appState.broadcastConfig.templates;
+      if (!templates || typeof templates !== 'object' || !Object.keys(templates).length) {
+        appState.broadcastConfig.templates = Object.assign({}, defaults);
+      } else {
+        Object.keys(defaults).forEach(k => { if (!templates[k]) templates[k] = defaults[k]; });
+      }
+      if (!appState.broadcastConfig.templates[appState.broadcastConfig.messageType]) {
+        appState.broadcastConfig.messageType = 'rates';
+      }
+      return appState.broadcastConfig.templates;
+    }
+
+    function applyRatePlaceholders(text) {
+      return String(text || '')
+        .replace(/\{meat\}/g, fmtNum(appState.rates.meat))
+        .replace(/\{mince\}/g, fmtNum(appState.rates.mince))
+        .replace(/\{liver\}/g, fmtNum(appState.rates.liver));
+    }
+
+    function saveBroadcastTemplate() {
+      if (!requireAdminAccess('واٹس ایپ پیغام کا متن تبدیل کرنا')) return;
+      const key = appState.broadcastConfig.messageType || 'rates';
+      const text = (document.getElementById('broadcastTextPreview')?.value || '').trim();
+      if (!text) { alert('پیغام کا متن خالی نہیں ہو سکتا۔'); return; }
+      ensureBroadcastTemplates()[key] = text;
+      saveDB();
+      renderActiveTab();
+      showToast('پیغام کا متن محفوظ ہو گیا');
+    }
+
+    function addBroadcastTemplate() {
+      if (!requireAdminAccess('واٹس ایپ پیغام شامل کرنا')) return;
+      const name = (prompt('نئے پیغام کا عنوان درج کریں (مثلاً: عید مبارک):') || '').trim();
+      if (!name) return;
+      const templates = ensureBroadcastTemplates();
+      templates[name] = (document.getElementById('broadcastTextPreview')?.value || '').trim() || 'السلام علیکم! ';
+      appState.broadcastConfig.messageType = name;
+      saveDB();
+      renderActiveTab();
+      showToast('نیا پیغام شامل ہو گیا');
+    }
+
+    // =====================================================================
+    // PHONE BACK BUTTON / BACK ARROW FOR EVERY POPUP
+    // =====================================================================
+    function closeTopModal() {
+      const creditWarning = document.getElementById('modalCreditWarning');
+      const order = [
+        ['modalChangePassword', closeChangePasswordModal],
+        ['modalEditCreditReceipt', closeEditCreditReceiptModal],
+        ['modalVoiceEntry', closeVoiceModal],
+        ['modalReceipt', closeReceiptModal],
+        ['modalCreditWarning', function () {
+          // Back/cancel must not save the pending bill.
+          pendingSaveBillAfterAlert = false;
+          if (creditWarning) creditWarning.classList.add('hidden');
+        }]
+      ];
+      for (let i = 0; i < order.length; i++) {
+        const el = document.getElementById(order[i][0]);
+        if (el && !el.classList.contains('hidden')) {
+          try { order[i][1](); } catch (e) {}
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Called by the Android host before it leaves the app.
+    window.__gulzarHandleBack = function () { return closeTopModal() ? '1' : '0'; };
+
     ensureStaffShape();
     migrateDemoDates();
+    ensureBroadcastTemplates();
     applyRoleVisibility();
-    renderActiveTab();
+    // A remembered session survives calls and app restarts.
+    if (!restoreUiSession()) renderActiveTab();
   </script>
 
 </body>

@@ -481,13 +481,30 @@ public class MainActivity extends Activity {
         super.onPause();
     }
 
-    @Override
-    public void onBackPressed() {
+    private void goBackOrExit() {
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
         } else {
             super.onBackPressed();
         }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView == null) {
+            super.onBackPressed();
+            return;
+        }
+        // An open popup consumes the back press, exactly like its back arrow.
+        webView.evaluateJavascript(
+                "(function(){try{return window.__gulzarHandleBack?window.__gulzarHandleBack():'0';}catch(e){return '0';}})();",
+                new android.webkit.ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String value) {
+                        if (value != null && value.contains("1")) return;
+                        goBackOrExit();
+                    }
+                });
     }
 
     @Override
