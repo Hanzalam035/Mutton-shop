@@ -29,6 +29,10 @@ Stage 1 of 3 ("Understand the process"): an interactive prototype is in `prototy
 - Multi-device or multi-user access needed?
 - Currency is Pakistani rupees (Rs)
 
+## End-user guide
+Every screen with its buttons and fields explained in Urdu, with screenshots:
+[docs/USER-GUIDE.md](docs/USER-GUIDE.md) (images in `docs/screens/`).
+
 ## Android app (v1.2.5)
 Built APK: `dist/Gulzar-Mutton-Shop-1.2.5.apk` (signed with `android/keystore`, Supabase cloud baked in).
 
